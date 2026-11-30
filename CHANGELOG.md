@@ -2,6 +2,17 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.5] - 2026-11-29
+
+> **已实测适配客户端**：`Google Antigravity 2.36.0`（Windows 11 实机验证，兼容 `2.35.x+` 及企业版 / Business 方案设置页）
+
+### 新增与优化
+
+- **词库扩展至 908 条 UI 词条 + 22 条作用域词条 + 103 条动态正则**：
+  - **补全企业版「模型与用量」页面词条**：新增 `Managed by your organization.`（由你的组织管理。）、`Model Quota`（模型配额），以及带内联文档链接的 `For Antigravity Business consumption options, see documentation.` 及对应动态正则；
+  - **补全企业版「浏览器」设置页禁用提示**：新增管理员/组织禁用浏览器子代理提示文案（`The browser subagent has been disabled by your administrator. Contact your administrator to enable browser use.`）；
+  - **补全「对话列表（未归属项目）」与「本地权限」规则页词条**：新增页面副标题、`Inherit Global`（继承全局）策略选项、含内联 `Global Permissions` 链接的本地权限说明、`File access rules` / `Terminal commands` / `Commands outside sandbox` / `MCP tools` 权限规则标题与说明，以及 `There are no customizations enabled.` 空状态提示。
+
 ## [0.3.4] - 2026-11-29
 
 > **已实测适配客户端**：`Google Antigravity 2.36.0`（Windows 11 实机验证，兼容 `2.35.x+` 与团队/企业版权限设置页）
