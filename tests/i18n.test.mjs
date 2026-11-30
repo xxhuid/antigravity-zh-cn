@@ -1443,7 +1443,42 @@ test('global permissions custom preset controls translate cleanly', () => {
     translator.translateString('Configure external tools via Model Context Protocol.'),
     '通过 Model Context Protocol 配置外部工具。',
   );
+  assert.equal(translator.translateString('Network Permissions'), '网络权限');
+  assert.equal(translator.translateString('Terminal & Tooling Permissions'), '终端与工具权限');
   assert.equal(translator.translateString('There are no customizations enabled.'), '当前未启用任何自定义配置。');
+
+  // Account page: multi-paragraph telemetry notice (single \n\n text node), Project ID, Manage button
+  assert.equal(
+    translator.translateString(
+      'When toggled on, Antigravity collects usage data to help Google enhance performance and features.\n\nTelemetry is turned off for your account. This means Antigravity does not collect any of your prompts, content, or model responses, but will still collect general usage patterns (e.g., feature adoption, active user counts).',
+    ),
+    '开启后，Antigravity 会收集使用数据以帮助 Google 改进性能与功能。\n\n你的账号已关闭遥测数据收集。这意味着 Antigravity 不会收集你的提示词、内容或模型回复，但仍会收集常规使用情况（例如功能使用率、活跃用户数）。',
+  );
+  assert.equal(
+    translator.translateString(
+      'Telemetry is turned off for your account. This means Antigravity does not collect any of your prompts, content, or model responses, but will still collect general usage patterns (e.g., feature adoption, active user counts).',
+    ),
+    '你的账号已关闭遥测数据收集。这意味着 Antigravity 不会收集你的提示词、内容或模型回复，但仍会收集常规使用情况（例如功能使用率、活跃用户数）。',
+  );
+  assert.equal(translator.translateString('Project ID: unitecare-it'), '项目 ID：unitecare-it');
+  assert.equal(translator.translateString('Project ID:'), '项目 ID：');
+  assert.equal(translator.translateString('Organization ID: org-123'), '组织 ID：org-123');
+  assert.equal(translator.translateString('Manage'), '管理');
+
+  // Permission rule sub-modals & long untranslated description scanner (>140 chars)
+  assert.equal(translator.translateString('Allowed URLs'), '允许的 URL');
+  assert.equal(translator.translateString('Denied paths'), '拒绝的路径');
+  assert.equal(translator.translateString('Add rule'), '添加规则');
+  assert.equal(translator.translateString('Inherited from global'), '继承自全局设置');
+  assert.equal(translator.translateString('Clear Browsing History'), '清除浏览历史');
+
+  const longUntranslatedEl = doc.createElement('p');
+  const longText =
+    'This is a deliberately long multi-sentence settings description exceeding one hundred and forty characters so the built-in untranslated scanner can capture it cleanly for community dictionary updates.';
+  longUntranslatedEl.textContent = longText;
+  doc.body.appendChild(longUntranslatedEl);
+  const scannedLong = translator.collectUntranslated(longUntranslatedEl);
+  assert.equal(scannedLong[longText], '');
 
   // Local Permissions subtitle split around inline Global Permissions & Learn more links
   const localPermSub = doc.createElement('div');

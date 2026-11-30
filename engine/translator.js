@@ -1181,10 +1181,11 @@ export function createTranslator(bundle, options = {}) {
         const core = normalizeWhitespace(raw);
         if (
           !core ||
-          core.length > 140 ||
+          core.length > 400 ||
           ignoredBrands.has(core) ||
           /^(Gemini|Claude|GPT|o1|o3)\b/.test(core) ||
-          isLikelyNonUIText(core) ||
+          (core.length <= 260 && isLikelyNonUIText(core)) ||
+          /^https?:\/\//i.test(core) ||
           !hasLatin.test(core) ||
           hasCjk.test(core) ||
           /@/.test(core)
