@@ -109,6 +109,24 @@
     "5h limit": "5 小时额度",
     "Resets soon": "即将重置",
     "Resets in <1m": "1 分钟内重置",
+    "Baseline model quota reached": "基础模型配额已用尽",
+    "Model quota reached": "模型配额已用尽",
+    "Weekly model quota reached": "每周模型配额已用尽",
+    "Quota reached": "配额已用尽",
+    "See Plans": "查看方案",
+    "View Plans": "查看方案",
+    "Upgrade Plan": "升级方案",
+    "Enable Overages": "启用超额抵扣",
+    "Buy AI Credits": "购买 AI 积分",
+    "Get More Credits": "获取更多积分",
+    "AI Credit overages": "AI 积分超额抵扣",
+    "Out of AI Credits": "AI 积分已用尽",
+    "Your plan's baseline quota will refresh on": "当前方案的基础配额刷新时间：",
+    "Your plan's baseline quota will refresh at": "当前方案的基础配额刷新时间：",
+    ". To continue using this model now, enable AI Credit overages.": "。如需立即继续使用此模型，请启用 AI 积分超额抵扣。",
+    "To continue using this model now, enable AI Credit overages.": "如需立即继续使用此模型，请启用 AI 积分超额抵扣。",
+    "To continue using this model now, upgrade your plan.": "如需立即继续使用此模型，请升级订阅方案。",
+    "To continue using this model now, upgrade your plan or enable AI Credit overages.": "如需立即继续使用此模型，请升级订阅方案或启用 AI 积分超额抵扣。",
     "Thinking effort": "思考强度",
     "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "控制模型在回复前投入的推理时间与额度。更高的强度能提升复杂问题的准确率，但响应更慢且消耗更多额度。",
     "Create with Prompt": "通过提示词创建",
@@ -144,7 +162,33 @@
     "just now": "刚刚",
     "Updated just now": "刚刚更新",
     "Thought for <1s": "思考不足 1 秒",
-    "Worked for <1s": "已工作不足 1 秒"
+    "Worked for <1s": "已工作不足 1 秒",
+    "Draft": "草稿",
+    "Saved draft": "已保存草稿",
+    "Draft saved": "草稿已保存",
+    "Unread reply": "未读回复",
+    "Unread replies": "未读回复",
+    "Expand composer": "展开输入框",
+    "Collapse composer": "收起输入框",
+    "Start dictation": "开始语音听写",
+    "Stop dictation": "停止语音听写",
+    "Dictate": "语音听写",
+    "Dictation": "语音听写",
+    "Follow up...": "继续追问...",
+    "Send a follow-up...": "发送追问...",
+    "Ask a follow-up...": "继续提问...",
+    "Step skipped": "步骤已跳过",
+    "Turn interrupted": "当前轮次已中断",
+    "Agent turn was interrupted": "Agent 执行轮次已中断",
+    "Retry turn": "重试本轮",
+    "View conversation": "查看对话",
+    "Return to conversation": "返回对话",
+    "Exit maximized view": "退出最大化视图",
+    "Maximize panel": "最大化面板",
+    "Restore panel": "还原面板",
+    "Update available": "发现新版本",
+    "Update ready": "更新已就绪",
+    "Restart to update": "重启以更新"
   },
   "patterns": [
     {
@@ -341,6 +385,71 @@
       "regex": "^Record Audio\\s+(.+)$",
       "flags": "",
       "replace": "语音输入 $1"
+    },
+    {
+      "regex": "^(\\d+)\\s+unread\\s+repl(?:y|ies)$",
+      "flags": "i",
+      "replace": "$1 条未读回复"
+    },
+    {
+      "regex": "^(\\d+)\\s+new\\s+repl(?:y|ies)$",
+      "flags": "i",
+      "replace": "$1 条新回复"
+    },
+    {
+      "regex": "^(\\d+)\\s+agents?\\s+running$",
+      "flags": "i",
+      "replace": "$1 个 Agent 运行中"
+    },
+    {
+      "regex": "^See\\s+(\\d+)\\s+more$",
+      "flags": "i",
+      "replace": "查看其余 $1 项"
+    },
+    {
+      "regex": "^Show\\s+(\\d+)\\s+more$",
+      "flags": "i",
+      "replace": "展开其余 $1 项"
+    },
+    {
+      "regex": "^Your plan's baseline quota will refresh (?:on|at) (.+?)\\.\\s*To continue using this model now, enable AI [Cc]redit overages\\.$",
+      "flags": "",
+      "replace": "当前方案的基础配额将于 $1 刷新。如需立即继续使用此模型，请启用 AI 积分超额抵扣。"
+    },
+    {
+      "regex": "^Your plan's baseline quota will refresh in (.+?)\\.\\s*To continue using this model now, enable AI [Cc]redit overages\\.$",
+      "flags": "",
+      "replace": "当前方案的基础配额将在 $1 后刷新。如需立即继续使用此模型，请启用 AI 积分超额抵扣。"
+    },
+    {
+      "regex": "^Your plan's baseline quota will refresh (?:on|at) (.+?)\\.\\s*To continue using this model now, upgrade your plan or enable AI [Cc]redit overages\\.$",
+      "flags": "",
+      "replace": "当前方案的基础配额将于 $1 刷新。如需立即继续使用此模型，请升级订阅方案或启用 AI 积分超额抵扣。"
+    },
+    {
+      "regex": "^Your plan's baseline quota will refresh (?:on|at) (.+?)\\.\\s*To continue using this model now, upgrade your plan\\.$",
+      "flags": "",
+      "replace": "当前方案的基础配额将于 $1 刷新。如需立即继续使用此模型，请升级订阅方案。"
+    },
+    {
+      "regex": "^Your plan's baseline quota will refresh (?:on|at) (.+?)\\.$",
+      "flags": "",
+      "replace": "当前方案的基础配额将于 $1 刷新。"
+    },
+    {
+      "regex": "^Your plan's baseline quota will refresh in (.+?)\\.$",
+      "flags": "",
+      "replace": "当前方案的基础配额将在 $1 后刷新。"
+    },
+    {
+      "regex": "^Your plan's quota will refresh (?:on|at) (.+?)\\.\\s*To continue using this model now, enable AI [Cc]redit overages\\.$",
+      "flags": "",
+      "replace": "当前方案的配额将于 $1 刷新。如需立即继续使用此模型，请启用 AI 积分超额抵扣。"
+    },
+    {
+      "regex": "^Your plan's quota will refresh (?:on|at) (.+?)\\.$",
+      "flags": "",
+      "replace": "当前方案的配额将于 $1 刷新。"
     }
   ]
 }

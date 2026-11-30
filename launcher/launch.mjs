@@ -48,8 +48,12 @@ function isExistingFile(filePath) {
 
 export function isInjectableCdpTarget(target) {
   if (!target || !target.webSocketDebuggerUrl) return false;
-  if (target.type !== 'page' && target.type !== 'webview') return false;
   const url = String(target.url || '').trim();
+  // Allow Antigravity UI plugin sidecar iframes (e.g. Swarm pane on plugin://)
+  if (target.type === 'iframe') {
+    return /^plugin:\/\//i.test(url);
+  }
+  if (target.type !== 'page' && target.type !== 'webview') return false;
   if (!url || url === 'about:blank') return true;
   // Never inject into DevTools, browser extensions, or external third-party web pages
   if (/^(devtools|chrome|chrome-extension|edge):\/\//i.test(url)) return false;

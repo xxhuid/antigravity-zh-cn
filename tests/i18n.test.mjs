@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createTranslator, shouldSkipElement } from '../engine/translator.js';
 import { mountLanguageUI } from '../engine/language-ui.js';
+import { bootstrapAntigravityI18n } from '../engine/runtime-entry.js';
 import {
   buildMainMenuHookSnippet,
   buildRendererPreloadSnippet,
@@ -798,6 +800,17 @@ test('scoped dictionaries, punctuation stripping, and hotkey suffix preservation
   assert.equal(realTranslator.translateString('Archive'), '归档');
   assert.equal(realTranslator.translateString('Updated 1:46'), '更新于 1:46');
   assert.equal(realTranslator.translateString('Worked for 1m'), '已工作 1 分钟');
+  assert.equal(realTranslator.translateString('Zoom'), '缩放');
+  assert.equal(realTranslator.translateString('See more'), '查看更多');
+  assert.equal(realTranslator.translateString('See 12 more'), '查看其余 12 项');
+  assert.equal(realTranslator.translateString('Update Available'), '发现新版本');
+  assert.equal(realTranslator.translateString('2 unread replies'), '2 条未读回复');
+  assert.equal(realTranslator.translateString('Saved draft'), '已保存草稿');
+  assert.equal(realTranslator.translateString('Plugins are disabled by your organization.'), '你的组织已禁用插件功能。');
+  assert.equal(
+    realTranslator.translateString("Your organization's prepaid balance is insufficient. Contact your administrator to add funds."),
+    '你的组织预付余额不足，请联系管理员充值。',
+  );
   assert.equal(realTranslator.translateString('Thought for 12s'), '已思考 12 秒');
   assert.equal(realTranslator.translateString('Connected'), '已连接');
   assert.equal(realTranslator.translateString('Local Windows environment'), '本地 Windows 环境');
@@ -1060,4 +1073,258 @@ test('inspectClientPatchStatus detects client upgrades that invalidated static p
 
   const linuxSh = fs.readFileSync(path.join(ROOT_DIR, 'Linux-一键汉化工具.sh'), 'utf8');
   assert.match(linuxSh, /scripts\/cli\.mjs/);
+});
+
+test('Swarm sidecar UI translates empty state & board chrome while protecting agent post bodies and syncing subframe locale', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+
+  // 1. Swarm empty state (with inline <code>/swarm</code>) + board scoped chrome + protected worker messages
+  const { win, doc, storage } = createMockEnv();
+  const emptySec = doc.createElement('section');
+  emptySec.setAttribute('data-testid', 'swarm-empty-state');
+  const emptyTitle = doc.createElement('h2');
+  emptyTitle.textContent = 'No swarm in this conversation';
+  const emptyBody = doc.createElement('p');
+  const emptyBefore = doc.createTextNode(
+    'Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with ',
+  );
+  const swarmCode = doc.createElement('code');
+  swarmCode.textContent = '/swarm';
+  const emptyDot = doc.createTextNode('.');
+  emptyBody.appendChild(emptyBefore);
+  emptyBody.appendChild(swarmCode);
+  emptyBody.appendChild(emptyDot);
+  const emptyHint = doc.createElement('p');
+  emptyHint.appendChild(doc.createElement('span'));
+  const watchingText = doc.createTextNode('Watching for a swarm');
+  emptyHint.appendChild(watchingText);
+  emptySec.appendChild(emptyTitle);
+  emptySec.appendChild(emptyBody);
+  emptySec.appendChild(emptyHint);
+
+  const board = doc.createElement('div');
+  board.setAttribute('data-testid', 'swarm-board');
+  const swarmTitle = doc.createElement('h1');
+  swarmTitle.setAttribute('data-testid', 'swarm-title');
+  swarmTitle.textContent = 'Board';
+  const liveLabel = doc.createElement('span');
+  liveLabel.textContent = 'Live';
+  const boardTab = doc.createElement('button');
+  boardTab.appendChild(doc.createTextNode('Board'));
+  const tabCount = doc.createElement('span');
+  tabCount.textContent = '12';
+  boardTab.appendChild(tabCount);
+  const msgBody = doc.createElement('div');
+  msgBody.className = 'msg-body md';
+  msgBody.textContent = 'Settings';
+  board.appendChild(swarmTitle);
+  board.appendChild(liveLabel);
+  board.appendChild(boardTab);
+  board.appendChild(msgBody);
+
+  doc.body.appendChild(emptySec);
+  doc.body.appendChild(board);
+
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+  translator.translateTree(doc.body);
+
+  assert.equal(emptyTitle.textContent, '当前对话尚无多代理协作');
+  assert.equal(
+    emptyBefore.nodeValue,
+    '请从对话中打开此面板以查看其多代理协作。在该对话中启动的协作会自动显示于此；启动命令： ',
+  );
+  assert.equal(swarmCode.textContent, '/swarm');
+  assert.equal(emptyDot.nodeValue, '.');
+  assert.equal(watchingText.nodeValue, '正在等待多代理协作启动');
+  assert.equal(liveLabel.textContent, '实时');
+  assert.equal(boardTab.childNodes[0].nodeValue, '看板');
+  assert.equal(tabCount.textContent, '12');
+  // Protected Swarm user/agent content must stay untouched
+  assert.equal(swarmTitle.textContent, 'Board');
+  assert.equal(msgBody.textContent, 'Settings');
+
+  // Round-trip back to English
+  translator.setLocale('en');
+  assert.equal(emptyTitle.textContent, 'No swarm in this conversation');
+  assert.equal(watchingText.nodeValue, 'Watching for a swarm');
+  assert.equal(liveLabel.textContent, 'Live');
+
+  // 2. Subframe bootstrap skips floating UI and synchronizes locale via postMessage with top window
+  const topEnv = createMockEnv();
+  const childEnv = createMockEnv();
+  const topMsgHandlers = [];
+  const childMsgHandlers = [];
+  topEnv.win.self = topEnv.win;
+  topEnv.win.top = topEnv.win;
+  topEnv.win.addEventListener = (t, fn) => {
+    if (t === 'message') topMsgHandlers.push(fn);
+  };
+  topEnv.win.postMessage = (data) => {
+    for (const fn of topMsgHandlers) fn({ data, source: childEnv.win });
+  };
+  childEnv.win.self = childEnv.win;
+  childEnv.win.top = topEnv.win;
+  childEnv.win.parent = topEnv.win;
+  childEnv.win.addEventListener = (t, fn) => {
+    if (t === 'message') childMsgHandlers.push(fn);
+  };
+  childEnv.win.postMessage = (data) => {
+    for (const fn of childMsgHandlers) fn({ data, source: topEnv.win });
+  };
+
+  const iframeEl = topEnv.doc.createElement('iframe');
+  iframeEl.contentWindow = childEnv.win;
+  topEnv.doc.body.appendChild(iframeEl);
+
+  const childHeading = childEnv.doc.createElement('h2');
+  childHeading.textContent = 'No swarm in this conversation';
+  childEnv.doc.body.appendChild(childHeading);
+
+  // Start Hub in English, then mount Swarm subframe -> subframe should sync to English without floating button
+  topEnv.storage.setItem('antigravity_i18n_locale', 'en');
+  const topApi = bootstrapAntigravityI18n(bundle, createTranslator, mountLanguageUI, {
+    window: topEnv.win,
+    document: topEnv.doc,
+    storage: topEnv.storage,
+  });
+  let uiMountedInChild = false;
+  const childApi = bootstrapAntigravityI18n(
+    bundle,
+    createTranslator,
+    () => {
+      uiMountedInChild = true;
+      return null;
+    },
+    { window: childEnv.win, document: childEnv.doc, storage: childEnv.storage },
+  );
+
+  assert.equal(topApi.isSubframe, false);
+  assert.equal(childApi.isSubframe, true);
+  assert.equal(uiMountedInChild, false, 'Subframe must not mount duplicate floating button or settings UI');
+  assert.equal(childApi.getLocale(), 'en');
+  assert.equal(childHeading.textContent, 'No swarm in this conversation');
+
+  // Switch Hub to zh-CN -> broadcasts to iframe automatically
+  topApi.setLocale('zh-CN');
+  assert.equal(childApi.getLocale(), 'zh-CN');
+  assert.equal(childHeading.textContent, '当前对话尚无多代理协作');
+
+  // 3. Main-process hook injects into plugin:// subframes and CDP filter allows plugin:// iframes only
+  const mainHookWithSubframe = buildMainMenuHookSnippet(
+    { 'zh-CN': { File: '文件' } },
+    'zh-CN',
+    'window.__TEST_SUBFRAME__ = true;',
+  );
+  assert.doesNotThrow(() => new Function(mainHookWithSubframe));
+  assert.ok(mainHookWithSubframe.includes('did-frame-finish-load'));
+  assert.ok(mainHookWithSubframe.includes("startsWith('plugin://')"));
+
+  assert.equal(
+    isInjectableCdpTarget({
+      type: 'iframe',
+      url: 'plugin://abc123def456/?conversationId=1',
+      webSocketDebuggerUrl: 'ws://1',
+    }),
+    true,
+  );
+  assert.equal(
+    isInjectableCdpTarget({
+      type: 'iframe',
+      url: 'https://example.com/embed',
+      webSocketDebuggerUrl: 'ws://1',
+    }),
+    false,
+  );
+});
+
+test('baseline model quota banner translates cleanly and Windows shortcut uses Antigravity.exe icon', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  assert.equal(translator.translateString('Baseline model quota reached'), '基础模型配额已用尽');
+  assert.equal(
+    translator.translateString(
+      "Your plan's baseline quota will refresh on 2026/12/4 21:02:12. To continue using this model now, enable AI Credit overages.",
+    ),
+    '当前方案的基础配额将于 2026/12/4 21:02:12 刷新。如需立即继续使用此模型，请启用 AI 积分超额抵扣。',
+  );
+  assert.equal(translator.translateString('See Plans'), '查看方案');
+  assert.equal(translator.translateString('Enable Overages'), '启用超额抵扣');
+  assert.equal(
+    translator.translateString(
+      'You have hit your weekly limit, it refreshes in 4 days, 11 hours. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier.',
+    ),
+    '已用尽本周额度，将在 4 天 11 小时后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。',
+  );
+  assert.equal(
+    translator.translateString(
+      'You have hit your 5-hour limit, it refreshes in 2 hours, 35 minutes. If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier.',
+    ),
+    '已用尽 5 小时额度，将在 2 小时 35 分钟后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。',
+  );
+
+  // Verify React-split adjacent text nodes inside quota banner merge and round-trip cleanly
+  const bannerBody = doc.createElement('p');
+  bannerBody.appendChild(doc.createTextNode("Your plan's baseline quota will refresh on "));
+  bannerBody.appendChild(doc.createTextNode('2026/12/4 21:02:12'));
+  bannerBody.appendChild(doc.createTextNode('. To continue using this model now, enable AI Credit overages.'));
+  doc.body.appendChild(bannerBody);
+  translator.translateTree(doc.body);
+  assert.equal(
+    bannerBody.textContent,
+    '当前方案的基础配额将于 2026/12/4 21:02:12 刷新。如需立即继续使用此模型，请启用 AI 积分超额抵扣。',
+  );
+  translator.setLocale('en');
+  assert.equal(
+    bannerBody.textContent,
+    "Your plan's baseline quota will refresh on 2026/12/4 21:02:12. To continue using this model now, enable AI Credit overages.",
+  );
+
+  // Verify start-windows.ps1 preserves UTF-8 BOM (required by Windows PowerShell 5.1) and sets IconLocation
+  const ps1Path = path.join(ROOT_DIR, 'launcher', 'start-windows.ps1');
+  const ps1Buf = fs.readFileSync(ps1Path);
+  assert.deepEqual([...ps1Buf.slice(0, 3)], [0xef, 0xbb, 0xbf], 'start-windows.ps1 must keep UTF-8 BOM');
+  const ps1Text = ps1Buf.toString('utf8');
+  assert.match(ps1Text, /\$Shortcut\.IconLocation\s*=\s*"\$IconExe,0"/);
+
+  if (process.platform === 'win32') {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-i18n-lnk-'));
+    try {
+      const mockExe = path.join(tmp, 'Antigravity.exe');
+      const tmpLnk = path.join(tmp, 'Antigravity (中文版).lnk');
+      fs.writeFileSync(mockExe, '');
+
+      execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-ExecutionPolicy',
+          'Bypass',
+          '-File',
+          ps1Path,
+          '-CreateShortcut',
+          '-ShortcutPath',
+          tmpLnk,
+          '-AppPath',
+          mockExe,
+        ],
+        { cwd: ROOT_DIR, stdio: 'pipe' },
+      );
+
+      assert.ok(fs.existsSync(tmpLnk), 'Shortcut .lnk file should be created');
+      const iconLoc = execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-Command',
+          `$s = (New-Object -ComObject WScript.Shell).CreateShortcut('${tmpLnk.replace(/'/g, "''")}'); Write-Output $s.IconLocation`,
+        ],
+        { encoding: 'utf8' },
+      ).trim();
+      assert.equal(iconLoc.toLowerCase(), `${mockExe.toLowerCase()},0`);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  }
 });

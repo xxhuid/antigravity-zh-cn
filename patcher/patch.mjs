@@ -90,9 +90,59 @@ export function buildHtmlScriptSnippet(runtimeJsCode) {
 }
 
 /**
- * Build an inline Electron main-process native Menu hook (translates File/Edit/View/Window/Help).
+ * Build an inline Electron main-process hook:
+ * 1) Native Menu translation (File/Edit/View/Window/Help)
+ * 2) Automatic injection into trusted `plugin://` UI sidecar iframes (e.g. Swarm board)
  */
-export function buildMainMenuHookSnippet(menuLocalesObj, defaultLocale = 'zh-CN') {
+export function buildMainMenuHookSnippet(menuLocalesObj, defaultLocale = 'zh-CN', runtimeJsCode = '') {
+  const safeRuntimeLiteral = runtimeJsCode
+    ? JSON.stringify(runtimeJsCode).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
+    : '';
+  const subframeLines = runtimeJsCode
+    ? [
+        `    const subframeRuntime = ${safeRuntimeLiteral};`,
+        `    const injectPluginFrame = (frame) => {`,
+        `      try {`,
+        `        if (!frame || (typeof frame.isDestroyed === 'function' && frame.isDestroyed())) return;`,
+        `        if (!frame.parent) return;`,
+        `        if (typeof frame.url !== 'string' || !frame.url.startsWith('plugin://')) return;`,
+        `        if (typeof frame.executeJavaScript === 'function') {`,
+        `          Promise.resolve(frame.executeJavaScript(subframeRuntime)).catch(() => {});`,
+        `        }`,
+        `      } catch {}`,
+        `    };`,
+        `    const scanPluginSubframes = (contents) => {`,
+        `      try {`,
+        `        const tree = contents && contents.mainFrame && contents.mainFrame.framesInSubtree;`,
+        `        if (Array.isArray(tree)) {`,
+        `          for (let i = 0; i < tree.length; i++) injectPluginFrame(tree[i]);`,
+        `        }`,
+        `      } catch {}`,
+        `    };`,
+        `    const attachContents = (contents) => {`,
+        `      if (!contents || typeof contents.on !== 'function') return;`,
+        `      contents.on('did-frame-finish-load', (_ev, isMainFrame, frameProcessId, frameRoutingId) => {`,
+        `        if (isMainFrame) return;`,
+        `        let frame = null;`,
+        `        if (electron.webFrameMain && typeof electron.webFrameMain.fromId === 'function') {`,
+        `          frame = electron.webFrameMain.fromId(frameProcessId, frameRoutingId);`,
+        `        }`,
+        `        if (frame) injectPluginFrame(frame);`,
+        `        else scanPluginSubframes(contents);`,
+        `      });`,
+        `      contents.on('did-finish-load', () => scanPluginSubframes(contents));`,
+        `      scanPluginSubframes(contents);`,
+        `    };`,
+        `    if (electron.app && typeof electron.app.on === 'function') {`,
+        `      electron.app.on('web-contents-created', (_event, contents) => attachContents(contents));`,
+        `    }`,
+        `    if (electron.webContents && typeof electron.webContents.getAllWebContents === 'function') {`,
+        `      const existing = electron.webContents.getAllWebContents();`,
+        `      for (let i = 0; i < existing.length; i++) attachContents(existing[i]);`,
+        `    }`,
+      ]
+    : [];
+
   return [
     '',
     MARKER_START,
@@ -100,27 +150,30 @@ export function buildMainMenuHookSnippet(menuLocalesObj, defaultLocale = 'zh-CN'
     `  try {`,
     `    if (typeof require !== 'function') return;`,
     `    const electron = require('electron');`,
-    `    if (!electron || !electron.Menu || typeof electron.Menu.buildFromTemplate !== 'function') return;`,
-    `    const allMenus = ${JSON.stringify(menuLocalesObj || {})};`,
-    `    const locale = (typeof process !== 'undefined' && process.env && process.env.ANTIGRAVITY_LOCALE) || ${JSON.stringify(defaultLocale)};`,
-    `    const dict = allMenus[locale] || {};`,
-    `    const origBuild = electron.Menu.buildFromTemplate.bind(electron.Menu);`,
-    `    const translateTemplate = (items) => {`,
-    `      if (!Array.isArray(items)) return items;`,
-    `      return items.map((item) => {`,
-    `        if (!item || typeof item !== 'object') return item;`,
-    `        const next = Object.assign({}, item);`,
-    `        if (typeof next.label === 'string') {`,
-    `          const clean = next.label.replace(/&/g, '').trim();`,
-    `          if (dict[clean]) next.label = dict[clean];`,
-    `        }`,
-    `        if (Array.isArray(next.submenu)) next.submenu = translateTemplate(next.submenu);`,
-    `        return next;`,
-    `      });`,
-    `    };`,
-    `    electron.Menu.buildFromTemplate = (tpl) => origBuild(translateTemplate(tpl));`,
+    `    if (!electron) return;`,
+    `    if (electron.Menu && typeof electron.Menu.buildFromTemplate === 'function') {`,
+    `      const allMenus = ${JSON.stringify(menuLocalesObj || {})};`,
+    `      const locale = (typeof process !== 'undefined' && process.env && process.env.ANTIGRAVITY_LOCALE) || ${JSON.stringify(defaultLocale)};`,
+    `      const dict = allMenus[locale] || {};`,
+    `      const origBuild = electron.Menu.buildFromTemplate.bind(electron.Menu);`,
+    `      const translateTemplate = (items) => {`,
+    `        if (!Array.isArray(items)) return items;`,
+    `        return items.map((item) => {`,
+    `          if (!item || typeof item !== 'object') return item;`,
+    `          const next = Object.assign({}, item);`,
+    `          if (typeof next.label === 'string') {`,
+    `            const clean = next.label.replace(/&/g, '').trim();`,
+    `            if (dict[clean]) next.label = dict[clean];`,
+    `          }`,
+    `          if (Array.isArray(next.submenu)) next.submenu = translateTemplate(next.submenu);`,
+    `          return next;`,
+    `        });`,
+    `      };`,
+    `      electron.Menu.buildFromTemplate = (tpl) => origBuild(translateTemplate(tpl));`,
+    `    }`,
+    ...subframeLines,
     `  } catch (e) {`,
-    `    console.warn('[antigravity-i18n] main menu hook skipped:', e);`,
+    `    console.warn('[antigravity-i18n] main hook skipped:', e);`,
     `  }`,
     `})();`,
     MARKER_END,
@@ -459,9 +512,9 @@ function main() {
 
   if (mainEntry) {
     const origMain = readAsarFileBuffer(backupPath, mainEntry, parsed).toString('utf8');
-    const menuSnippet = buildMainMenuHookSnippet(menuLocalesObj, args.locale);
+    const menuSnippet = buildMainMenuHookSnippet(menuLocalesObj, args.locale, runtimeJsCode);
     replacements.set(mainEntry, injectIntoSource(origMain, menuSnippet));
-    console.log(`[OK] 准备注入主进程原生菜单 Hook: ${mainEntry}`);
+    console.log(`[OK] 准备注入主进程原生菜单与插件面板 Hook: ${mainEntry}`);
   }
 
   const packedTmp = `${asarPath}.zh-cn.tmp`;

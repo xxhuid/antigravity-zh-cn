@@ -74,6 +74,9 @@ const STRICT_PROTECTED_SELECTORS = [
   '[data-customization-author]',
   '[data-plugin-description]',
   '[data-skill-description]',
+  '[data-testid="swarm-title"]',
+  '[data-testid="swarm-overview-plain"]',
+  '.msg-body',
 ];
 
 // Mixed containers: item names/plain text stay protected, while explicit UI action buttons inside can be translated

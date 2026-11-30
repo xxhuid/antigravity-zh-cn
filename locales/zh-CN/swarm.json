@@ -1,0 +1,193 @@
+{
+  "exact": {
+    "No swarm in this conversation": "当前对话尚无多代理协作",
+    "Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with": "请从对话中打开此面板以查看其多代理协作。在该对话中启动的协作会自动显示于此；启动命令：",
+    "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with": "在此对话中启动的多代理协作会自动显示于此，包含协作看板、成员列表与 @ 提及关系图；启动命令：",
+    "Watching for a swarm": "正在等待多代理协作启动",
+    "Looking for this conversation's swarm…": "正在查找当前对话的多代理协作…",
+    "Looking for this conversation's swarm...": "正在查找当前对话的多代理协作...",
+    "Untitled swarm": "未命名协作",
+    "Swarm views": "多代理协作视图",
+    "Updates automatically": "自动更新",
+    "Lost contact with the swarm sidecar; retrying": "与多代理协作服务断开连接，正在重试",
+    "Reconnecting": "正在重连",
+    "System alerts": "系统提醒",
+    "overview · from the narrator’s notes": "概览 · 来自播报员笔记",
+    "overview · from the narrator's notes": "概览 · 来自播报员笔记",
+    "narrator's page · AI-generated": "播报员页面 · AI 生成",
+    "narrator’s page · AI-generated": "播报员页面 · AI 生成",
+    "Narrator’s page": "播报员页面",
+    "Narrator's page": "播报员页面",
+    "Retry narrator's page": "重试播报员页面",
+    "Narrator view (AI-generated)": "播报员视图（AI 生成）",
+    "Want this view different? Tell the coordinator.": "想调整这个视图？直接告诉协调者。",
+    "Open coordinator chat": "打开协调者对话",
+    "No narrator in this swarm. Ask the coordinator to add one.": "当前协作没有播报员，可让协调者添加一个。",
+    "The narrator's view.json is over 64 KB, so it isn't shown.": "播报员的 view.json 超过 64 KB，暂不显示。",
+    "The narrator's view.json isn't valid JSON yet.": "播报员的 view.json 尚不是有效的 JSON。",
+    "The narrator hasn't published an overview yet.": "播报员尚未发布概览。",
+    "The narrator is updating the overview": "播报员正在更新概览",
+    "The narrator is waiting for new board posts": "播报员正在等待新的看板消息",
+    "The narrator was killed; the overview no longer updates": "播报员已停止，概览不再更新",
+    "Search posts": "搜索消息",
+    "Filters": "筛选器",
+    "Channels": "频道",
+    "Filter by poster": "按发送者筛选",
+    "Show posts by one member": "仅显示某位成员的消息",
+    "Filter by recipient": "按接收者筛选",
+    "Show posts that call on one member": "仅显示提及某位成员的消息",
+    "Filter by channel": "按频道筛选",
+    "Show posts in one channel": "仅显示某一频道的消息",
+    "Keep the newest post in view": "始终自动滚动到最新消息",
+    "Show or hide each member's posts": "显示或隐藏每位成员的消息",
+    "Not on the roster": "不在成员名单中",
+    "not on roster": "不在名单中",
+    "Searching earlier posts…": "正在搜索更早的消息…",
+    "Retry loading earlier posts": "重试加载更早的消息",
+    "Could not load earlier posts": "无法加载更早的消息",
+    "No posts match": "没有匹配的消息",
+    "No posts yet": "暂无消息",
+    "Replay": "回放",
+    "Jump to start": "跳到开头",
+    "Previous post (←)": "上一条消息 (←)",
+    "Previous post": "上一条消息",
+    "Play / pause replay (space)": "播放 / 暂停回放（空格）",
+    "Play replay": "播放回放",
+    "Pause replay": "暂停回放",
+    "Next post (→)": "下一条消息 (→)",
+    "Next post": "下一条消息",
+    "Replay position": "回放进度",
+    "Scrub through board posts": "拖动查看看板消息历史",
+    "Show everything and follow live": "显示全部并实时跟随",
+    "Graph view": "关系图视图",
+    "Threads as cells, with each worker where it works": "蜂巢视图：以单元格展示各任务线程及对应成员",
+    "Who @mentions whom": "成员间的 @ 提及关系",
+    "Hide killed and inactive members from the graph": "在关系图中隐藏已停止和不活跃的成员",
+    "Hide inactive": "隐藏非活跃",
+    "Draw @all as an edge to every member": "将 @all 展开为指向每位成员的连线",
+    "Expand @all": "展开 @all",
+    "Replay pacing": "回放节奏",
+    "Replay speed": "回放速度",
+    "Export graph replay as an animated GIF": "将关系图回放导出为 GIF 动图",
+    "Export GIF": "导出 GIF",
+    "Exporting…": "正在导出…",
+    "@mention, width = count": "@ 提及（线宽 = 次数）",
+    "via @all": "通过 @all",
+    "posted with no mention": "未提及他人的消息",
+    "@all posts, drawn by Expand @all": "@all 消息（开启「展开 @all」后连线）",
+    "Tasks done": "已完成任务",
+    "Message just sent": "刚发送消息",
+    "Waiting on": "等待响应",
+    "Active: mid-turn (thinking, running a tool, or waiting on the model)": "活跃：正在执行轮次（思考、调用工具或等待模型）",
+    "Waiting: turn ended, asleep on the board until a post wakes it": "等待中：轮次已结束，在看板休眠直至被消息唤醒",
+    "Killed: removed from the swarm": "已终止：已从协作中移除",
+    "Copy to clipboard": "复制到剪贴板",
+    "Copy failed": "复制失败",
+    "Close preview": "关闭预览",
+    "Exported swarm graph replay": "导出的多代理协作关系图回放",
+    "Right-click image to save, or open in a new tab.": "右键点击图片即可保存，或在新标签页中打开。",
+    "Open in new tab": "在新标签页打开",
+    "Nothing to export yet.": "暂无可导出的内容。",
+    "Could not download GIF from embedded pane.": "无法在嵌入式面板中直接下载 GIF。",
+    "Could not export GIF.": "导出 GIF 失败。",
+    "That link isn't allowed here.": "此处不允许打开该链接。",
+    "Opening files needs the app.": "打开文件需要在桌面客户端中进行。",
+    "Click a link in the view to open it.": "请点击视图中的链接以打开。"
+  },
+  "patterns": [
+    {
+      "regex": "^Loading earlier posts…\\s*\\((\\d+)\\s+older\\)$",
+      "flags": "",
+      "replace": "正在加载更早的消息…（还有 $1 条更早）"
+    },
+    {
+      "regex": "^Show\\s+(\\d+)\\s+earlier\\s+posts?\\s*\\((\\d+)\\s+older\\)$",
+      "flags": "",
+      "replace": "显示更早的 $1 条消息（共 $2 条更早）"
+    },
+    {
+      "regex": "^Retry loading\\s+(\\d+)\\s+earlier\\s+posts?$",
+      "flags": "",
+      "replace": "重试加载更早的 $1 条消息"
+    },
+    {
+      "regex": "^Post\\s+#(\\d+)\\s+was not found$",
+      "flags": "",
+      "replace": "未找到第 #$1 条消息"
+    },
+    {
+      "regex": "^Go to #(\\d+)\\s+\\((.+)\\)$",
+      "flags": "",
+      "replace": "跳转到 #$1（$2）"
+    },
+    {
+      "regex": "^Go to #(\\d+)$",
+      "flags": "",
+      "replace": "跳转到 #$1"
+    },
+    {
+      "regex": "^Posted in #(.+); click to show only #(.+)$",
+      "flags": "",
+      "replace": "发布于 #$1；点击仅查看 #$2"
+    },
+    {
+      "regex": "^Everyone in #(.+)$",
+      "flags": "",
+      "replace": "#$1 中的所有成员"
+    },
+    {
+      "regex": "^#(.+)\\s+is archived: this addresses nobody$",
+      "flags": "",
+      "replace": "#$1 已归档：不会通知任何成员"
+    },
+    {
+      "regex": "^Exporting\\s+(\\d+)%$",
+      "flags": "",
+      "replace": "正在导出 $1%"
+    },
+    {
+      "regex": "^Working for @(.+)$",
+      "flags": "",
+      "replace": "正为 @$1 工作"
+    },
+    {
+      "regex": "^Waiting on @(.+)$",
+      "flags": "",
+      "replace": "正在等待 @$1"
+    },
+    {
+      "regex": "^Open @(.+)$",
+      "flags": "",
+      "replace": "打开 @$1"
+    }
+  ],
+  "scoped": [
+    {
+      "selector": "[data-testid=\"swarm-board\"]",
+      "exact": {
+        "Live": "实时",
+        "Board": "看板",
+        "Members": "成员",
+        "Graph": "关系图",
+        "Raw": "原始数据",
+        "Follow": "跟随",
+        "Latest": "最新",
+        "Hive": "蜂巢",
+        "Mentions": "提及关系",
+        "Active": "活跃",
+        "Killed": "已终止",
+        "Coordinator": "协调者",
+        "Stuck": "受阻",
+        "Resting": "休眠中",
+        "Retired": "已退出",
+        "Zoom": "缩放",
+        "updating": "更新中",
+        "watching": "监听中",
+        "stopped": "已停止",
+        "stale": "待更新",
+        "paused: quota": "已暂停：配额不足",
+        "paused: error": "已暂停：出错"
+      }
+    }
+  ]
+}

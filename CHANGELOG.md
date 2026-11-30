@@ -2,6 +2,22 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.3] - 2026-11-29
+
+> **已实测适配客户端**：`Google Antigravity 2.36.0`（Windows 11 实机验证，兼容 `2.35.x+`）
+
+### 新增与优化
+
+- **多代理协作（Swarm）侧边栏与 `plugin://` 插件子框架完整汉化**：
+  - 新增 `locales/zh-CN/swarm.json`（覆盖空状态、协作看板、成员列表、关系图/蜂巢视图、回放与 GIF 导出、播报员视图等界面文案及 `[data-testid="swarm-board"]` 作用域词典），并严格保护协作标题、概览正文与成员消息内容不被误翻；
+  - 静态补丁主进程 Hook 与 CDP 启动器同步支持自动注入 `plugin://` 插件子框架，主窗口与子框架通过 `postMessage` 实时同步语言切换且避免重复挂载悬浮切换按钮。
+- **词库扩展至 825 条 UI 词条 + 22 条作用域词条 + 98 条动态正则**：
+  - 补全对话区「基础模型配额已用尽（`Baseline model quota reached`）」提示框、动态刷新时间及「查看方案 / 启用超额抵扣」按钮；
+  - 补全「设置 → 模型与用量」额度用尽提示（`You have hit your weekly limit / 5-hour limit...` 全时间单位与 AI 积分抵扣说明）；
+  - 补全企业组织策略、草稿/未读回复/语音听写/中断轮次、菜单栏（`Zoom`、`Check for Updates`、`Connect to WSL`、`View Changelog` 等）与通用操作词条。
+- **修复 Windows 桌面快捷方式显示 PowerShell 图标的问题**：
+  - 优化 `launcher/start-windows.ps1`：执行菜单 `[4]` 或 `-CreateShortcut` 创建桌面「Antigravity (中文版)」快捷方式时，自动检测本机 `Antigravity.exe`（并支持读取官方快捷方式兜底）作为 `IconLocation`，恢复原生 Antigravity 图标并减少启动时的终端闪烁。
+
 ## [0.3.2] - 2026-11-26
 
 > **已实测适配客户端**：`Google Antigravity 2.35.2`（Windows 11 实机验证，兼容 `2.35.x+`）

@@ -228,6 +228,8 @@
     "Five Hour Limit Remaining": "5 小时剩余额度",
     "You haven't used any of your weekly limit.": "尚未消耗本周额度。",
     "You haven't used any of your 5-hour limit.": "尚未消耗 5 小时额度。",
+    "If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier.": "如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。",
+    "If on a supported paid plan, you can use AI credits in the interim.": "如当前为支持的付费方案，期间可使用 AI 积分抵扣。",
 
     "Configure built-in browser, link opening, and browser subagent preferences.": "配置内置浏览器、链接打开方式与浏览器子代理偏好。",
     "Built-in Browser": "内置浏览器",
@@ -325,7 +327,20 @@
     "Describe your feedback...": "请输入你的反馈内容...",
     "Describe your issue...": "请描述你遇到的问题...",
     "Additional Information": "补充信息",
-    "Additional Context": "补充说明"
+    "Additional Context": "补充说明",
+    "Plugins are disabled by your organization.": "你的组织已禁用插件功能。",
+    "Marketplace is disabled by your organization.": "你的组织已禁用插件市场。",
+    "Disabled by your organization": "已被你的组织禁用",
+    "Disabled by organization": "已被组织禁用",
+    "Disabled by your administrator": "已被管理员禁用",
+    "Built-in plugin": "内置插件",
+    "Built-in plugins continue to work.": "内置插件仍可正常使用。",
+    "Your organization's prepaid balance is insufficient. Contact your administrator to add funds.": "你的组织预付余额不足，请联系管理员充值。",
+    "Prepaid balance is insufficient": "预付余额不足",
+    "Authorize in browser": "在浏览器中授权",
+    "Authorize with Google": "通过 Google 授权",
+    "Cloud Automations": "云端自动化",
+    "Authorize cloud automations": "授权云端自动化"
   },
   "patterns": [
     {
@@ -359,6 +374,16 @@
       "replace": "已使用部分每周额度，将在 $1 小时 $2 分钟后完全重置。"
     },
     {
+      "regex": "^You have used some of your weekly limit, it will fully refresh in (\\d+) hours?\\.$",
+      "flags": "i",
+      "replace": "已使用部分每周额度，将在 $1 小时后完全重置。"
+    },
+    {
+      "regex": "^You have used some of your weekly limit, it will fully refresh in (\\d+) minutes?\\.$",
+      "flags": "i",
+      "replace": "已使用部分每周额度，将在 $1 分钟后完全重置。"
+    },
+    {
       "regex": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.$",
       "flags": "i",
       "replace": "已使用部分 5 小时额度，将在 $1 小时 $2 分钟后完全重置。"
@@ -372,6 +397,96 @@
       "regex": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?\\.$",
       "flags": "i",
       "replace": "已使用部分 5 小时额度，将在 $1 小时后完全重置。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) days?, (\\d+) hours?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 天 $2 小时后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) days?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 天后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) hours?, (\\d+) minutes?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 小时 $2 分钟后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) hours?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 小时后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) minutes?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 分钟后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (.+?)\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (\\d+) hours?, (\\d+) minutes?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 小时 $2 分钟后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (\\d+) hours?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 小时后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (\\d+) minutes?\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 分钟后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (.+?)\\.\\s*If on a supported paid plan, you can use AI credits in the interim or upgrade to a higher tier\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 后重置。如当前为支持的付费方案，期间可使用 AI 积分抵扣或升级至更高方案。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) days?, (\\d+) hours?\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 天 $2 小时后重置。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) days?\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 天后重置。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) hours?, (\\d+) minutes?\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 小时 $2 分钟后重置。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) hours?\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 小时后重置。"
+    },
+    {
+      "regex": "^You have hit your weekly limit, it refreshes in (\\d+) minutes?\\.$",
+      "flags": "i",
+      "replace": "已用尽本周额度，将在 $1 分钟后重置。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (\\d+) hours?, (\\d+) minutes?\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 小时 $2 分钟后重置。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (\\d+) hours?\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 小时后重置。"
+    },
+    {
+      "regex": "^You have hit your 5-hour limit, it refreshes in (\\d+) minutes?\\.$",
+      "flags": "i",
+      "replace": "已用尽 5 小时额度，将在 $1 分钟后重置。"
     },
     {
       "regex": "^((?:Ctrl|Cmd|Alt|Option)\\+Enter|Enter)\\s+Queues after the turn$",
