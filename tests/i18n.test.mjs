@@ -1387,4 +1387,90 @@ test('global permissions custom preset controls translate cleanly', () => {
   assert.equal(translator.translateString('Folders'), '文件夹');
   assert.equal(translator.translateString('Add Folder'), '添加文件夹');
   assert.equal(translator.translateString('+ Add Folder'), '+ 添加文件夹');
+
+  // Enterprise / Business Models & Usage page (including inline <a>documentation</a> link)
+  assert.equal(translator.translateString('Your plan: Gemini Enterprise Standard'), '当前方案：Gemini Enterprise Standard');
+  assert.equal(translator.translateString('Managed by your organization.'), '由你的组织管理。');
+  assert.equal(translator.translateString('Model Quota'), '模型配额');
+
+  const quotaCard = doc.createElement('div');
+  const beforeLink = doc.createTextNode('For Antigravity Business consumption options, see ');
+  const docLink = doc.createElement('a');
+  docLink.textContent = 'documentation';
+  const afterLink = doc.createTextNode('.');
+  quotaCard.appendChild(beforeLink);
+  quotaCard.appendChild(docLink);
+  quotaCard.appendChild(afterLink);
+  doc.body.appendChild(quotaCard);
+
+  translator.translateTree(quotaCard);
+  assert.equal(beforeLink.nodeValue, '有关 Antigravity Business 的用量方案，请参阅 ');
+  assert.equal(docLink.textContent, '文档');
+  assert.equal(afterLink.nodeValue, '.');
+
+  translator.setLocale('en');
+  assert.equal(beforeLink.nodeValue, 'For Antigravity Business consumption options, see ');
+  assert.equal(docLink.textContent, 'documentation');
+  assert.equal(afterLink.nodeValue, '.');
+
+  // Enterprise Browser subagent disabled notice & Unaffiliated Conversations local permissions page
+  translator.setLocale('zh-CN');
+  assert.equal(
+    translator.translateString(
+      'The browser subagent has been disabled by your administrator. Contact your administrator to enable browser use.',
+    ),
+    '浏览器子代理已被你的管理员禁用。请联系管理员以启用浏览器功能。',
+  );
+  assert.equal(
+    translator.translateString('Agent settings and permissions for conversations outside of projects.'),
+    '项目外对话的 Agent 设置与权限。',
+  );
+  assert.equal(translator.translateString('Inherit Global'), '继承全局');
+  assert.equal(translator.translateString('File access rules'), '文件访问规则');
+  assert.equal(
+    translator.translateString('Configure allowed and denied paths for file reads and writes.'),
+    '配置允许和拒绝读写文件的路径规则。',
+  );
+  assert.equal(translator.translateString('Terminal commands'), '终端命令');
+  assert.equal(translator.translateString('Configure allowed terminal commands.'), '配置允许执行的终端命令。');
+  assert.equal(translator.translateString('Commands outside sandbox'), '沙箱外命令');
+  assert.equal(
+    translator.translateString('Configure allowed commands outside the sandbox.'),
+    '配置允许在沙箱外执行的命令。',
+  );
+  assert.equal(translator.translateString('MCP tools'), 'MCP 工具');
+  assert.equal(
+    translator.translateString('Configure external tools via Model Context Protocol.'),
+    '通过 Model Context Protocol 配置外部工具。',
+  );
+  assert.equal(translator.translateString('There are no customizations enabled.'), '当前未启用任何自定义配置。');
+
+  // Local Permissions subtitle split around inline Global Permissions & Learn more links
+  const localPermSub = doc.createElement('div');
+  const permBefore = doc.createTextNode('Also includes ');
+  const permGlobalLink = doc.createElement('a');
+  permGlobalLink.textContent = 'Global Permissions';
+  const permMid = doc.createTextNode(' when working in these conversations. ');
+  const permLearnMore = doc.createElement('a');
+  permLearnMore.textContent = 'Learn more';
+  const permDot = doc.createTextNode('.');
+  localPermSub.appendChild(permBefore);
+  localPermSub.appendChild(permGlobalLink);
+  localPermSub.appendChild(permMid);
+  localPermSub.appendChild(permLearnMore);
+  localPermSub.appendChild(permDot);
+  doc.body.appendChild(localPermSub);
+
+  translator.translateTree(localPermSub);
+  assert.equal(permBefore.nodeValue, '同时包含 ');
+  assert.equal(permGlobalLink.textContent, '全局权限');
+  assert.equal(permMid.nodeValue, ' （在这些对话中生效）。 ');
+  assert.equal(permLearnMore.textContent, '了解更多');
+  assert.equal(permDot.nodeValue, '.');
+
+  translator.setLocale('en');
+  assert.equal(permBefore.nodeValue, 'Also includes ');
+  assert.equal(permGlobalLink.textContent, 'Global Permissions');
+  assert.equal(permMid.nodeValue, ' when working in these conversations. ');
+  assert.equal(permLearnMore.textContent, 'Learn more');
 });

@@ -233,6 +233,14 @@
     "Terms of Service": "服务条款",
     "Privacy Policy": "隐私政策",
     "Google AI Plus users receive the minimum base limits on Antigravity. You can upgrade to Google AI Pro or above to receive higher rate limits.": "Google AI Plus 用户在 Antigravity 上享有基础起步额度。可升级至 Google AI Pro 或更高方案以获得更高的额度上限。",
+    "Managed by your organization.": "由你的组织管理。",
+    "Managed by your organization": "由你的组织管理",
+    "Managed by your administrator.": "由你的管理员管理。",
+    "Managed by your administrator": "由你的管理员管理",
+    "Model Quota": "模型配额",
+    "For Antigravity Business consumption options, see": "有关 Antigravity Business 的用量方案，请参阅",
+    "For Antigravity Business consumption options, see documentation.": "有关 Antigravity Business 的用量方案，请参阅文档。",
+    "documentation": "文档",
     "Model Credits": "模型积分",
     "Enable AI credit overages": "启用 AI 积分超额抵扣",
     "When toggled on, Antigravity will use your AI credits to fulfill model requests once you're out of model quota. Antigravity will always use your model quota first before using AI credits.": "开启后，当模型配额用尽时将使用 AI 积分继续处理请求。系统会始终优先消耗模型配额。",
@@ -263,6 +271,8 @@
     "Browser Subagent": "浏览器子代理",
     "Browser actuation rules": "浏览器操作权限规则",
     "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.": "配置浏览器子代理允许和拒绝访问的 URL。它直接运行在内置浏览器中，无需额外安装浏览器。",
+    "The browser subagent has been disabled by your administrator. Contact your administrator to enable browser use.": "浏览器子代理已被你的管理员禁用。请联系管理员以启用浏览器功能。",
+    "The browser subagent has been disabled by your organization. Contact your administrator to enable browser use.": "浏览器子代理已被你的组织禁用。请联系管理员以启用浏览器功能。",
 
     "App Settings": "应用设置",
     "Keep computer awake": "保持电脑唤醒",
@@ -363,6 +373,27 @@
     "Authorize cloud automations": "授权云端自动化",
 
     "Settings for conversations outside of projects.": "项目外对话的相关设置。",
+    "Agent settings and permissions for conversations outside of projects.": "项目外对话的 Agent 设置与权限。",
+    "Agent settings and permissions for this project.": "当前项目的 Agent 设置与权限。",
+    "Agent settings and permissions for conversations in this project.": "当前项目内对话的 Agent 设置与权限。",
+    "Inherit Global": "继承全局",
+    "Inherit from Global": "继承全局",
+    "Also includes": "同时包含",
+    "when working in these conversations.": "（在这些对话中生效）。",
+    "when working in these conversations": "（在这些对话中生效）",
+    "when working in this project.": "（在此项目中生效）。",
+    "when working in this project": "（在此项目中生效）",
+    "Also includes Global Permissions when working in these conversations.": "在这些对话中也会同时应用全局权限。",
+    "Also includes Global Permissions when working in this project.": "在此项目中也会同时应用全局权限。",
+    "File access rules": "文件访问规则",
+    "Configure allowed and denied paths for file reads and writes.": "配置允许和拒绝读写文件的路径规则。",
+    "Terminal commands": "终端命令",
+    "Configure allowed terminal commands.": "配置允许执行的终端命令。",
+    "Configure allowed and denied terminal commands.": "配置允许和拒绝执行的终端命令。",
+    "Commands outside sandbox": "沙箱外命令",
+    "Configure allowed commands outside the sandbox.": "配置允许在沙箱外执行的命令。",
+    "MCP tools": "MCP 工具",
+    "Configure external tools via Model Context Protocol.": "通过 Model Context Protocol 配置外部工具。",
     "Settings for this project.": "当前项目的相关设置。",
     "Settings for conversations in this project.": "当前项目内对话的相关设置。",
     "Manage project folders and settings.": "管理项目文件夹与设置。",
@@ -390,6 +421,8 @@
     "Token usage": "Token 占用",
     "Token budget": "Token 预算",
     "No customizations": "暂无自定义配置",
+    "There are no customizations enabled.": "当前未启用任何自定义配置。",
+    "No customizations enabled.": "未启用任何自定义配置。",
     "No rules configured": "暂未配置规则",
     "No skills configured": "暂未配置技能"
   },
@@ -573,6 +606,16 @@
       "regex": "^Plugin:\\s*(.+)$",
       "flags": "",
       "replace": "插件：$1"
+    },
+    {
+      "regex": "^For\\s+(.+?)\\s+consumption options,\\s*see$",
+      "flags": "i",
+      "replace": "有关 $1 的用量方案，请参阅"
+    },
+    {
+      "regex": "^For\\s+(.+?)\\s+consumption options,\\s*see\\s+documentation\\.?$",
+      "flags": "i",
+      "replace": "有关 $1 的用量方案，请参阅文档。"
     }
   ]
 }
