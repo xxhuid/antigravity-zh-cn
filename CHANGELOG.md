@@ -2,6 +2,17 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.4] - 2026-11-29
+
+> **已实测适配客户端**：`Google Antigravity 2.36.0`（Windows 11 实机验证，兼容 `2.35.x+` 与团队/企业版权限设置页）
+
+### 新增与优化
+
+- **词库扩展至 875 条 UI 词条 + 22 条作用域词条 + 101 条动态正则**：
+  - **补全「全局权限」自定义安全预设词条**：新增 `Security preset`（安全预设）、`Outside of folders file access policy`（文件夹外文件访问策略）、`Terminal command auto execution`（终端命令自动执行）及对应说明文本、`Always Ask` / `Require Review` / `Agent Decides` 等下拉策略选项，同时兼容个人版与团队/企业版界面；
+  - **补全「对话列表（未归属项目）」与「自定义配置」Token 明细词条**：新增 `Settings for conversations outside of projects.`、自定义配置 Token 预算与降级/排除说明、`Show/Hide N breakdowns` 动态展开/收起明细正则，以及技能卡片 `Global` / `Project` 与 `Plugin: <name>` 来源标签；
+  - **补全「项目设置」页面词条**：新增 `Manage project folders and settings.`、`Folders`、`+ Add Folder` 及常见项目管理操作文案（同时继续保持技能名称与扩展说明原文保护边界）。
+
 ## [0.3.3] - 2026-11-29
 
 > **已实测适配客户端**：`Google Antigravity 2.36.0`（Windows 11 实机验证，兼容 `2.35.x+`）

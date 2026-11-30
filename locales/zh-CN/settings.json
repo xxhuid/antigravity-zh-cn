@@ -37,7 +37,27 @@
     "Learn more.": "了解更多。",
     "Learn more": "了解更多",
     "Permission preset": "权限预设",
+    "Security preset": "安全预设",
     "Controls the actions the agent can take.": "控制 Agent 可以执行的操作范围。",
+    "Outside of folders file access policy": "文件夹外文件访问策略",
+    "Configures how the agent tries to access files outside of its working folders.": "配置 Agent 访问工作文件夹之外文件时的策略。",
+    "Terminal command auto execution": "终端命令自动执行",
+    "Controls whether terminal commands require your approval before running.": "控制运行终端命令前是否需要你的批准。",
+    "Always Ask": "始终询问",
+    "Require Review": "需要确认",
+    "Agent Decides": "由 Agent 决定",
+    "Ask Every Time": "每次询问",
+    "Ask Before Running": "运行前询问",
+    "Always Run": "始终自动运行",
+    "Auto Execute": "自动执行",
+    "Never Auto-Execute": "永不自动执行",
+    "Allow Read Only": "仅允许读取",
+    "Read Only": "仅允许读取",
+    "Never Allow": "始终禁止",
+    "Always Block": "始终阻止",
+    "Secure Mode": "安全模式",
+    "Review-driven": "审查优先",
+    "Agent-driven": "Agent 主导",
     "Tool permissions": "工具权限",
     "Modify permissions for file, terminal, and MCP tools.": "修改文件、终端与 MCP 工具的调用权限。",
     "Network access rules": "网络访问规则",
@@ -340,7 +360,38 @@
     "Authorize in browser": "在浏览器中授权",
     "Authorize with Google": "通过 Google 授权",
     "Cloud Automations": "云端自动化",
-    "Authorize cloud automations": "授权云端自动化"
+    "Authorize cloud automations": "授权云端自动化",
+
+    "Settings for conversations outside of projects.": "项目外对话的相关设置。",
+    "Settings for this project.": "当前项目的相关设置。",
+    "Settings for conversations in this project.": "当前项目内对话的相关设置。",
+    "Manage project folders and settings.": "管理项目文件夹与设置。",
+    "Folders": "文件夹",
+    "Add Folder": "添加文件夹",
+    "+ Add Folder": "+ 添加文件夹",
+    "Remove Folder": "移除文件夹",
+    "Project Folders": "项目文件夹",
+    "No folders added": "暂未添加文件夹",
+    "Rename Project": "重命名项目",
+    "Delete Project": "删除项目",
+    "Danger Zone": "危险操作",
+    "The breakdown below shows token usage from customizations like rules, skills, and MCP. If a budget is exceeded, large rules are demoted to path pointers and large customizations are excluded automatically.": "下方明细展示了规则、技能和 MCP 等自定义配置的 Token 占用情况。超出预算时，较大的规则将自动降级为路径引用，较大的自定义配置将被自动排除。",
+    "Show breakdowns": "展开明细",
+    "Hide breakdowns": "收起明细",
+    "Show breakdown": "展开明细",
+    "Hide breakdown": "收起明细",
+    "Global": "全局",
+    "Project": "项目",
+    "Plugin": "插件",
+    "Workflows": "工作流",
+    "Excluded": "已排除",
+    "Demoted": "已降级",
+    "Path pointer": "路径引用",
+    "Token usage": "Token 占用",
+    "Token budget": "Token 预算",
+    "No customizations": "暂无自定义配置",
+    "No rules configured": "暂未配置规则",
+    "No skills configured": "暂未配置技能"
   },
   "patterns": [
     {
@@ -507,6 +558,21 @@
       "regex": "^Send feedback as\\s+(.+)$",
       "flags": "",
       "replace": "使用 $1 提交反馈"
+    },
+    {
+      "regex": "^Show\\s+(\\d+)\\s+breakdowns?$",
+      "flags": "i",
+      "replace": "展开 $1 项明细"
+    },
+    {
+      "regex": "^Hide\\s+(\\d+)\\s+breakdowns?$",
+      "flags": "i",
+      "replace": "收起 $1 项明细"
+    },
+    {
+      "regex": "^Plugin:\\s*(.+)$",
+      "flags": "",
+      "replace": "插件：$1"
     }
   ]
 }

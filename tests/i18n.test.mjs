@@ -1328,3 +1328,63 @@ test('baseline model quota banner translates cleanly and Windows shortcut uses A
     }
   }
 });
+
+test('global permissions custom preset controls translate cleanly', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  assert.equal(translator.translateString('Global Permissions'), '全局权限');
+  assert.equal(translator.translateString('Security preset'), '安全预设');
+  assert.equal(
+    translator.translateString('Controls the actions the agent can take.'),
+    '控制 Agent 可以执行的操作范围。',
+  );
+  assert.equal(
+    translator.translateString('Outside of folders file access policy'),
+    '文件夹外文件访问策略',
+  );
+  assert.equal(
+    translator.translateString(
+      'Configures how the agent tries to access files outside of its working folders.',
+    ),
+    '配置 Agent 访问工作文件夹之外文件时的策略。',
+  );
+  assert.equal(translator.translateString('Always Ask'), '始终询问');
+  assert.equal(translator.translateString('Always Allow'), '始终允许');
+  assert.equal(translator.translateString('Always Deny'), '始终拒绝');
+  assert.equal(
+    translator.translateString('Terminal command auto execution'),
+    '终端命令自动执行',
+  );
+  assert.equal(
+    translator.translateString(
+      'Controls whether terminal commands require your approval before running.',
+    ),
+    '控制运行终端命令前是否需要你的批准。',
+  );
+  assert.equal(translator.translateString('Require Review'), '需要确认');
+  assert.equal(translator.translateString('Agent Decides'), '由 Agent 决定');
+
+  // Unaffiliated Conversations / Customizations token breakdown page
+  assert.equal(
+    translator.translateString('Settings for conversations outside of projects.'),
+    '项目外对话的相关设置。',
+  );
+  assert.equal(
+    translator.translateString(
+      'The breakdown below shows token usage from customizations like rules, skills, and MCP. If a budget is exceeded, large rules are demoted to path pointers and large customizations are excluded automatically.',
+    ),
+    '下方明细展示了规则、技能和 MCP 等自定义配置的 Token 占用情况。超出预算时，较大的规则将自动降级为路径引用，较大的自定义配置将被自动排除。',
+  );
+  assert.equal(translator.translateString('Show 8 breakdowns'), '展开 8 项明细');
+  assert.equal(translator.translateString('Hide 8 breakdowns'), '收起 8 项明细');
+  assert.equal(translator.translateString('Global'), '全局');
+  assert.equal(translator.translateString('Plugin: chrome-devtools-plugin'), '插件：chrome-devtools-plugin');
+
+  // Project settings page
+  assert.equal(translator.translateString('Manage project folders and settings.'), '管理项目文件夹与设置。');
+  assert.equal(translator.translateString('Folders'), '文件夹');
+  assert.equal(translator.translateString('Add Folder'), '添加文件夹');
+  assert.equal(translator.translateString('+ Add Folder'), '+ 添加文件夹');
+});
