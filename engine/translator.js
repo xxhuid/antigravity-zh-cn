@@ -54,16 +54,16 @@ const HARD_SKIP_SELECTORS = [
 ];
 
 // Strictly protected user/author content containers: nothing inside (including nested buttons) is translated
+const MARKDOWN_WRAPPER_SELECTORS = ['[data-markdown-root]', '.markdown-body', '.prose'];
+
 const STRICT_PROTECTED_SELECTORS = [
-  '[data-markdown-root]',
+  ...MARKDOWN_WRAPPER_SELECTORS,
   '[data-testid="user-message-content"]',
   '.user-message-content',
   '[data-testid="planner-response-text"]',
   '.planner-response-text',
   '[data-testid="user-input-step"]',
   '.user-input-step',
-  '.markdown-body',
-  '.prose',
   '[data-uri][data-quotable-inline]',
   '[data-testid="breadcrumb-segment"]',
   '.breadcrumb-segment',
@@ -110,11 +110,11 @@ const DEFAULT_EN_UI = {
   floatingHint: 'If hidden, press Ctrl+Alt+L (Cmd+Option+L on macOS) or re-enable it here anytime.',
   closeButton: 'Close',
   badgeLabel: 'EN',
-  badgeTooltip: 'Switch Antigravity UI Language (Ctrl+Alt+L)',
+  badgeTooltip: 'Switch Antigravity UI Language (Ctrl+Alt+L, drag to move)',
 };
 
 function isLikelyNonUIText(trimmed) {
-  if (!trimmed || trimmed.length > 260) return true;
+  if (!trimmed || trimmed.length > 400) return true;
   // Pure digits, punctuation, or whitespace (or non-ASCII-only text with no Latin letters)
   if (!/[A-Za-z]/.test(trimmed)) return true;
   if (/^[\d\s.,:;!?+\-*/=<>()[\]{}|\\/@#$%^&~`'"]+$/.test(trimmed)) return true;
@@ -243,6 +243,23 @@ function isExplicitActionControl(el) {
   return true;
 }
 
+function hasAncestorMatching(el, selector) {
+  if (!el || el.nodeType !== 1) return false;
+  if (typeof el.closest === 'function') {
+    try {
+      return Boolean(el.closest(selector));
+    } catch {
+      return false;
+    }
+  }
+  let cur = el.parentElement || (el.parentNode && el.parentNode.nodeType === 1 ? el.parentNode : null);
+  while (cur && cur.nodeType === 1) {
+    if (elementMatchesSelf(cur, selector)) return true;
+    cur = cur.parentElement || (cur.parentNode && cur.parentNode.nodeType === 1 ? cur.parentNode : null);
+  }
+  return false;
+}
+
 /**
  * Compute element translation mode given its parent's already-known mode (O(1) per element).
  */
@@ -258,7 +275,18 @@ function classifyElementFromParent(el, parentMode) {
   if (parentMode === MODE_PROTECTED_STRICT) return MODE_PROTECTED_STRICT;
 
   if (elementMatchesAnySelf(el, STRICT_PROTECTED_SELECTORS)) {
-    return MODE_PROTECTED_STRICT;
+    // System toast notifications (e.g. "Conversation Archived") reuse the shared Markdown
+    // renderer to embed inline icons/links. Allow translating their Markdown wrapper while
+    // keeping <code>/<pre>/other strict selectors and chat Markdown strictly protected.
+    const isToastMarkdownOnly =
+      elementMatchesAnySelf(el, MARKDOWN_WRAPPER_SELECTORS) &&
+      !STRICT_PROTECTED_SELECTORS.some(
+        (sel) => !MARKDOWN_WRAPPER_SELECTORS.includes(sel) && elementMatchesSelf(el, sel),
+      ) &&
+      hasAncestorMatching(el, '[data-testid="toast-notification"]');
+    if (!isToastMarkdownOnly) {
+      return MODE_PROTECTED_STRICT;
+    }
   }
 
   // Links inside conversation-row-sidebar carry conversation titles -> strict protection
@@ -1184,7 +1212,7 @@ export function createTranslator(bundle, options = {}) {
           core.length > 400 ||
           ignoredBrands.has(core) ||
           /^(Gemini|Claude|GPT|o1|o3)\b/.test(core) ||
-          (core.length <= 260 && isLikelyNonUIText(core)) ||
+          isLikelyNonUIText(core) ||
           /^https?:\/\//i.test(core) ||
           !hasLatin.test(core) ||
           hasCjk.test(core) ||

@@ -102,6 +102,7 @@ class MockElement extends MockNode {
     this.type = '';
     this.checked = false;
     this.selected = false;
+    this.style = {};
   }
   setAttribute(k, v) {
     this.attributes[k] = String(v);
@@ -221,6 +222,8 @@ function createMockEnv() {
   const winListeners = new Map();
   const win = {
     localStorage: storage,
+    innerWidth: 1200,
+    innerHeight: 800,
     addEventListener: (t, fn) => {
       if (!winListeners.has(t)) winListeners.set(t, []);
       winListeners.get(t).push(fn);
@@ -231,6 +234,10 @@ function createMockEnv() {
         t,
         list.filter((x) => x !== fn),
       );
+    },
+    dispatchEvent: (ev) => {
+      const list = winListeners.get(ev.type) || [];
+      for (const fn of [...list]) fn(ev);
     },
   };
   return { win, doc, storage };
@@ -1508,4 +1515,294 @@ test('global permissions custom preset controls translate cleanly', () => {
   assert.equal(permGlobalLink.textContent, 'Global Permissions');
   assert.equal(permMid.nodeValue, ' when working in these conversations. ');
   assert.equal(permLearnMore.textContent, 'Learn more');
+
+  // Team/Enterprise customizations, org policy tooltips, sandbox host notice & path permission dialog
+  translator.setLocale('zh-CN');
+  assert.equal(translator.translateString('Search customizations...'), '搜索自定义配置...');
+  assert.equal(translator.translateString('Built In'), '内置');
+  assert.equal(translator.translateString('Unlock the power of agent swarms.'), '解锁多代理协作的强大能力。');
+  assert.equal(translator.translateString('Skills & Rules'), '技能与规则');
+  assert.equal(translator.translateString('Custom Agents'), '自定义 Agent');
+  assert.equal(
+    translator.translateString('Your administrator has disabled MCP servers for this workspace.'),
+    '你的管理员已为此工作区禁用 MCP 服务器。',
+  );
+  assert.equal(translator.translateString('Disabled by organization policy'), '已被组织策略禁用');
+  assert.equal(
+    translator.translateString("Default needs the terminal sandbox, which isn't available on this host."),
+    '「默认」模式需要终端沙箱，但当前主机不支持此功能。',
+  );
+  assert.equal(translator.translateString('Allow read access to this path?'), '是否允许读取此路径？');
+  assert.equal(translator.translateString('Allow write access to this path?'), '是否允许写入此路径？');
+  assert.equal(
+    translator.translateString('Allow read access to C:/Users/ASUS/.gemini/config/mcp_config.json?'),
+    '是否允许读取 C:/Users/ASUS/.gemini/config/mcp_config.json？',
+  );
+  assert.equal(
+    translator.translateString('Yes, and always allow in this conversation'),
+    '是，且当前对话始终允许',
+  );
+  assert.equal(
+    translator.translateString("Yes, and always allow 'read_file' in this conversation"),
+    "是，且当前对话始终允许 'read_file'",
+  );
+  assert.equal(translator.translateString('Yes, and always allow'), '是，且始终允许');
+
+  // Model selector tooltip, Orchestrator effort suffix & plan upgrade button
+  assert.equal(translator.translateString('Select Model'), '选择模型');
+  assert.equal(translator.translateString('Select Model Ctrl+/'), '选择模型 Ctrl+/');
+  assert.equal(
+    translator.translateString('Applies to /btw and messages sent after this turn'),
+    '适用于 /btw 及本轮之后发送的消息',
+  );
+  assert.equal(translator.translateString('Upgrade to AI Ultra'), '升级至 AI Ultra');
+  assert.equal(translator.translateString('Upgrade to Team'), '升级至 Team');
+  assert.equal(translator.translateString('Gemini 4 Neon High'), 'Gemini 4 Neon 高');
+  assert.equal(translator.translateString('Gemini 4 Neon'), 'Gemini 4 Neon');
+});
+
+test('floating language badge supports dragging, viewport clamping, persistence, and click/drag separation', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+  const ui = mountLanguageUI(translator, { window: win, document: doc, storage });
+
+  const badge = doc.querySelector('[data-ag-i18n-ui="floating-badge"]');
+  assert.ok(badge, 'Floating badge should be mounted by default');
+  badge.getBoundingClientRect = () => ({ left: 1150, top: 750, width: 34, height: 34 });
+
+  // 1. Plain click (< 5px movement) opens the language modal
+  badge.dispatchEvent({ type: 'pointerdown', button: 0, pointerId: 1, clientX: 1167, clientY: 767 });
+  win.dispatchEvent({ type: 'pointermove', pointerId: 1, clientX: 1169, clientY: 768 });
+  win.dispatchEvent({ type: 'pointerup', pointerId: 1, clientX: 1169, clientY: 768 });
+  badge.dispatchEvent({ type: 'click' });
+  assert.ok(doc.querySelector('[data-ag-i18n-ui="modal-backdrop"]'), 'Click without drag should open modal');
+  ui.closeLanguageModal();
+
+  // 2. Dragging moves badge, persists clamped coordinates, and suppresses accidental click modal
+  badge.dispatchEvent({ type: 'pointerdown', button: 0, pointerId: 2, clientX: 1167, clientY: 767 });
+  win.dispatchEvent({ type: 'pointermove', pointerId: 2, clientX: 967, clientY: 567 });
+  assert.equal(badge.getAttribute('data-dragging'), 'true');
+  assert.equal(badge.style.left, '950px');
+  assert.equal(badge.style.top, '550px');
+  assert.equal(badge.style.right, 'auto');
+  assert.equal(badge.style.bottom, 'auto');
+
+  win.dispatchEvent({ type: 'pointerup', pointerId: 2, clientX: 967, clientY: 567 });
+  assert.equal(badge.getAttribute('data-dragging'), 'false');
+  badge.dispatchEvent({ type: 'click' });
+  assert.equal(
+    doc.querySelector('[data-ag-i18n-ui="modal-backdrop"]'),
+    null,
+    'Trailing click right after drag release must NOT open modal',
+  );
+  assert.deepEqual(JSON.parse(storage.getItem('antigravity_i18n_floating_pos')), { left: 950, top: 550 });
+
+  // 3. Window shrink re-clamps saved badge inside visible viewport
+  win.innerWidth = 600;
+  win.innerHeight = 400;
+  win.dispatchEvent({ type: 'resize' });
+  assert.equal(badge.style.left, '558px');
+  assert.equal(badge.style.top, '358px');
+
+  // 4. Re-mounting restores persisted position clamped to current viewport
+  ui.destroy();
+  const ui2 = mountLanguageUI(translator, { window: win, document: doc, storage });
+  const badge2 = doc.querySelector('[data-ag-i18n-ui="floating-badge"]');
+  assert.equal(badge2.style.left, '558px');
+  assert.equal(badge2.style.top, '358px');
+  ui2.destroy();
+});
+
+test('Antigravity 2.37.0 model selector plan groups, View Usage quota panel, and long settings descriptions translate cleanly', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  // 1. Plan-locked model group + plan footer + View Usage panel with React-split "% left" text nodes
+  const panel = doc.createElement('div');
+  panel.setAttribute('data-testid', 'model-selector-panel');
+
+  const lockedHeader = doc.createElement('div');
+  lockedHeader.textContent = 'Not available on your plan';
+  const upgradeAccess = doc.createElement('span');
+  upgradeAccess.textContent = 'Upgrade for access';
+  const planName = doc.createElement('span');
+  planName.textContent = 'Starter Quota';
+  const planSub = doc.createElement('span');
+  planSub.textContent = 'Higher limits on AI Pro';
+
+  // React renders `<span>{18}{"% left"}</span>` as two adjacent text nodes
+  const pctSpan = doc.createElement('span');
+  pctSpan.appendChild(doc.createTextNode('18'));
+  pctSpan.appendChild(doc.createTextNode('% left'));
+
+  const detailDaily = doc.createElement('span');
+  detailDaily.textContent = 'Daily limit, resets in 3h 20m';
+  const detailWeekly = doc.createElement('span');
+  detailWeekly.textContent = 'Weekly limit, resets in 4d 12h';
+  const detail5h = doc.createElement('span');
+  detail5h.textContent = '5h limit, resets in <1m';
+
+  panel.appendChild(lockedHeader);
+  panel.appendChild(upgradeAccess);
+  panel.appendChild(planName);
+  panel.appendChild(planSub);
+  panel.appendChild(pctSpan);
+  panel.appendChild(detailDaily);
+  panel.appendChild(detailWeekly);
+  panel.appendChild(detail5h);
+  doc.body.appendChild(panel);
+
+  translator.translateTree(panel);
+
+  assert.equal(lockedHeader.textContent, '当前订阅方案不可用');
+  assert.equal(upgradeAccess.textContent, '升级以获取访问权限');
+  assert.equal(planName.textContent, '入门配额');
+  assert.equal(planSub.textContent, '升级 AI Pro 获得更高额度');
+  assert.equal(pctSpan.textContent, '剩余 18%');
+  assert.equal(detailDaily.textContent, '每日额度，3 小时 20 分钟后重置');
+  assert.equal(detailWeekly.textContent, '每周额度，4 天 12 小时后重置');
+  assert.equal(detail5h.textContent, '5 小时额度，1 分钟内重置');
+
+  // Round-trip back to English preserves split text nodes and original text
+  translator.setLocale('en');
+  assert.equal(lockedHeader.textContent, 'Not available on your plan');
+  assert.equal(pctSpan.textContent, '18% left');
+  assert.equal(detailDaily.textContent, 'Daily limit, resets in 3h 20m');
+
+  // 2. Long 2.37.0 settings descriptions (>260 chars) & new UI panels
+  translator.setLocale('zh-CN');
+  assert.equal(translator.translateString('View plans'), '查看方案');
+  assert.equal(translator.translateString('No quota information available.'), '暂无配额信息。');
+  assert.equal(translator.translateString('Start paid Pro for Argon & Neon'), '开通付费 Pro 使用 Argon 与 Neon');
+  assert.equal(translator.translateString('Higher limits on AI Ultra'), '升级 AI Ultra 获得更高额度');
+  assert.equal(translator.translateString('Upgrade for highest rate limits'), '升级以获得最高额度上限');
+  assert.equal(translator.translateString('Terminal placement'), '终端显示位置');
+  assert.equal(translator.translateString('Bottom Panel'), '底部面板');
+  assert.equal(translator.translateString('Side Panel'), '侧边面板');
+  assert.equal(translator.translateString('No active terminals'), '暂无活动终端');
+  assert.equal(translator.translateString('Starting terminal…'), '正在启动终端…');
+  assert.equal(translator.translateString('Browser JavaScript execution policy'), '浏览器 JavaScript 执行策略');
+  assert.equal(translator.translateString('Context and quota indicator'), '上下文与配额指示器');
+  assert.equal(translator.translateString('GitHub Permissions'), 'GitHub 权限');
+  assert.equal(
+    translator.translateString(
+      'Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.',
+    ),
+    '允许 Agent 打开网址、读取网页并与浏览器内容交互。这能让 Agent 获取关键信息并进行验证，但集成浏览器也会增加遭遇外部恶意攻击面与安全漏洞的风险。',
+  );
+  assert.equal(
+    translator.translateString(
+      'The agent never asks for confirmation before executing terminal commands (except those in the Deny list). This provides the agent with the maximum ability to operate over long periods without intervention, but also has the highest risk of the agent executing an unsafe terminal command.',
+    ),
+    'Agent 在执行终端命令前从不请求确认（拒绝列表中的命令除外）。这能让 Agent 长时间自主运行而无需人工干预，但执行不安全终端命令的风险也最高。',
+  );
+
+  // 3. Settings search input, Models group tooltip, AI credits row, and Danger Zone Delete Project split DOM
+  const searchInput = doc.createElement('input');
+  searchInput.setAttribute('placeholder', 'Search settings');
+  searchInput.setAttribute('aria-label', 'Search settings');
+
+  const deleteDesc = doc.createElement('span');
+  const delPrefix = doc.createTextNode('Permanently delete');
+  const delSpace = doc.createTextNode(' ');
+  const delProjectName = doc.createElement('strong');
+  delProjectName.textContent = 'antigravity chinese';
+  const delIncluding = doc.createTextNode(' including ');
+  const delCounts = doc.createElement('strong');
+  delCounts.textContent = '17 active conversations and 1 archived conversation';
+  const delDot = doc.createTextNode('.');
+  deleteDesc.appendChild(delPrefix);
+  deleteDesc.appendChild(delSpace);
+  deleteDesc.appendChild(delProjectName);
+  deleteDesc.appendChild(delIncluding);
+  deleteDesc.appendChild(delCounts);
+  deleteDesc.appendChild(delDot);
+
+  const creditsRow = doc.createElement('div');
+  const creditsLabel = doc.createElement('span');
+  creditsLabel.textContent = 'Available AI credits: 0';
+  const seeActivity = doc.createElement('a');
+  seeActivity.textContent = 'See Activity';
+  const getMoreCredits = doc.createElement('a');
+  getMoreCredits.textContent = 'Get More AI Credits';
+  creditsRow.appendChild(creditsLabel);
+  creditsRow.appendChild(seeActivity);
+  creditsRow.appendChild(getMoreCredits);
+
+  const groupTooltip = doc.createElement('div');
+  groupTooltip.textContent =
+    'Models within this group: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Orchestrator (Neon), Orchestrator (Carbon), Orchestrator (Argon)';
+
+  const container = doc.createElement('div');
+  container.appendChild(searchInput);
+  container.appendChild(deleteDesc);
+  container.appendChild(creditsRow);
+  container.appendChild(groupTooltip);
+  doc.body.appendChild(container);
+
+  translator.translateTree(container);
+
+  assert.equal(searchInput.getAttribute('placeholder'), '搜索设置');
+  assert.equal(searchInput.getAttribute('aria-label'), '搜索设置');
+  assert.equal(delPrefix.nodeValue, '永久删除');
+  assert.equal(delProjectName.textContent, 'antigravity chinese');
+  assert.equal(delIncluding.nodeValue, ' 包含 ');
+  assert.equal(delCounts.textContent, '17 个活跃对话和 1 个已归档对话');
+  assert.equal(creditsLabel.textContent, '可用 AI 积分：0');
+  assert.equal(seeActivity.textContent, '查看使用记录');
+  assert.equal(getMoreCredits.textContent, '获取更多 AI 积分');
+  assert.equal(
+    groupTooltip.textContent,
+    '此分组包含的模型：Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Orchestrator (Neon), Orchestrator (Carbon), Orchestrator (Argon)',
+  );
+
+  // 4. Markdown-rendered system toast (`isMarkdown: true` inside `[data-testid="toast-notification"]`)
+  //    MUST translate title & body while still protecting inline <code> and non-toast Markdown roots
+  const toast = doc.createElement('div');
+  toast.setAttribute('data-testid', 'toast-notification');
+  const toastTitleMd = doc.createElement('div');
+  toastTitleMd.setAttribute('data-markdown-root', 'true');
+  toastTitleMd.textContent = 'Conversation Archived';
+  const toastMsgMd = doc.createElement('div');
+  toastMsgMd.setAttribute('data-markdown-root', 'true');
+  const toastP = doc.createElement('p');
+  const toastPrefix = doc.createTextNode('View archived in the sidebar (');
+  const toastIcon = doc.createElement('svg');
+  const toastSuffix = doc.createTextNode(' menu).');
+  toastP.appendChild(toastPrefix);
+  toastP.appendChild(toastIcon);
+  toastP.appendChild(toastSuffix);
+  const toastCode = doc.createElement('code');
+  toastCode.textContent = 'Settings';
+  toastMsgMd.appendChild(toastP);
+  toastMsgMd.appendChild(toastCode);
+  const toastUndo = doc.createElement('button');
+  toastUndo.textContent = 'Undo';
+  toast.appendChild(toastTitleMd);
+  toast.appendChild(toastMsgMd);
+  toast.appendChild(toastUndo);
+
+  const chatMd = doc.createElement('div');
+  chatMd.setAttribute('data-markdown-root', 'true');
+  chatMd.textContent = 'Conversation Archived';
+
+  doc.body.appendChild(toast);
+  doc.body.appendChild(chatMd);
+
+  translator.translateTree(toast);
+  translator.translateTree(chatMd);
+
+  assert.equal(toastTitleMd.textContent, '对话已归档');
+  assert.equal(toastPrefix.nodeValue, '在侧边栏中查看已归档对话（');
+  assert.equal(toastSuffix.nodeValue, ' 菜单）。');
+  assert.equal(toastCode.textContent, 'Settings');
+  assert.equal(toastUndo.textContent, '撤销');
+  assert.equal(chatMd.textContent, 'Conversation Archived');
+
+  translator.setLocale('en');
+  assert.equal(toastTitleMd.textContent, 'Conversation Archived');
+  assert.equal(toastPrefix.nodeValue, 'View archived in the sidebar (');
+  assert.equal(toastSuffix.nodeValue, ' menu).');
 });

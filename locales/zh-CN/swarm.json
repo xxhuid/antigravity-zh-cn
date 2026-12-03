@@ -1,6 +1,7 @@
 {
   "exact": {
     "No swarm in this conversation": "当前对话尚无多代理协作",
+    "Unlock the power of agent swarms.": "解锁多代理协作的强大能力。",
     "Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with": "请从对话中打开此面板以查看其多代理协作。在该对话中启动的协作会自动显示于此；启动命令：",
     "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with": "在此对话中启动的多代理协作会自动显示于此，包含协作看板、成员列表与 @ 提及关系图；启动命令：",
     "Watching for a swarm": "正在等待多代理协作启动",

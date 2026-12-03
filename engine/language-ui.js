@@ -6,8 +6,11 @@
  */
 
 const STORAGE_KEY_FLOATING = 'antigravity_i18n_floating_btn';
+const STORAGE_KEY_FLOATING_POS = 'antigravity_i18n_floating_pos';
 const STORAGE_KEY_DEBUG = 'antigravity_i18n_debug';
 const STYLE_ID = 'ag-i18n-styles';
+const DRAG_THRESHOLD_PX = 5;
+const FLOATING_EDGE_MARGIN = 8;
 
 // Unique Settings -> General page subtitle (mounts Language settings in one clean place)
 const SETTINGS_SUBTITLE_ANCHORS = new Set([
@@ -185,7 +188,9 @@ const UI_CSS = `
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,6 +200,12 @@ const UI_CSS = `
   opacity: 0.84;
 }
 [data-ag-i18n-ui="floating-badge"]:hover {
+  transform: scale(1.06);
+  opacity: 1;
+}
+[data-ag-i18n-ui="floating-badge"][data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
   transform: scale(1.06);
   opacity: 1;
 }
@@ -791,11 +802,202 @@ export function mountLanguageUI(translator, options = {}) {
 
   let badgeEl = null;
   let modalBackdropEl = null;
+  let cleanupBadgeDrag = null;
+
+  function readFloatingPosition() {
+    try {
+      if (storage && typeof storage.getItem === 'function') {
+        const raw = storage.getItem(STORAGE_KEY_FLOATING_POS);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          typeof parsed.left === 'number' &&
+          Number.isFinite(parsed.left) &&
+          typeof parsed.top === 'number' &&
+          Number.isFinite(parsed.top)
+        ) {
+          return { left: parsed.left, top: parsed.top };
+        }
+      }
+    } catch {
+      // Ignore storage or JSON errors
+    }
+    return null;
+  }
+
+  function saveFloatingPosition(pos) {
+    try {
+      if (storage && typeof storage.setItem === 'function' && pos) {
+        storage.setItem(STORAGE_KEY_FLOATING_POS, JSON.stringify({ left: pos.left, top: pos.top }));
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
+  function clampFloatingPosition(left, top) {
+    const vw = win && typeof win.innerWidth === 'number' ? win.innerWidth : 0;
+    const vh = win && typeof win.innerHeight === 'number' ? win.innerHeight : 0;
+    if (vw <= 0 || vh <= 0) {
+      return { left: Math.round(left), top: Math.round(top) };
+    }
+    const rect = badgeEl && typeof badgeEl.getBoundingClientRect === 'function' ? badgeEl.getBoundingClientRect() : null;
+    const w = rect && rect.width > 0 ? rect.width : 34;
+    const h = rect && rect.height > 0 ? rect.height : 34;
+    const maxLeft = Math.max(FLOATING_EDGE_MARGIN, vw - w - FLOATING_EDGE_MARGIN);
+    const maxTop = Math.max(FLOATING_EDGE_MARGIN, vh - h - FLOATING_EDGE_MARGIN);
+    return {
+      left: Math.round(Math.min(Math.max(FLOATING_EDGE_MARGIN, left), maxLeft)),
+      top: Math.round(Math.min(Math.max(FLOATING_EDGE_MARGIN, top), maxTop)),
+    };
+  }
+
+  function applyFloatingPosition(pos) {
+    if (!badgeEl || !badgeEl.style || !pos) return;
+    badgeEl.style.left = `${pos.left}px`;
+    badgeEl.style.top = `${pos.top}px`;
+    badgeEl.style.right = 'auto';
+    badgeEl.style.bottom = 'auto';
+  }
+
+  function attachBadgeInteractions(el) {
+    let dragging = false;
+    let moved = false;
+    let suppressNextClick = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let originLeft = 0;
+    let originTop = 0;
+    let lastPos = null;
+
+    const detachMoveListeners = () => {
+      if (win && typeof win.removeEventListener === 'function') {
+        win.removeEventListener('pointermove', onPointerMove);
+        win.removeEventListener('pointerup', onPointerEnd);
+        win.removeEventListener('pointercancel', onPointerEnd);
+      }
+    };
+
+    const onPointerMove = (ev) => {
+      if (!dragging || !ev) return;
+      if (activePointerId !== null && ev.pointerId !== undefined && ev.pointerId !== activePointerId) {
+        return;
+      }
+      const dx = (ev.clientX || 0) - startX;
+      const dy = (ev.clientY || 0) - startY;
+      if (!moved && Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) {
+        return;
+      }
+      if (!moved) {
+        moved = true;
+        el.setAttribute('data-dragging', 'true');
+      }
+      if (typeof ev.preventDefault === 'function') ev.preventDefault();
+      lastPos = clampFloatingPosition(originLeft + dx, originTop + dy);
+      applyFloatingPosition(lastPos);
+    };
+
+    const onPointerEnd = (ev) => {
+      if (!dragging) return;
+      if (activePointerId !== null && ev && ev.pointerId !== undefined && ev.pointerId !== activePointerId) {
+        return;
+      }
+      dragging = false;
+      el.setAttribute('data-dragging', 'false');
+      detachMoveListeners();
+      if (
+        activePointerId !== null &&
+        typeof el.releasePointerCapture === 'function'
+      ) {
+        try {
+          el.releasePointerCapture(activePointerId);
+        } catch {
+          // Ignore if capture was already released
+        }
+      }
+      activePointerId = null;
+      if (moved && lastPos) {
+        saveFloatingPosition(lastPos);
+        suppressNextClick = true;
+        setTimeout(() => {
+          suppressNextClick = false;
+        }, 0);
+      }
+      moved = false;
+    };
+
+    const onPointerDown = (ev) => {
+      if (!ev) return;
+      if (typeof ev.button === 'number' && ev.button !== 0) return;
+      dragging = true;
+      moved = false;
+      lastPos = null;
+      activePointerId = ev.pointerId !== undefined ? ev.pointerId : null;
+      startX = ev.clientX || 0;
+      startY = ev.clientY || 0;
+
+      const rect = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
+      if (rect && (rect.width > 0 || rect.height > 0 || rect.left !== 0 || rect.top !== 0)) {
+        originLeft = rect.left;
+        originTop = rect.top;
+      } else {
+        const saved = readFloatingPosition();
+        const vw = win && typeof win.innerWidth === 'number' && win.innerWidth > 0 ? win.innerWidth : 800;
+        const vh = win && typeof win.innerHeight === 'number' && win.innerHeight > 0 ? win.innerHeight : 600;
+        originLeft = saved ? saved.left : vw - 50;
+        originTop = saved ? saved.top : vh - 50;
+      }
+
+      if (activePointerId !== null && typeof el.setPointerCapture === 'function') {
+        try {
+          el.setPointerCapture(activePointerId);
+        } catch {
+          // Ignore in synthetic/mock events
+        }
+      }
+      if (win && typeof win.addEventListener === 'function') {
+        win.addEventListener('pointermove', onPointerMove);
+        win.addEventListener('pointerup', onPointerEnd);
+        win.addEventListener('pointercancel', onPointerEnd);
+      }
+    };
+
+    const onClick = () => {
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        return;
+      }
+      openLanguageModal();
+    };
+
+    el.addEventListener('pointerdown', onPointerDown);
+    el.addEventListener('click', onClick);
+
+    return () => {
+      detachMoveListeners();
+      el.removeEventListener('pointerdown', onPointerDown);
+      el.removeEventListener('click', onClick);
+    };
+  }
+
+  function handleResize() {
+    if (!badgeEl) return;
+    const saved = readFloatingPosition();
+    if (saved) {
+      applyFloatingPosition(clampFloatingPosition(saved.left, saved.top));
+    }
+  }
 
   function syncFloatingBadge() {
     if (!doc.body) return;
     const enabled = isFloatingEnabled();
     if (!enabled) {
+      if (cleanupBadgeDrag) {
+        cleanupBadgeDrag();
+        cleanupBadgeDrag = null;
+      }
       if (badgeEl && badgeEl.parentNode) {
         badgeEl.parentNode.removeChild(badgeEl);
       }
@@ -808,8 +1010,13 @@ export function mountLanguageUI(translator, options = {}) {
       badgeEl = doc.createElement('button');
       badgeEl.type = 'button';
       badgeEl.setAttribute('data-ag-i18n-ui', 'floating-badge');
-      badgeEl.addEventListener('click', () => openLanguageModal());
+      badgeEl.setAttribute('data-dragging', 'false');
       doc.body.appendChild(badgeEl);
+      const saved = readFloatingPosition();
+      if (saved) {
+        applyFloatingPosition(clampFloatingPosition(saved.left, saved.top));
+      }
+      cleanupBadgeDrag = attachBadgeInteractions(badgeEl);
     }
     badgeEl.textContent = ui.badgeLabel || translator.getLocale().slice(0, 2).toUpperCase();
     badgeEl.setAttribute('title', ui.badgeTooltip);
@@ -962,6 +1169,7 @@ export function mountLanguageUI(translator, options = {}) {
   if (win && typeof win.addEventListener === 'function') {
     win.addEventListener('keydown', handleKeydown);
     win.addEventListener('click', handleClick, false);
+    win.addEventListener('resize', handleResize);
   }
 
   return {
@@ -973,10 +1181,15 @@ export function mountLanguageUI(translator, options = {}) {
     destroy() {
       unsubscribe();
       closeLanguageModal();
+      if (cleanupBadgeDrag) {
+        cleanupBadgeDrag();
+        cleanupBadgeDrag = null;
+      }
       if (badgeEl && badgeEl.parentNode) badgeEl.parentNode.removeChild(badgeEl);
       if (win && typeof win.removeEventListener === 'function') {
         win.removeEventListener('keydown', handleKeydown);
         win.removeEventListener('click', handleClick, false);
+        win.removeEventListener('resize', handleResize);
       }
     },
   };

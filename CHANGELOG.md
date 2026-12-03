@@ -2,6 +2,24 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.6] - 2026-12-02
+
+> **已实测适配客户端**：`Google Antigravity 2.37.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.37.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **全面适配 Antigravity `2.37.0` 模型选择器与额度浮层**：
+  - 补全套餐锁定模型分组（`Not available on your plan` / `Upgrade for access`）、各档位套餐升级页脚（`Starter Quota`、`Higher limits on AI Pro/Ultra`、`Start paid Pro for Argon & Neon`、`Upgrade for highest rate limits`）及 `View Usage` 额度浮层文案；
+  - 新增 20 条单配额池合并重置时间动态正则（`Daily/Weekly/Nh limit, resets in ...`）及通用 `Nh/Nd limit` 正则。
+- **修复 2.37.0 系统 Markdown Toast 漏翻问题**：
+  - 针对 2.37.0 将带内联图标的系统通知（如 `Conversation Archived` / `View archived in the sidebar (≡ menu).`）渲染进 `[data-markdown-root]` 的变化，在 `engine/translator.js` 中仅对 `[data-testid="toast-notification"]` 内的 Markdown 包装层放行翻译，同时继续严格保护 Toast 内 `<code>` 及聊天区 Markdown 正文；
+  - 同步补全 `Customize Sidebar` 变体、`Dismiss notification` 与项目归档/删除通知词条。
+- **悬浮语言切换按钮支持自由拖拽**：
+  - 优化 `engine/language-ui.js`，支持按住拖动右下角悬浮切换按钮、自动限制在视口内并持久化保存位置，窗口缩放时自动重新吸附，同时准确区分拖拽与点击事件。
+- **词库扩展至 1238 条 UI 词条 + 22 条作用域词条 + 151 条动态正则，引擎长文案上限放宽至 400 字符**：
+  - 补全设置页搜索框（`Search settings`）、模型分组悬浮提示（`Models within this group: ...`）、模型积分展开行（`Available AI credits: N` / `See Activity` / `Get More AI Credits`）；
+  - 补全项目设置危险区「删除项目」拆分文案（含活跃/归档对话计数动态正则）及确认弹窗、账号页遥测与项目 ID、网络/终端/插件/GitHub 权限页、发送快捷键、终端显示位置与底部终端空态面板、浏览器 JS 执行策略、上下文与配额指示器、路径权限审批弹窗、组织策略提示及 Orchestrator 思考强度后缀词条。
+
 ## [0.3.5] - 2026-11-29
 
 > **已实测适配客户端**：`Google Antigravity 2.36.0`（Windows 11 实机验证，兼容 `2.35.x+` 及企业版 / Business 方案设置页）

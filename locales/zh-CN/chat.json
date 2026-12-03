@@ -66,9 +66,47 @@
     "Yes, allow for this session": "是，本次会话允许",
     "Yes, always allow": "是，始终允许",
     "Yes, and always allow": "是，且始终允许",
+    "Yes, and always allow in this conversation": "是，且当前对话始终允许",
+    "Yes, always allow in this conversation": "是，当前对话始终允许",
+    "Yes, allow in this conversation": "是，在当前对话中允许",
+    "Yes, allow for this conversation": "是，仅当前对话允许",
+    "Yes, and always allow for this conversation": "是，且当前对话始终允许",
+    "Yes, and always allow in this project": "是，且当前项目始终允许",
+    "Yes, and always allow in this workspace": "是，且当前工作区始终允许",
+    "Yes, and always allow for this project": "是，且当前项目始终允许",
+    "Yes, and always allow for this workspace": "是，且当前工作区始终允许",
     "Yes, and always allow '": "是，且始终允许 '",
     "in this conversation": "（仅当前对话）",
     "' in this conversation": "'（仅当前对话）",
+    "Allow read access to this path?": "是否允许读取此路径？",
+    "Allow write access to this path?": "是否允许写入此路径？",
+    "Allow read and write access to this path?": "是否允许读写此路径？",
+    "Allow read/write access to this path?": "是否允许读写此路径？",
+    "Allow access to this path?": "是否允许访问此路径？",
+    "Allow read access to this file?": "是否允许读取此文件？",
+    "Allow write access to this file?": "是否允许写入此文件？",
+    "Allow read and write access to this file?": "是否允许读写此文件？",
+    "Allow access to this file?": "是否允许访问此文件？",
+    "Allow read access to this directory?": "是否允许读取此目录？",
+    "Allow write access to this directory?": "是否允许写入此目录？",
+    "Allow read and write access to this directory?": "是否允许读写此目录？",
+    "Allow access to this directory?": "是否允许访问此目录？",
+    "Allow read access to this folder?": "是否允许读取此文件夹？",
+    "Allow write access to this folder?": "是否允许写入此文件夹？",
+    "Allow read and write access to this folder?": "是否允许读写此文件夹？",
+    "Allow access to this folder?": "是否允许访问此文件夹？",
+    "Allow read access to this URL?": "是否允许读取此 URL？",
+    "Allow access to this URL?": "是否允许访问此 URL？",
+    "Allow access to this domain?": "是否允许访问此域名？",
+    "Allow access to this site?": "是否允许访问此网站？",
+    "Allow running this command?": "是否允许运行此命令？",
+    "Allow executing this command?": "是否允许执行此命令？",
+    "Allow running this tool?": "是否允许运行此工具？",
+    "Allow calling this tool?": "是否允许调用此工具？",
+    "Allow this MCP tool?": "是否允许调用此 MCP 工具？",
+    "Allow this command?": "是否允许执行此命令？",
+    "Allow this action?": "是否允许此操作？",
+    "Allow this request?": "是否允许此请求？",
     "(tell the agent what to do instead)": "（改为告诉 Agent 应该怎么做）",
     "tell the agent what to do instead": "改为告诉 Agent 应该怎么做",
     "No, deny": "否，拒绝",
@@ -99,16 +137,41 @@
     "New Worktree": "新建工作树 (Worktree)",
     "Worktrees are available for Git repositories": "仅 Git 仓库支持工作树 (Worktree)",
     "No Model Selected": "未选择模型",
+    "Select Model": "选择模型",
+    "Change Model": "切换模型",
+    "Select Project": "选择项目",
+    "Select Environment": "选择环境",
+    "Select Permission": "选择权限",
+    "Select Permission Mode": "选择权限模式",
+    "Applies to /btw and messages sent after this turn": "适用于 /btw 及本轮之后发送的消息",
+    "Applies to /btw and messages sent after this turn.": "适用于 /btw 及本轮之后发送的消息。",
+    "Applies to messages sent after this turn": "适用于本轮之后发送的消息",
+    "Applies to messages sent after this turn.": "适用于本轮之后发送的消息。",
+    "Applies to the next message": "适用于下一条消息",
+    "Applies to this conversation": "适用于当前对话",
     "Model": "模型",
+    "Best of N Models": "Best of N 模型",
+    "No models available": "暂无可用模型",
+    "Not available on your plan": "当前订阅方案不可用",
+    "Upgrade for access": "升级以获取访问权限",
     "Orchestrator": "编排器",
     "Leaving Soon": "即将下线",
     "Notice": "提示",
     "View Usage": "查看用量",
     "Usage": "用量",
+    "Refreshing...": "正在刷新...",
+    "No quota information available.": "暂无配额信息。",
+    "Daily limit": "每日额度",
     "Weekly limit": "每周额度",
     "5h limit": "5 小时额度",
     "Resets soon": "即将重置",
     "Resets in <1m": "1 分钟内重置",
+    "Starter Quota": "入门配额",
+    "Antigravity Starter Quota": "Antigravity 入门配额",
+    "Higher limits on AI Pro": "升级 AI Pro 获得更高额度",
+    "Start paid Pro for Argon & Neon": "开通付费 Pro 使用 Argon 与 Neon",
+    "Higher limits on AI Ultra": "升级 AI Ultra 获得更高额度",
+    "Upgrade for highest rate limits": "升级以获得最高额度上限",
     "Baseline model quota reached": "基础模型配额已用尽",
     "Model quota reached": "模型配额已用尽",
     "Weekly model quota reached": "每周模型配额已用尽",
@@ -116,6 +179,12 @@
     "See Plans": "查看方案",
     "View Plans": "查看方案",
     "Upgrade Plan": "升级方案",
+    "Upgrade to AI Ultra": "升级至 AI Ultra",
+    "Upgrade to AI Pro": "升级至 AI Pro",
+    "Upgrade to AI Plus": "升级至 AI Plus",
+    "Upgrade to Google AI Ultra": "升级至 Google AI Ultra",
+    "Upgrade to Google AI Pro": "升级至 Google AI Pro",
+    "Upgrade to Google AI Plus": "升级至 Google AI Plus",
     "Enable Overages": "启用超额抵扣",
     "Buy AI Credits": "购买 AI 积分",
     "Get More Credits": "获取更多积分",
@@ -188,7 +257,15 @@
     "Restore panel": "还原面板",
     "Update available": "发现新版本",
     "Update ready": "更新已就绪",
-    "Restart to update": "重启以更新"
+    "Restart to update": "重启以更新",
+    "No active terminals": "暂无活动终端",
+    "Starting terminal...": "正在启动终端...",
+    "Starting terminal…": "正在启动终端…",
+    "New Terminal": "新建终端",
+    "Creating the forked conversation...": "正在创建分支对话...",
+    "Fork warning": "分支警告",
+    "Failed to fork conversation": "创建分支对话失败",
+    "Voice speed": "语音语速"
   },
   "patterns": [
     {
@@ -332,7 +409,47 @@
       "replace": "晚上好，$1。"
     },
     {
-      "regex": "^Allow\\s+(.+)\\?$",
+      "regex": "^Allow\\s+read\\s+and\\s+write\\s+access\\s+to\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许读写 $1？"
+    },
+    {
+      "regex": "^Allow\\s+read/write\\s+access\\s+to\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许读写 $1？"
+    },
+    {
+      "regex": "^Allow\\s+read\\s+access\\s+to\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许读取 $1？"
+    },
+    {
+      "regex": "^Allow\\s+write\\s+access\\s+to\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许写入 $1？"
+    },
+    {
+      "regex": "^Allow\\s+access\\s+to\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许访问 $1？"
+    },
+    {
+      "regex": "^Allow\\s+running\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许运行 $1？"
+    },
+    {
+      "regex": "^Allow\\s+executing\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许执行 $1？"
+    },
+    {
+      "regex": "^Allow\\s+calling\\s+(.+?)\\s*\\?$",
+      "flags": "",
+      "replace": "是否允许调用 $1？"
+    },
+    {
+      "regex": "^Allow\\s+(.+?)\\s*\\?$",
       "flags": "",
       "replace": "是否允许 $1？"
     },
@@ -340,6 +457,21 @@
       "regex": "^Yes, and always allow\\s+(.+?)\\s+in this conversation$",
       "flags": "",
       "replace": "是，且当前对话始终允许 $1"
+    },
+    {
+      "regex": "^Yes, always allow\\s+(.+?)\\s+in this conversation$",
+      "flags": "",
+      "replace": "是，当前对话始终允许 $1"
+    },
+    {
+      "regex": "^Yes, and always allow\\s+(.+?)\\s+in this workspace$",
+      "flags": "",
+      "replace": "是，且当前工作区始终允许 $1"
+    },
+    {
+      "regex": "^Yes, and always allow\\s+(.+?)\\s+in this project$",
+      "flags": "",
+      "replace": "是，且当前项目始终允许 $1"
     },
     {
       "regex": "^Yes, and always allow\\s+(.+)$",
@@ -350,6 +482,106 @@
       "regex": "^(\\d+)%\\s+left$",
       "flags": "i",
       "replace": "剩余 $1%"
+    },
+    {
+      "regex": "^Daily limit,\\s*resets in <1m$",
+      "flags": "i",
+      "replace": "每日额度，1 分钟内重置"
+    },
+    {
+      "regex": "^Daily limit,\\s*resets in (\\d+)d\\s+(\\d+)h$",
+      "flags": "i",
+      "replace": "每日额度，$1 天 $2 小时后重置"
+    },
+    {
+      "regex": "^Daily limit,\\s*resets in (\\d+)h\\s+(\\d+)m$",
+      "flags": "i",
+      "replace": "每日额度，$1 小时 $2 分钟后重置"
+    },
+    {
+      "regex": "^Daily limit,\\s*resets in (\\d+)d$",
+      "flags": "i",
+      "replace": "每日额度，$1 天后重置"
+    },
+    {
+      "regex": "^Daily limit,\\s*resets in (\\d+)h$",
+      "flags": "i",
+      "replace": "每日额度，$1 小时后重置"
+    },
+    {
+      "regex": "^Daily limit,\\s*resets in (\\d+)m$",
+      "flags": "i",
+      "replace": "每日额度，$1 分钟后重置"
+    },
+    {
+      "regex": "^Weekly limit,\\s*resets in <1m$",
+      "flags": "i",
+      "replace": "每周额度，1 分钟内重置"
+    },
+    {
+      "regex": "^Weekly limit,\\s*resets in (\\d+)d\\s+(\\d+)h$",
+      "flags": "i",
+      "replace": "每周额度，$1 天 $2 小时后重置"
+    },
+    {
+      "regex": "^Weekly limit,\\s*resets in (\\d+)h\\s+(\\d+)m$",
+      "flags": "i",
+      "replace": "每周额度，$1 小时 $2 分钟后重置"
+    },
+    {
+      "regex": "^Weekly limit,\\s*resets in (\\d+)d$",
+      "flags": "i",
+      "replace": "每周额度，$1 天后重置"
+    },
+    {
+      "regex": "^Weekly limit,\\s*resets in (\\d+)h$",
+      "flags": "i",
+      "replace": "每周额度，$1 小时后重置"
+    },
+    {
+      "regex": "^Weekly limit,\\s*resets in (\\d+)m$",
+      "flags": "i",
+      "replace": "每周额度，$1 分钟后重置"
+    },
+    {
+      "regex": "^(\\d+)h limit,\\s*resets in <1m$",
+      "flags": "i",
+      "replace": "$1 小时额度，1 分钟内重置"
+    },
+    {
+      "regex": "^(\\d+)h limit,\\s*resets in (\\d+)d\\s+(\\d+)h$",
+      "flags": "i",
+      "replace": "$1 小时额度，$2 天 $3 小时后重置"
+    },
+    {
+      "regex": "^(\\d+)h limit,\\s*resets in (\\d+)h\\s+(\\d+)m$",
+      "flags": "i",
+      "replace": "$1 小时额度，$2 小时 $3 分钟后重置"
+    },
+    {
+      "regex": "^(\\d+)h limit,\\s*resets in (\\d+)d$",
+      "flags": "i",
+      "replace": "$1 小时额度，$2 天后重置"
+    },
+    {
+      "regex": "^(\\d+)h limit,\\s*resets in (\\d+)h$",
+      "flags": "i",
+      "replace": "$1 小时额度，$2 小时后重置"
+    },
+    {
+      "regex": "^(\\d+)h limit,\\s*resets in (\\d+)m$",
+      "flags": "i",
+      "replace": "$1 小时额度，$2 分钟后重置"
+    },
+    {
+      "regex": "^(\\d+)h limit$",
+      "flags": "i",
+      "replace": "$1 小时额度"
+    },
+    {
+      "regex": "^(\\d+)d limit$",
+      "flags": "i",
+      "replace": "$1 天额度"
     },
     {
       "regex": "^Resets in (\\d+)d\\s+(\\d+)h$",
@@ -450,6 +682,36 @@
       "regex": "^Your plan's quota will refresh (?:on|at) (.+?)\\.$",
       "flags": "",
       "replace": "当前方案的配额将于 $1 刷新。"
+    },
+    {
+      "regex": "^Upgrade to\\s+(.+)$",
+      "flags": "",
+      "replace": "升级至 $1"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Extra High$",
+      "flags": "",
+      "replace": "$1 极高"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+High$",
+      "flags": "",
+      "replace": "$1 高"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Medium$",
+      "flags": "",
+      "replace": "$1 中"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Low$",
+      "flags": "",
+      "replace": "$1 低"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Minimal$",
+      "flags": "",
+      "replace": "$1 极简"
     }
   ]
 }
