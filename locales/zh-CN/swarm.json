@@ -160,6 +160,11 @@
       "regex": "^Open @(.+)$",
       "flags": "",
       "replace": "打开 @$1"
+    },
+    {
+      "regex": "^Narrator read up to #(\\d+) of (\\d+)$",
+      "flags": "",
+      "replace": "播报员已读至第 #$1 条（共 $2 条）"
     }
   ],
   "scoped": [

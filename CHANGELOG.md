@@ -2,6 +2,25 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.7] - 2026-12-03
+
+> **已实测适配客户端**：`Google Antigravity 2.38.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.38.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **修复项目名与分支名误翻（如项目文件夹 `Default` 被翻译成「默认」）**：
+  - 在 `engine/translator.js` 中将 `[data-testid="project-selector-item"]` 与 `[data-project-name]` 纳入混合保护边界，保留项目文件夹原名与 `title` 属性的同时，仍正常翻译项内悬浮的「项目设置」操作按钮；
+  - 对底部项目选择按钮 `[data-testid="project-selector-trigger"]` 增加内置占位词白名单（`Select Project` / `Select Workspace` / `No Project` / `New Workspace`），选中真实项目后原样保留项目名且不进入未翻译词条扫描结果；
+  - 同步保护 Git 分支选择器（`branch-pill-label` / `branch-option`）、GitHub 仓库项、SSH 主机项及 `2.38.0` 新增的语音转写、自动化指令与桌面操作描述容器。
+- **悬浮语言切换按钮新增即时自定义悬浮提示**：
+  - 优化 `engine/language-ui.js`，悬停或聚焦悬浮切换按钮时立即淡入显示深色圆角提示条（`点击切换语言 · 按住可拖动 (Ctrl+Alt+L)`），替代延迟较长的系统原生 `title` 提示；
+  - 自动贴边防裁切，拖至窗口顶部边缘时自动翻转到按钮下方，按下拖动或移出时立即隐藏，切换语言即时刷新文案。
+- **全面适配 Antigravity `2.38.0` 新功能与托盘菜单**：
+  - 词库扩展至 **1424 条 UI 词条 + 29 条作用域词条 + 178 条动态正则 + 62 条原生菜单/托盘词条**；
+  - 补全节日装饰（`Hide snow` / `Hide Seasonal Touches` / `Seasonal touches`）、配额重置次数（`Banked Resets` 及确认弹窗与过期倒计时）、桌面操作权限与审批卡片（含作用域词典）及 macOS 权限引导；
+  - 补全内置浏览器浏览数据管理（`Browsing data` / `Cookies by Site` / `Download location`）、下载抽屉与 Chrome Cookie 导入全流程、账号隐私（`Hide name and email`）、`API Keys` / `Gemini API Key`、提示音音量、语音听写与录音管理、工作区信任弹窗及远程环境暂停/限流提示；
+  - 修复 `patcher/patch.mjs` 原生菜单 Hook 剥离 Electron 字面 `&&` 助记符的问题，补全桌面操作托盘菜单（`Review in Hub` / `Deny & Stop` / `Stop all agents`）。
+
 ## [0.3.6] - 2026-12-02
 
 > **已实测适配客户端**：`Google Antigravity 2.37.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.37.x+` 及团队/企业版设置页）

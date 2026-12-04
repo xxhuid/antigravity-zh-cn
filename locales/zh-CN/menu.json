@@ -57,6 +57,10 @@
     "View Changelog": "查看更新日志",
     "Open Logs": "打开日志目录",
     "Report Issue": "反馈问题",
-    "Learn More": "了解更多"
+    "Learn More": "了解更多",
+    "Review in Hub": "在 Hub 中查看",
+    "Stop": "停止",
+    "Deny & Stop": "拒绝并停止",
+    "Stop all agents": "停止所有 Agent"
   }
 }

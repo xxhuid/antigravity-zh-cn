@@ -162,7 +162,7 @@ export function buildMainMenuHookSnippet(menuLocalesObj, defaultLocale = 'zh-CN'
     `          if (!item || typeof item !== 'object') return item;`,
     `          const next = Object.assign({}, item);`,
     `          if (typeof next.label === 'string') {`,
-    `            const clean = next.label.replace(/&/g, '').trim();`,
+    `            const clean = next.label.replace(/&&/g, '\\u0000').replace(/&/g, '').replace(/\\u0000/g, '&').trim();`,
     `            if (dict[clean]) next.label = dict[clean];`,
     `          }`,
     `          if (Array.isArray(next.submenu)) next.submenu = translateTemplate(next.submenu);`,

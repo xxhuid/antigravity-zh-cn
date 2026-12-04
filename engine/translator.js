@@ -68,6 +68,10 @@ const STRICT_PROTECTED_SELECTORS = [
   '[data-testid="breadcrumb-segment"]',
   '.breadcrumb-segment',
   '[data-project-label]',
+  '[data-testid="project-selector-github-repo-item"]',
+  '[data-testid="ssh-host-project-item"]',
+  '[data-testid="branch-pill-label"]',
+  '[data-testid="branch-option"]',
   '[data-testid="conversation-title"]',
   '[data-testid="customization-name"]',
   '[data-testid="customization-description"]',
@@ -76,6 +80,13 @@ const STRICT_PROTECTED_SELECTORS = [
   '[data-skill-description]',
   '[data-testid="swarm-title"]',
   '[data-testid="swarm-overview-plain"]',
+  '[data-testid="voice-user-message"]',
+  '[data-testid="voice-agent-message"]',
+  '[data-testid="voice-transcript-summary"]',
+  '[data-testid="automation-name"]',
+  '[data-testid="automation-instructions-text"]',
+  '[data-testid="automation-command-text"]',
+  '[data-testid="computer-confirmation-message"]',
   '.msg-body',
 ];
 
@@ -85,7 +96,18 @@ const MIXED_PROTECTED_SELECTORS = [
   '[role="treeitem"]',
   '[data-testid="conversation-row-sidebar"]',
   '[data-testid="project-header"]',
+  '[data-testid="project-selector-item"]',
+  '[data-project-name]',
 ];
+
+// Fixed UI placeholder labels allowed inside `[data-testid="project-selector-trigger"]`;
+// any other text inside it is a user-defined project/workspace folder name (e.g. "Default") and must stay verbatim.
+const PROJECT_SELECTOR_TRIGGER_PLACEHOLDERS = new Set([
+  'Select Project',
+  'Select Workspace',
+  'No Project',
+  'New Workspace',
+]);
 
 const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label'];
 
@@ -110,7 +132,7 @@ const DEFAULT_EN_UI = {
   floatingHint: 'If hidden, press Ctrl+Alt+L (Cmd+Option+L on macOS) or re-enable it here anytime.',
   closeButton: 'Close',
   badgeLabel: 'EN',
-  badgeTooltip: 'Switch Antigravity UI Language (Ctrl+Alt+L, drag to move)',
+  badgeTooltip: 'Click to switch language · Hold to drag (Ctrl+Alt+L)',
 };
 
 function isLikelyNonUIText(trimmed) {
@@ -236,6 +258,7 @@ function isExplicitActionControl(el) {
   if (
     getElementAttr(el, 'data-uri') !== null ||
     getElementAttr(el, 'data-project-label') !== null ||
+    getElementAttr(el, 'data-project-name') !== null ||
     getElementAttr(el, 'data-quotable-inline') !== null
   ) {
     return false;
@@ -699,6 +722,16 @@ export function createTranslator(bundle, options = {}) {
   function resolveNodeTranslation(node, sourceText, parent) {
     // Guard against mis-translating split English phrases like `<span>No</span> automations yet`
     if (AMBIGUOUS_SHORT_WORDS.has(sourceText.trim()) && isFollowedByEnglishSibling(node)) {
+      return sourceText;
+    }
+
+    // Protect user project/workspace folder names (e.g. a folder literally named "Default")
+    // inside the composer project selector pill while still translating built-in placeholders.
+    if (
+      parent &&
+      hasAncestorMatching(parent, '[data-testid="project-selector-trigger"]') &&
+      !PROJECT_SELECTOR_TRIGGER_PLACEHOLDERS.has(sourceText.trim())
+    ) {
       return sourceText;
     }
 
@@ -1207,6 +1240,12 @@ export function createTranslator(bundle, options = {}) {
 
         const raw = originalTextMap.get(node) || node.nodeValue || '';
         const core = normalizeWhitespace(raw);
+        if (
+          hasAncestorMatching(parent, '[data-testid="project-selector-trigger"]') &&
+          !PROJECT_SELECTOR_TRIGGER_PLACEHOLDERS.has(core)
+        ) {
+          continue;
+        }
         if (
           !core ||
           core.length > 400 ||

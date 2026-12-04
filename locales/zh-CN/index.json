@@ -4,7 +4,7 @@
   "nativeName": "简体中文",
   "direction": "ltr",
   "author": "xxhuid",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "ui": {
     "sectionTitle": "界面语言",
     "settingLabel": "显示语言 (Language)",
@@ -18,7 +18,7 @@
     "scanNoneLabel": "当前页面已全部翻译！",
     "closeButton": "关闭",
     "badgeLabel": "中",
-    "badgeTooltip": "切换 Antigravity 界面语言 (Ctrl+Alt+L，可拖动调整位置)"
+    "badgeTooltip": "点击切换语言 · 按住可拖动 (Ctrl+Alt+L)"
   },
   "modules": [
     "sidebar.json",

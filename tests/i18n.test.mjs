@@ -1568,11 +1568,44 @@ test('floating language badge supports dragging, viewport clamping, persistence,
   const ui = mountLanguageUI(translator, { window: win, document: doc, storage });
 
   const badge = doc.querySelector('[data-ag-i18n-ui="floating-badge"]');
+  const tooltip = doc.querySelector('[data-ag-i18n-ui="floating-tooltip"]');
   assert.ok(badge, 'Floating badge should be mounted by default');
+  assert.ok(tooltip, 'Custom hover tooltip should be mounted with floating badge');
+  assert.equal(tooltip.getAttribute('data-visible'), 'false');
+  assert.equal(tooltip.textContent, '点击切换语言 · 按住可拖动 (Ctrl+Alt+L)');
+  badge.getBoundingClientRect = () => ({ left: 1150, top: 750, width: 34, height: 34 });
+  tooltip.getBoundingClientRect = () => ({ left: 0, top: 0, width: 220, height: 28 });
+
+  // 0. Hovering shows clamped custom tooltip; pointerdown/pointerleave hides it; top edge flips below
+  badge.dispatchEvent({ type: 'pointerenter' });
+  assert.equal(tooltip.getAttribute('data-visible'), 'true');
+  assert.equal(tooltip.getAttribute('data-placement'), 'top');
+  assert.equal(tooltip.style.left, '972px');
+  assert.equal(tooltip.style.top, '714px');
+
+  badge.dispatchEvent({ type: 'pointerleave' });
+  assert.equal(tooltip.getAttribute('data-visible'), 'false');
+
+  // Near top edge, tooltip automatically flips below the badge
+  badge.getBoundingClientRect = () => ({ left: 10, top: 10, width: 34, height: 34 });
+  badge.dispatchEvent({ type: 'mouseenter' });
+  assert.equal(tooltip.getAttribute('data-visible'), 'true');
+  assert.equal(tooltip.getAttribute('data-placement'), 'bottom');
+  assert.equal(tooltip.style.left, '8px');
+  assert.equal(tooltip.style.top, '52px');
+
+  // Switching language updates tooltip copy immediately
+  translator.setLocale('en');
+  assert.equal(tooltip.textContent, 'Click to switch language · Hold to drag (Ctrl+Alt+L)');
+  translator.setLocale('zh-CN');
+  assert.equal(tooltip.textContent, '点击切换语言 · 按住可拖动 (Ctrl+Alt+L)');
+
+  // Restore bottom-right rect for drag tests
   badge.getBoundingClientRect = () => ({ left: 1150, top: 750, width: 34, height: 34 });
 
-  // 1. Plain click (< 5px movement) opens the language modal
+  // 1. Plain click (< 5px movement) opens the language modal and hides tooltip
   badge.dispatchEvent({ type: 'pointerdown', button: 0, pointerId: 1, clientX: 1167, clientY: 767 });
+  assert.equal(tooltip.getAttribute('data-visible'), 'false');
   win.dispatchEvent({ type: 'pointermove', pointerId: 1, clientX: 1169, clientY: 768 });
   win.dispatchEvent({ type: 'pointerup', pointerId: 1, clientX: 1169, clientY: 768 });
   badge.dispatchEvent({ type: 'click' });
@@ -1612,6 +1645,7 @@ test('floating language badge supports dragging, viewport clamping, persistence,
   assert.equal(badge2.style.left, '558px');
   assert.equal(badge2.style.top, '358px');
   ui2.destroy();
+  assert.equal(doc.querySelector('[data-ag-i18n-ui="floating-tooltip"]'), null);
 });
 
 test('Antigravity 2.37.0 model selector plan groups, View Usage quota panel, and long settings descriptions translate cleanly', () => {
@@ -1805,4 +1839,185 @@ test('Antigravity 2.37.0 model selector plan groups, View Usage quota panel, and
   assert.equal(toastTitleMd.textContent, 'Conversation Archived');
   assert.equal(toastPrefix.nodeValue, 'View archived in the sidebar (');
   assert.equal(toastSuffix.nodeValue, ' menu).');
+});
+
+test('project/branch selectors protect literal folder names like "Default" while translating built-in placeholders and 2.38.0 UI', () => {
+  const { bundle, menuLocales } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  // 1. Project selector dropdown item named "Default" MUST NOT be translated to "默认",
+  //    while its nested hover action button ("Project Settings") MUST still translate.
+  const projectList = doc.createElement('div');
+  projectList.setAttribute('data-testid', 'project-selector-list');
+
+  const defaultProjectItem = doc.createElement('div');
+  defaultProjectItem.setAttribute('data-testid', 'project-selector-item');
+  defaultProjectItem.setAttribute('data-project-name', 'Default');
+  const defaultProjectSpan = doc.createElement('span');
+  defaultProjectSpan.setAttribute('title', 'Default');
+  defaultProjectSpan.textContent = 'Default';
+  const itemSettingsBtn = doc.createElement('button');
+  itemSettingsBtn.setAttribute('data-testid', 'project-selector-item-settings');
+  itemSettingsBtn.setAttribute('aria-label', 'Project Settings');
+  itemSettingsBtn.textContent = 'Project Settings';
+  defaultProjectItem.appendChild(defaultProjectSpan);
+  defaultProjectItem.appendChild(itemSettingsBtn);
+
+  const createProjectItem = doc.createElement('button');
+  createProjectItem.textContent = 'Create Project';
+  const noProjectItem = doc.createElement('button');
+  noProjectItem.textContent = 'No Project';
+  projectList.appendChild(defaultProjectItem);
+  projectList.appendChild(createProjectItem);
+  projectList.appendChild(noProjectItem);
+
+  // 2. Composer project selector trigger pill:
+  //    - When showing a real project named "Default", stays "Default" and is skipped by untranslated scanner
+  //    - When showing built-in placeholders ("No Project", "Select Project", "New Workspace"), translates cleanly
+  const triggerWithProject = doc.createElement('button');
+  triggerWithProject.setAttribute('data-testid', 'project-selector-trigger');
+  const triggerProjectSpan = doc.createElement('span');
+  triggerProjectSpan.textContent = 'Default';
+  triggerWithProject.appendChild(triggerProjectSpan);
+
+  const triggerNoProject = doc.createElement('button');
+  triggerNoProject.setAttribute('data-testid', 'project-selector-trigger');
+  const triggerNoProjectSpan = doc.createElement('span');
+  triggerNoProjectSpan.textContent = 'No Project';
+  triggerNoProject.appendChild(triggerNoProjectSpan);
+
+  // 3. Git branch pill/options, GitHub repo item, SSH host item, voice transcript & automation instructions stay protected
+  const branchPill = doc.createElement('span');
+  branchPill.setAttribute('data-testid', 'branch-pill-label');
+  branchPill.textContent = 'Default';
+  const branchOption = doc.createElement('div');
+  branchOption.setAttribute('data-testid', 'branch-option');
+  branchOption.textContent = 'Docs';
+  const voiceUser = doc.createElement('div');
+  voiceUser.setAttribute('data-testid', 'voice-user-message');
+  voiceUser.textContent = 'Settings';
+  const autoName = doc.createElement('div');
+  autoName.setAttribute('data-testid', 'automation-name');
+  autoName.textContent = 'Default';
+  const compConfirmMsg = doc.createElement('div');
+  compConfirmMsg.setAttribute('data-testid', 'computer-confirmation-message');
+  compConfirmMsg.textContent = 'Settings';
+
+  // 4. Scoped 2.38.0 Computer Use containers translate short words ONLY inside their scopes
+  const compCard = doc.createElement('div');
+  compCard.setAttribute('data-testid', 'computer-confirmation-card');
+  const compActionLabel = doc.createElement('span');
+  compActionLabel.textContent = 'Action';
+  const compAppLabel = doc.createElement('span');
+  compAppLabel.textContent = 'App';
+  compCard.appendChild(compActionLabel);
+  compCard.appendChild(compAppLabel);
+
+  const compPolicies = doc.createElement('div');
+  compPolicies.setAttribute('data-testid', 'computer-app-policies');
+  const alwaysOpt = doc.createElement('span');
+  alwaysOpt.textContent = 'Always';
+  const neverOpt = doc.createElement('span');
+  neverOpt.textContent = 'Never';
+  compPolicies.appendChild(alwaysOpt);
+  compPolicies.appendChild(neverOpt);
+
+  const root = doc.createElement('div');
+  for (const el of [
+    projectList,
+    triggerWithProject,
+    triggerNoProject,
+    branchPill,
+    branchOption,
+    voiceUser,
+    autoName,
+    compConfirmMsg,
+    compCard,
+    compPolicies,
+  ]) {
+    root.appendChild(el);
+  }
+  doc.body.appendChild(root);
+
+  translator.translateTree(root);
+
+  assert.equal(defaultProjectSpan.textContent, 'Default');
+  assert.equal(defaultProjectSpan.getAttribute('title'), 'Default');
+  assert.equal(itemSettingsBtn.textContent, '项目设置');
+  assert.equal(itemSettingsBtn.getAttribute('aria-label'), '项目设置');
+  assert.equal(createProjectItem.textContent, '创建项目');
+  assert.equal(noProjectItem.textContent, '不选择项目');
+
+  assert.equal(triggerProjectSpan.textContent, 'Default');
+  assert.equal(triggerNoProjectSpan.textContent, '不选择项目');
+  const scannedTrigger = translator.collectUntranslated(triggerWithProject);
+  assert.deepEqual(scannedTrigger, {});
+
+  assert.equal(branchPill.textContent, 'Default');
+  assert.equal(branchOption.textContent, 'Docs');
+  assert.equal(voiceUser.textContent, 'Settings');
+  assert.equal(autoName.textContent, 'Default');
+  assert.equal(compConfirmMsg.textContent, 'Settings');
+
+  assert.equal(compActionLabel.textContent, '操作');
+  assert.equal(compAppLabel.textContent, '应用');
+  assert.equal(alwaysOpt.textContent, '始终允许');
+  assert.equal(neverOpt.textContent, '永不允许');
+  // Outside computer-app-policies / computer-confirmation-card, short scoped words remain untouched
+  assert.equal(translator.translateString('Always'), 'Always');
+  assert.equal(translator.translateString('Action'), 'Action');
+
+  // 5. Key Antigravity 2.38.0 translations (seasonal touches, banked resets, browser/Chrome import, settings, voice, trust)
+  assert.equal(translator.translateString('Hide snow'), '隐藏雪花');
+  assert.equal(translator.translateString('Hide Seasonal Touches'), '隐藏节日装饰');
+  assert.equal(translator.translateString('Seasonal touches'), '节日装饰');
+  assert.equal(translator.translateString('Small holiday details through Jan 1'), '在 1 月 1 日前展示节日氛围细节');
+  assert.equal(translator.translateString('Banked Resets'), '配额重置次数');
+  assert.equal(translator.translateString('Use 1 banked reset?'), '使用 1 次配额重置？');
+  assert.equal(translator.translateString('Gemini quota restored to 100%!'), 'Gemini 配额已恢复至 100%！');
+  assert.equal(translator.translateString('3 left'), '剩余 3 次');
+  assert.equal(
+    translator.translateString('Gemini models · Expires Jan 15 (12d left)'),
+    'Gemini models · Jan 15 过期（剩余 12 天）',
+  );
+  assert.equal(translator.translateString('Hide name and email'), '隐藏姓名和邮箱');
+  assert.equal(translator.translateString('Browsing data'), '浏览数据');
+  assert.equal(translator.translateString('Cookies by Site'), '按站点管理 Cookie');
+  assert.equal(translator.translateString('Import cookies from Chrome (github.com)'), '从 Chrome 导入 Cookie (github.com)');
+  assert.equal(
+    translator.translateString('Imported 5 cookies from Default and reloaded github.com.'),
+    '已从 Default 导入 5 条 Cookie 并重新加载 github.com。',
+  );
+  assert.equal(translator.translateString('Download location'), '下载位置');
+  assert.equal(translator.translateString('Change…'), '更改…');
+  assert.equal(translator.translateString('API Keys'), 'API 密钥');
+  assert.equal(translator.translateString('Chime volume'), '提示音音量');
+  assert.equal(translator.translateString('Dictation languages'), '听写语言');
+  assert.equal(translator.translateString('Trust folders in my-repo?'), '信任 my-repo 中的文件夹？');
+  assert.equal(translator.translateString('Narrator read up to #42 of 100'), '播报员已读至第 #42 条（共 100 条）');
+
+  // 6. Electron menu hook preserves literal `&&` ampersand (e.g. "Deny && Stop") while stripping single `&` mnemonics
+  const snippet = buildMainMenuHookSnippet(menuLocales, 'zh-CN');
+  let capturedTemplate = null;
+  const fakeElectron = {
+    Menu: {
+      buildFromTemplate(tpl) {
+        capturedTemplate = tpl;
+        return tpl;
+      },
+    },
+  };
+  const runHook = new Function('require', 'process', snippet);
+  runHook(
+    (id) => (id === 'electron' ? fakeElectron : null),
+    { env: { ANTIGRAVITY_LOCALE: 'zh-CN' } },
+  );
+  fakeElectron.Menu.buildFromTemplate([
+    { label: '&File', submenu: [{ label: 'Review in Hub' }, { label: 'Deny && Stop' }, { label: 'Stop all agents' }] },
+  ]);
+  assert.equal(capturedTemplate[0].label, '文件');
+  assert.equal(capturedTemplate[0].submenu[0].label, '在 Hub 中查看');
+  assert.equal(capturedTemplate[0].submenu[1].label, '拒绝并停止');
+  assert.equal(capturedTemplate[0].submenu[2].label, '停止所有 Agent');
 });

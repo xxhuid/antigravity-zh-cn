@@ -209,6 +209,32 @@ const UI_CSS = `
   transform: scale(1.06);
   opacity: 1;
 }
+[data-ag-i18n-ui="floating-tooltip"] {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483100;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  font-family: inherit;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+[data-ag-i18n-ui="floating-tooltip"][data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
 [data-ag-i18n-ui="modal-backdrop"] {
   position: fixed;
   inset: 0;
@@ -801,8 +827,72 @@ export function mountLanguageUI(translator, options = {}) {
   }
 
   let badgeEl = null;
+  let badgeTooltipEl = null;
   let modalBackdropEl = null;
   let cleanupBadgeDrag = null;
+
+  function hideBadgeTooltip() {
+    if (!badgeTooltipEl) return;
+    badgeTooltipEl.setAttribute('data-visible', 'false');
+  }
+
+  function positionBadgeTooltip() {
+    if (!badgeEl || !badgeTooltipEl || !badgeTooltipEl.style) return;
+    const vw = win && typeof win.innerWidth === 'number' && win.innerWidth > 0 ? win.innerWidth : 0;
+    const vh = win && typeof win.innerHeight === 'number' && win.innerHeight > 0 ? win.innerHeight : 0;
+    const rect = typeof badgeEl.getBoundingClientRect === 'function' ? badgeEl.getBoundingClientRect() : null;
+    const tipRect =
+      typeof badgeTooltipEl.getBoundingClientRect === 'function'
+        ? badgeTooltipEl.getBoundingClientRect()
+        : null;
+
+    const badgeW = rect && rect.width > 0 ? rect.width : 34;
+    const badgeH = rect && rect.height > 0 ? rect.height : 34;
+    const badgeLeft =
+      rect && (rect.width > 0 || rect.left !== 0)
+        ? rect.left
+        : vw > 0
+          ? vw - badgeW - 16
+          : 0;
+    const badgeTop =
+      rect && (rect.height > 0 || rect.top !== 0)
+        ? rect.top
+        : vh > 0
+          ? vh - badgeH - 16
+          : 0;
+
+    const tipW = tipRect && tipRect.width > 0 ? tipRect.width : 220;
+    const tipH = tipRect && tipRect.height > 0 ? tipRect.height : 28;
+    const gap = 8;
+
+    let left = badgeLeft + badgeW / 2 - tipW / 2;
+    if (vw > 0) {
+      const maxLeft = Math.max(FLOATING_EDGE_MARGIN, vw - tipW - FLOATING_EDGE_MARGIN);
+      left = Math.min(Math.max(FLOATING_EDGE_MARGIN, left), maxLeft);
+    }
+
+    let top = badgeTop - tipH - gap;
+    let placement = 'top';
+    if (top < FLOATING_EDGE_MARGIN) {
+      top = badgeTop + badgeH + gap;
+      placement = 'bottom';
+      if (vh > 0) {
+        const maxTop = Math.max(FLOATING_EDGE_MARGIN, vh - tipH - FLOATING_EDGE_MARGIN);
+        top = Math.min(top, maxTop);
+      }
+    }
+
+    badgeTooltipEl.setAttribute('data-placement', placement);
+    badgeTooltipEl.style.left = `${Math.round(left)}px`;
+    badgeTooltipEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function showBadgeTooltip() {
+    if (!badgeEl || !badgeTooltipEl) return;
+    if (badgeEl.getAttribute('data-dragging') === 'true') return;
+    positionBadgeTooltip();
+    badgeTooltipEl.setAttribute('data-visible', 'true');
+  }
 
   function readFloatingPosition() {
     try {
@@ -931,6 +1021,7 @@ export function mountLanguageUI(translator, options = {}) {
     const onPointerDown = (ev) => {
       if (!ev) return;
       if (typeof ev.button === 'number' && ev.button !== 0) return;
+      hideBadgeTooltip();
       dragging = true;
       moved = false;
       lastPos = null;
@@ -969,21 +1060,35 @@ export function mountLanguageUI(translator, options = {}) {
         suppressNextClick = false;
         return;
       }
+      hideBadgeTooltip();
       openLanguageModal();
     };
 
     el.addEventListener('pointerdown', onPointerDown);
     el.addEventListener('click', onClick);
+    el.addEventListener('pointerenter', showBadgeTooltip);
+    el.addEventListener('mouseenter', showBadgeTooltip);
+    el.addEventListener('focus', showBadgeTooltip);
+    el.addEventListener('pointerleave', hideBadgeTooltip);
+    el.addEventListener('mouseleave', hideBadgeTooltip);
+    el.addEventListener('blur', hideBadgeTooltip);
 
     return () => {
       detachMoveListeners();
       el.removeEventListener('pointerdown', onPointerDown);
       el.removeEventListener('click', onClick);
+      el.removeEventListener('pointerenter', showBadgeTooltip);
+      el.removeEventListener('mouseenter', showBadgeTooltip);
+      el.removeEventListener('focus', showBadgeTooltip);
+      el.removeEventListener('pointerleave', hideBadgeTooltip);
+      el.removeEventListener('mouseleave', hideBadgeTooltip);
+      el.removeEventListener('blur', hideBadgeTooltip);
     };
   }
 
   function handleResize() {
     if (!badgeEl) return;
+    hideBadgeTooltip();
     const saved = readFloatingPosition();
     if (saved) {
       applyFloatingPosition(clampFloatingPosition(saved.left, saved.top));
@@ -1001,7 +1106,11 @@ export function mountLanguageUI(translator, options = {}) {
       if (badgeEl && badgeEl.parentNode) {
         badgeEl.parentNode.removeChild(badgeEl);
       }
+      if (badgeTooltipEl && badgeTooltipEl.parentNode) {
+        badgeTooltipEl.parentNode.removeChild(badgeTooltipEl);
+      }
       badgeEl = null;
+      badgeTooltipEl = null;
       return;
     }
 
@@ -1012,6 +1121,13 @@ export function mountLanguageUI(translator, options = {}) {
       badgeEl.setAttribute('data-ag-i18n-ui', 'floating-badge');
       badgeEl.setAttribute('data-dragging', 'false');
       doc.body.appendChild(badgeEl);
+
+      badgeTooltipEl = doc.createElement('div');
+      badgeTooltipEl.setAttribute('data-ag-i18n-ui', 'floating-tooltip');
+      badgeTooltipEl.setAttribute('data-visible', 'false');
+      badgeTooltipEl.setAttribute('role', 'tooltip');
+      doc.body.appendChild(badgeTooltipEl);
+
       const saved = readFloatingPosition();
       if (saved) {
         applyFloatingPosition(clampFloatingPosition(saved.left, saved.top));
@@ -1019,8 +1135,13 @@ export function mountLanguageUI(translator, options = {}) {
       cleanupBadgeDrag = attachBadgeInteractions(badgeEl);
     }
     badgeEl.textContent = ui.badgeLabel || translator.getLocale().slice(0, 2).toUpperCase();
-    badgeEl.setAttribute('title', ui.badgeTooltip);
     badgeEl.setAttribute('aria-label', ui.badgeTooltip);
+    if (badgeTooltipEl) {
+      badgeTooltipEl.textContent = ui.badgeTooltip;
+      if (badgeTooltipEl.getAttribute('data-visible') === 'true') {
+        positionBadgeTooltip();
+      }
+    }
   }
 
   function closeLanguageModal() {
@@ -1186,6 +1307,11 @@ export function mountLanguageUI(translator, options = {}) {
         cleanupBadgeDrag = null;
       }
       if (badgeEl && badgeEl.parentNode) badgeEl.parentNode.removeChild(badgeEl);
+      if (badgeTooltipEl && badgeTooltipEl.parentNode) {
+        badgeTooltipEl.parentNode.removeChild(badgeTooltipEl);
+      }
+      badgeEl = null;
+      badgeTooltipEl = null;
       if (win && typeof win.removeEventListener === 'function') {
         win.removeEventListener('keydown', handleKeydown);
         win.removeEventListener('click', handleClick, false);

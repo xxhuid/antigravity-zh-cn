@@ -656,7 +656,60 @@
     "A shell setup script run before every command the agent executes in this project. Overrides the global script.": "在 Agent 于此项目中执行每条命令前运行的 Shell 初始化脚本，会覆盖全局脚本。",
     "All Workspaces": "全部工作区",
     "Duplicate project name": "项目名称重复",
-    "Duplicate workspace name": "工作区名称重复"
+    "Duplicate workspace name": "工作区名称重复",
+    "Hide name and email": "隐藏姓名和邮箱",
+    "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在欢迎页、设置页和反馈页面隐藏你的姓名、邮箱及头像。",
+    "Seasonal touches": "节日装饰",
+    "Small holiday details through Jan 1": "在 1 月 1 日前展示节日氛围细节",
+    "New conversation button": "新建对话按钮",
+    "Which workspace the New Conversation button and keyboard shortcut start you in.": "设置点击「新建对话」按钮或快捷键时默认进入的工作区。",
+    "Best of N": "多方案优选 (Best of N)",
+    "Labs": "实验室",
+    "Chime volume": "提示音音量",
+    "Try out early-stage features before they ship. These may be changed or removed at any time. These features are experimental, and we make no guarantees about performance or functionality.": "抢先体验尚未正式发布的早期功能。这些功能随时可能变更或移除，属于实验性特性，我们不对其性能或稳定性作保证。",
+    "Controls whether terminal commands require your approval before running. Note: A change to this setting will only apply to new messages sent to the agent. In-progress responses will use the previous setting value.": "控制终端命令在执行前是否需要你的审批。注意：更改此设置仅对之后发送给 Agent 的新消息生效，进行中的回复将继续沿用原有设置。",
+    "Default Cog repository": "默认 Cog 代码仓库",
+    "Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).": "根据初始提示创建新 Cog 工作区时使用的 Git-on-Borg 仓库（例如 chromium/chromium/src 或 android/platform/superproject）。",
+    "Default Cog branch / ref": "默认 Cog 分支 / 引用",
+    "Optional branch or ref used when creating a new Cog workspace (defaults to main if unset).": "创建新 Cog 工作区时使用的可选分支或引用（未设置时默认为 main）。",
+    "Settings search results": "设置搜索结果",
+    "Upload Debug Bundle": "上传调试包",
+    "API Keys": "API 密钥",
+    "Gemini API Key": "Gemini API 密钥",
+    "Gemini API key": "Gemini API 密钥",
+    "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "添加你的 Google AI Studio 密钥，以按 API 计费在本机对话中使用 Gemini 模型。",
+    "Delete key": "删除密钥",
+    "Download location": "下载位置",
+    "Folder where files downloaded in the built-in browser are saved.": "内置浏览器下载文件的默认保存文件夹。",
+    "Browsing data": "浏览数据",
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "清除内置浏览器的历史记录、Cookie 和站点数据，或按站点管理 Cookie。",
+    "Cookies by Site": "按站点管理 Cookie",
+    "Clear Browsing Data?": "清除浏览数据？",
+    "Cookies and other site data": "Cookie 及其他站点数据",
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "Cookie、站点存储与缓存。清除后会退出内置浏览器中所有站点的登录状态，并重新加载已打开的标签页。",
+    "An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.": "当前有 Agent 正在使用内置浏览器。清除其数据会退出相关站点登录状态，并可能中断任务。",
+    "Couldn't clear browsing data. Try again.": "无法清除浏览数据，请重试。",
+    "Sites with cookies": "包含 Cookie 的站点",
+    "Search sites...": "搜索站点...",
+    "Execute URLs": "执行 URL",
+    "Allow/deny agent browser actuation access to specific URLs.": "允许或拒绝 Agent 浏览器对特定 URL 执行交互操作。",
+    "Download files": "下载文件",
+    "Allow/deny agent browser file downloads from specific sites.": "允许或拒绝 Agent 浏览器从特定站点下载文件。",
+    "Computer use: app permissions": "桌面操作：应用权限",
+    "Apps set to Always can be used in the background without asking; the agent still asks before deleting or sending. Terminals, code editors, password managers and system settings are always blocked.": "设为「始终允许」的应用可在后台无需询问直接操作，但在执行删除或发送等敏感操作前 Agent 仍会询问你。终端、代码编辑器、密码管理器和系统设置始终被禁止。",
+    "Revoke all Always": "撤销全部「始终允许」",
+    "App permissions were reset: every app asks again.": "应用权限已重置：所有应用操作前都会重新询问。",
+    "App permissions are unavailable right now.": "当前无法获取应用权限设置。",
+    "No apps are set to Always or Never. Choose one when the agent asks to control an app.": "暂无设为「始终允许」或「永不允许」的应用。当 Agent 请求控制某个应用时可进行选择。",
+    "Dictation languages": "听写语言",
+    "Constrain voice dictation to selected languages in priority order. Leave empty to auto-detect.": "将语音听写限制为按优先级排序的所选语言；留空则自动检测。",
+    "Reset to auto": "恢复自动检测",
+    "Save audio recordings": "保存语音录音",
+    "Only stored on your machine.": "仅保存在你的本地设备上。",
+    "Recordings": "录音文件",
+    "No recordings": "暂无录音",
+    "Delete all recordings?": "删除全部录音？",
+    "Voice volume": "语音音量"
   },
   "patterns": [
     {
@@ -903,6 +956,50 @@
       "regex": "^(\\d+)\\s+archived conversations?$",
       "flags": "i",
       "replace": "$1 个已归档对话"
+    },
+    {
+      "regex": "^Version\\s+([0-9][0-9.\\-a-zA-Z]*)$",
+      "flags": "",
+      "replace": "版本 $1"
+    },
+    {
+      "regex": "^(.+?)\\s+\\(experimental\\)$",
+      "flags": "",
+      "replace": "$1（实验性）"
+    },
+    {
+      "regex": "^Permission for\\s+(.+)$",
+      "flags": "",
+      "replace": "$1 的权限"
+    },
+    {
+      "regex": "^Manage\\s+(.+?)\\s+app settings\\.$",
+      "flags": "",
+      "replace": "管理 $1 应用设置。"
+    },
+    {
+      "regex": "^This deletes (\\d+) call recordings? \\(([^)]+)\\) from your machine\\. You can't undo this\\.$",
+      "flags": "",
+      "replace": "这将从你的设备中删除 $1 条通话录音（$2），且无法撤销。"
+    },
+    {
+      "regex": "^Failed to delete recordings:\\s*(.+)$",
+      "flags": "",
+      "replace": "删除录音失败：$1"
+    },
+    {
+      "regex": "^Failed to save cloud permission settings:\\s*(.+)$",
+      "flags": "",
+      "replace": "保存云端权限设置失败：$1"
+    }
+  ],
+  "scoped": [
+    {
+      "selector": "[data-testid=\"computer-app-policies\"]",
+      "exact": {
+        "Always": "始终允许",
+        "Never": "永不允许"
+      }
     }
   ]
 }

@@ -265,7 +265,108 @@
     "Creating the forked conversation...": "正在创建分支对话...",
     "Fork warning": "分支警告",
     "Failed to fork conversation": "创建分支对话失败",
-    "Voice speed": "语音语速"
+    "Voice speed": "语音语速",
+    "Hide snow": "隐藏雪花",
+    "Hide Seasonal Touches": "隐藏节日装饰",
+    "Banked Resets": "配额重置次数",
+    "Covered by Banked Resets": "支持使用配额重置",
+    "Use reset": "使用重置",
+    "Use 1 banked reset?": "使用 1 次配额重置？",
+    "Resetting...": "正在重置...",
+    "Reset Gemini usage": "重置 Gemini 用量",
+    "Gemini quota restored to 100%!": "Gemini 配额已恢复至 100%！",
+    "Refill your Gemini limits to 100%. The soonest-expiring reset is used first.": "将你的 Gemini 额度恢复至 100%，将优先消耗最快过期的重置次数。",
+    "Your Gemini usage does not need a reset right now (all covered limits are already at 100%).": "你的 Gemini 用量目前无需重置（所有适用额度均已为 100%）。",
+    "Only your Google One family plan manager can redeem banked resets.": "仅 Google One 家庭方案管理员可兑换配额重置次数。",
+    "Banked resets cannot be used right now.": "当前无法使用配额重置次数。",
+    "You still have at least 20% quota remaining. Unused quota won't carry over.": "你当前仍剩余至少 20% 的配额，未使用的配额不会结转。",
+    "This will restore your": "这将把你的",
+    "back to 100% using your": "恢复至 100%，并消耗你的",
+    "soonest-expiring banked reset": "最快过期的配额重置",
+    "banked reset": "配额重置",
+    "). You will have": "）。操作后你将剩余",
+    "no banked resets": "0 次配额重置",
+    "remaining afterwards.": "可用。",
+    "Confirm before the agent continues": "请先确认后再让 Agent 继续",
+    "You're in control — the agent has stopped. Finish in": "已由你接管 — Agent 已停止。请在",
+    ", then message the agent if you want it to continue.": "中完成操作，如需继续请再向 Agent 发送消息。",
+    "Loading what the agent wants to do…": "正在加载 Agent 待执行的操作…",
+    "This request is no longer available.": "此请求已失效。",
+    "A sensitive action is waiting.": "有一项敏感操作正在等待确认。",
+    "to approve or take over.": "以批准或手动接管。",
+    "Agent's description (not verified)": "Agent 的操作说明（未经验证）",
+    "Approve isn’t available: type this yourself.": "此操作不支持直接批准：请自行输入。",
+    "Approve isn't available: type this yourself.": "此操作不支持直接批准：请自行输入。",
+    "Approve isn’t available for this action.": "此操作不支持直接批准。",
+    "Approve isn't available for this action.": "此操作不支持直接批准。",
+    "Approve isn’t available: there is no screenshot of the target.": "无法批准：缺少目标区域的截图。",
+    "Approve isn't available: there is no screenshot of the target.": "无法批准：缺少目标区域的截图。",
+    "Take over myself": "由我接管",
+    "Deny & Stop": "拒绝并停止",
+    "macOS Permissions Ready": "macOS 权限已就绪",
+    "Enable macOS Permissions": "启用 macOS 权限",
+    "✓ macOS permissions granted": "✓ 已授予 macOS 权限",
+    "Relaunch ↻": "重新启动 ↻",
+    "Continue Task →": "继续任务 →",
+    "Already turned on": "已开启",
+    "View site information": "查看站点信息",
+    "Cookies and site data": "Cookie 和站点数据",
+    "Chrome profile": "Chrome 配置文件",
+    "Select Chrome profile": "选择 Chrome 配置文件",
+    "Checking Chrome profiles...": "正在检查 Chrome 配置文件...",
+    "Could not check Chrome profiles.": "无法检查 Chrome 配置文件。",
+    "No local Chrome profile available. Managed and work profiles are excluded.": "未找到可用的本地 Chrome 配置文件（受管及工作配置文件已被排除）。",
+    "Sign in directly on Google.": "请直接通过 Google 登录。",
+    "Chrome blocked cookie access while running. Open": "Chrome 运行时阻止了 Cookie 访问。请在 Chrome 中打开",
+    "in Chrome, turn on remote debugging, then try again.": "，开启远程调试后重试。",
+    "Chrome blocked cookie access while running. Open chrome://inspect/#remote-debugging in Chrome, turn on remote debugging, then try again.": "Chrome 运行时阻止了 Cookie 访问。请在 Chrome 中打开 chrome://inspect/#remote-debugging，开启远程调试后重试。",
+    "Copy Chrome remote debugging link": "复制 Chrome 远程调试链接",
+    "Copied Chrome remote debugging link": "已复制 Chrome 远程调试链接",
+    "Downloads": "下载",
+    "Close downloads": "关闭下载列表",
+    "Show in folder": "在文件夹中显示",
+    "Cancel download": "取消下载",
+    "Remove from list": "从列表中移除",
+    "Forward": "前进",
+    "Resume 1 comment draft": "恢复 1 条评论草稿",
+    "Resume comment draft": "恢复评论草稿",
+    "Discard comment draft": "丢弃评论草稿",
+    "This project is in Restricted Mode because it contains an untrusted folder. Customizations from this project (MCP servers, hooks, agents, plugins, environment variables) are blocked until all of its folders are trusted. Trusting a folder also allows customizations in its parent folders, up to the root of its repository. Trusting applies from your next message.": "由于包含未受信任的文件夹，此项目当前处于受限模式。在信任其所有文件夹之前，该项目的自定义配置（MCP 服务器、钩子、Agent、插件、环境变量）将被阻止。信任文件夹同时会允许其父文件夹（直至仓库根目录）中的自定义配置。信任设置将在你发送下一条消息后生效。",
+    "Untrusted folders": "未受信任的文件夹",
+    "This conversation is also open in another app. Sending messages from both may cause conflicts.": "此对话同时也在另一个应用中打开，两边同时发送消息可能导致冲突。",
+    "Instead of queueing, try asking the agent to do something after the current task.": "与其排队发送，不如让 Agent 在完成当前任务后再执行该操作。",
+    "This chat's environment is paused": "此对话的运行环境已暂停",
+    "Environment paused": "运行环境已暂停",
+    "Resume it to load this file.": "请先恢复环境以加载此文件。",
+    "Remote agents are busy": "远程 Agent 正忙",
+    "Daily environment time used": "今日环境使用时长已用尽",
+    "Too many environments running": "正在运行的环境数量过多",
+    "Plan upgrade required": "需要升级订阅方案",
+    "Daily conversation limit reached": "已达到每日对话数量上限",
+    "Conversation limit reached": "已达到对话数量上限",
+    "Previous question": "上一个问题",
+    "Next question": "下一个问题",
+    "Cancel questionnaire": "取消问卷",
+    "Canceling": "正在取消",
+    "Unread message": "未读消息",
+    "Conversation input": "对话输入框",
+    "Conversation turns": "对话轮次",
+    "Previous match": "上一个匹配项",
+    "Previous (older) match (Shift+Enter)": "上一个（更早的）匹配项 (Shift+Enter)",
+    "Next match": "下一个匹配项",
+    "Next (newer) match (Enter)": "下一个（较新的）匹配项 (Enter)",
+    "Close search": "关闭搜索",
+    "Close search (Esc)": "关闭搜索 (Esc)",
+    "Search results": "搜索结果",
+    "Amend succeeded": "修订提交成功",
+    "Added (Staged)": "已新增（已暂存）",
+    "Untracked (Unstaged)": "未跟踪（未暂存）",
+    "Modified": "已修改",
+    "Deleted": "已删除",
+    "Renamed": "已重命名",
+    "Workspace mismatch actions": "工作区不匹配操作",
+    "Dismiss error": "关闭错误提示",
+    "Plugin Operation Error:": "插件操作错误："
   },
   "patterns": [
     {
@@ -712,6 +813,113 @@
       "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Minimal$",
       "flags": "",
       "replace": "$1 极简"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Max$",
+      "flags": "",
+      "replace": "$1 最高"
+    },
+    {
+      "regex": "^((?:Gemini|Claude|GPT|o1|o3)[\\w.\\s-]+?)\\s+Extra$",
+      "flags": "",
+      "replace": "$1 极高"
+    },
+    {
+      "regex": "^(\\d+)\\s+left$",
+      "flags": "i",
+      "replace": "剩余 $1 次"
+    },
+    {
+      "regex": "^(\\d+)\\s+available$",
+      "flags": "i",
+      "replace": "可用 $1 次"
+    },
+    {
+      "regex": "^(\\d+)\\s+banked resets?$",
+      "flags": "i",
+      "replace": "$1 次配额重置"
+    },
+    {
+      "regex": "^(.+?)\\s*·\\s*Expires\\s+([^()]+?)\\s*\\((\\d+)d left\\)$",
+      "flags": "",
+      "replace": "$1 · $2 过期（剩余 $3 天）"
+    },
+    {
+      "regex": "^·\\s*Expires\\s+([^()]+?)\\s*\\((\\d+)d left\\)$",
+      "flags": "",
+      "replace": "· $1 过期（剩余 $2 天）"
+    },
+    {
+      "regex": "^,\\s*expires\\s+(.+)$",
+      "flags": "i",
+      "replace": "，到期日：$1"
+    },
+    {
+      "regex": "^Verified by\\s+(.+)$",
+      "flags": "",
+      "replace": "已由 $1 验证"
+    },
+    {
+      "regex": "^Relaunch\\s+(.+?)\\s+to finish Screen Recording\\.$",
+      "flags": "",
+      "replace": "请重启 $1 以完成屏幕录制权限设置。"
+    },
+    {
+      "regex": "^Relaunch\\s+(.+?)\\s+for\\s+(.+)$",
+      "flags": "",
+      "replace": "重启 $1 以启用 $2"
+    },
+    {
+      "regex": "^Import cookies from Chrome \\((.+)\\)$",
+      "flags": "",
+      "replace": "从 Chrome 导入 Cookie ($1)"
+    },
+    {
+      "regex": "^Imported (\\d+) cookies? from (.+?) and reloaded (.+)\\.$",
+      "flags": "",
+      "replace": "已从 $2 导入 $1 条 Cookie 并重新加载 $3。"
+    },
+    {
+      "regex": "^No cookies found for (.+?) in Chrome\\.$",
+      "flags": "",
+      "replace": "在 Chrome 中未找到 $1 的 Cookie。"
+    },
+    {
+      "regex": "^Could not import cookies for (.+)\\.$",
+      "flags": "",
+      "replace": "无法导入 $1 的 Cookie。"
+    },
+    {
+      "regex": "^Delete cookies for (.+)$",
+      "flags": "",
+      "replace": "删除 $1 的 Cookie"
+    },
+    {
+      "regex": "^Show (.+?) in folder$",
+      "flags": "",
+      "replace": "在文件夹中显示 $1"
+    },
+    {
+      "regex": "^(.+?) download progress$",
+      "flags": "",
+      "replace": "$1 下载进度"
+    },
+    {
+      "regex": "^Trust folders in (.+)\\?$",
+      "flags": "",
+      "replace": "信任 $1 中的文件夹？"
+    }
+  ],
+  "scoped": [
+    {
+      "selector": "[data-testid=\"computer-confirmation-card\"]",
+      "exact": {
+        "Action": "操作",
+        "App": "应用",
+        "Element": "元素",
+        "To": "目标",
+        "Site": "站点"
+      }
     }
   ]
 }
