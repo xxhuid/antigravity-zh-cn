@@ -2014,10 +2014,249 @@ test('project/branch selectors protect literal folder names like "Default" while
     { env: { ANTIGRAVITY_LOCALE: 'zh-CN' } },
   );
   fakeElectron.Menu.buildFromTemplate([
-    { label: '&File', submenu: [{ label: 'Review in Hub' }, { label: 'Deny && Stop' }, { label: 'Stop all agents' }] },
+    {
+      label: '&File',
+      submenu: [
+        { label: 'Review in Hub' },
+        { label: 'Deny && Stop' },
+        { label: 'Stop all agents' },
+        { label: 'Connection info…' },
+      ],
+    },
   ]);
   assert.equal(capturedTemplate[0].label, '文件');
   assert.equal(capturedTemplate[0].submenu[0].label, '在 Hub 中查看');
   assert.equal(capturedTemplate[0].submenu[1].label, '拒绝并停止');
   assert.equal(capturedTemplate[0].submenu[2].label, '停止所有 Agent');
+  assert.equal(capturedTemplate[0].submenu[3].label, '连接信息…');
+});
+
+test('covers Antigravity 2.38.0 follow-up localization gaps (API keys, Chrome cookies, banked resets, trust, voice, automations, swarm)', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+  translator.setLocale('zh-CN');
+
+  // 1. Scoped split-node containers for Banked Resets (avoiding global pollution of "available" and "You have")
+  const countSpan = doc.createElement('span');
+  countSpan.setAttribute('data-testid', 'banked-resets-count');
+  const countNum = doc.createTextNode('3');
+  const countAvail = doc.createTextNode(' available');
+  countSpan.appendChild(countNum);
+  countSpan.appendChild(countAvail);
+
+  const countSplitSpan = doc.createElement('span');
+  countSplitSpan.setAttribute('data-testid', 'banked-resets-count');
+  const countBadge = doc.createElement('strong');
+  countBadge.textContent = '3';
+  const countSplitAvail = doc.createTextNode(' available');
+  countSplitSpan.appendChild(countBadge);
+  countSplitSpan.appendChild(countSplitAvail);
+
+  const offerHint = doc.createElement('span');
+  offerHint.setAttribute('data-testid', 'banked-reset-offer-hint');
+  const youHaveNode = doc.createTextNode('You have');
+  const spaceNode = doc.createTextNode(' ');
+  const resetNameNode = doc.createElement('strong');
+  resetNameNode.textContent = '1 banked reset';
+  const suffixNode = doc.createTextNode(' — use it now to restore 100%.');
+  offerHint.appendChild(youHaveNode);
+  offerHint.appendChild(spaceNode);
+  offerHint.appendChild(resetNameNode);
+  offerHint.appendChild(suffixNode);
+
+  // API Keys inline-link subtitle split nodes
+  const apiSubtitle = doc.createElement('div');
+  const apiAdd = doc.createTextNode('Add ');
+  const apiLink = doc.createElement('a');
+  apiLink.textContent = 'your Google AI Studio key';
+  const apiTail = doc.createTextNode(' to use Gemini models at API pricing for chats on this computer.');
+  apiSubtitle.appendChild(apiAdd);
+  apiSubtitle.appendChild(apiLink);
+  apiSubtitle.appendChild(apiTail);
+
+  const root = doc.createElement('div');
+  root.appendChild(countSpan);
+  root.appendChild(countSplitSpan);
+  root.appendChild(offerHint);
+  root.appendChild(apiSubtitle);
+  doc.body.appendChild(root);
+
+  translator.translateTree(root);
+
+  assert.equal(countSpan.textContent, '可用 3 次');
+  assert.equal(countBadge.textContent, '3');
+  assert.equal(countSplitAvail.nodeValue, ' 次可用');
+  assert.equal(youHaveNode.nodeValue, '你拥有');
+  assert.equal(resetNameNode.textContent, '1 次配额重置');
+  assert.equal(suffixNode.nodeValue, ' —— 立即使用可恢复至 100%。');
+  assert.equal(apiAdd.nodeValue, '添加 ');
+  assert.equal(apiLink.textContent, '你的 Google AI Studio 密钥');
+  assert.equal(apiTail.nodeValue, ' 以按 API 计费在本机对话中使用 Gemini 模型。');
+
+  // Outside their scopes, short words stay untouched
+  assert.equal(translator.translateString('available'), 'available');
+  assert.equal(translator.translateString('You have'), 'You have');
+
+  // 2. Banked Resets, Effort tiers, API Keys & Settings gaps
+  assert.equal(translator.translateString('Use banked reset (2 left)'), '使用配额重置（剩余 2 次）');
+  assert.equal(
+    translator.translateString('Redeemed 1 banked reset! Gemini Pro limits are back to 100%.'),
+    '已使用 1 banked reset！Gemini Pro limits 已恢复至 100%。',
+  );
+  assert.equal(translator.translateString('Gemini Pro + Flash limits'), 'Gemini Pro + Flash 配额');
+  assert.equal(translator.translateString('Extra'), '极高');
+  assert.equal(translator.translateString('Max'), '最高');
+  assert.equal(translator.translateString('Changes take effect after restarting Antigravity.'), '重启 Antigravity 后生效。');
+  assert.equal(translator.translateString('Saved Gemini API key ending in 1234'), '已保存尾号为 1234 的 Gemini API 密钥');
+  assert.equal(translator.translateString('Send after the current tool call.'), '在当前工具调用完成后发送。');
+
+  // 3. Built-in browser Cookies by Site, Chrome Cookie Import, Downloads & Approved Sites
+  assert.equal(translator.translateString('Import from Chrome'), '从 Chrome 导入');
+  assert.equal(translator.translateString('Import selected'), '导入所选');
+  assert.equal(translator.translateString('Chrome: Default'), 'Chrome：Default');
+  assert.equal(translator.translateString('Deleted cookies for github.com'), '已删除 github.com 的 Cookie');
+  assert.equal(translator.translateString('5 cookies for github.com'), 'github.com 的 5 条 Cookie');
+  assert.equal(translator.translateString('No sites match “github”.'), '没有匹配“github”的站点。');
+  assert.equal(
+    translator.translateString('Imported 4 cookies for github.com from Default.'),
+    '已从 Default 为 github.com 导入 4 条 Cookie。',
+  );
+  assert.equal(translator.translateString('Downloads, 65% complete'), '下载进度 65%');
+  assert.equal(translator.translateString('No recent downloads'), '暂无近期下载');
+  assert.equal(translator.translateString('Approved Sites'), '已批准站点');
+  assert.equal(translator.translateString('Organization Allowed Domains (Read-Only)'), '组织允许的域名（只读）');
+
+  // 4. Computer Use, Workspace Trust, Voice, Automations & Swarm filters
+  assert.equal(translator.translateString('Checking app identity…'), '正在验证应用身份…');
+  assert.equal(translator.translateString('· verified by Google LLC'), '· 已由 Google LLC 验证');
+  assert.equal(translator.translateString('Last used 2026-12-08'), '上次使用：2026-12-08');
+  assert.equal(translator.translateString('Workspace Trust is off'), '工作区信任已关闭');
+  assert.equal(translator.translateString('Trusted through /repo'), '已通过 /repo 继承信任');
+  assert.equal(translator.translateString('Summarizing call…'), '正在总结通话…');
+  assert.equal(translator.translateString('Started voice chat · 10:00 AM'), '已开始语音对话 · 10:00 AM');
+  assert.equal(translator.translateString('New automation'), '新建自动化任务');
+  assert.equal(translator.translateString('Step 2 of 4'), '第 2 / 4 步');
+  assert.equal(translator.translateString('Paused. Resume it to schedule the next run.'), '已暂停。恢复后将自动排期下次运行。');
+  assert.equal(translator.translateString('3 subagents/tasks running'), '3 个子代理/任务运行中');
+  assert.equal(translator.translateString('Waiting for 2 timers'), '正在等待 2 个计时器');
+  assert.equal(translator.translateString('From anyone'), '所有发送者');
+  assert.equal(translator.translateString('Real-time gaps'), '按真实时间间隔');
+
+  // 5. Environment (Credentials: Network secrets & Environment variables) page
+  assert.equal(
+    translator.translateString('Configure global network secrets and environment variables for your remote environments.'),
+    '为你的远程环境配置全局网络密钥和环境变量。',
+  );
+  assert.equal(translator.translateString('Network secrets'), '网络密钥');
+  assert.equal(translator.translateString('+ Add secret'), '+ 添加密钥');
+  assert.equal(translator.translateString('No global network secrets saved yet.'), '尚未保存任何全局网络密钥。');
+  assert.equal(translator.translateString('Environment variables'), '环境变量');
+  assert.equal(translator.translateString('+ Add variable'), '+ 添加变量');
+  assert.equal(translator.translateString('No global environment variables saved yet.'), '尚未保存任何全局环境变量。');
+  assert.equal(translator.translateString('Delete Network Secret'), '删除网络密钥');
+
+  // 6. User project name "Default" stays verbatim in Settings sidebar, Project Settings header, and Danger Zone
+  const settingsSidebar = doc.createElement('div');
+  settingsSidebar.setAttribute('data-testid', 'settings-sidebar');
+
+  const settingsHeadingWrap = doc.createElement('div');
+  const settingsHeading = doc.createElement('h1');
+  settingsHeading.textContent = 'Settings';
+  settingsHeadingWrap.appendChild(settingsHeading);
+
+  const builtinList = doc.createElement('div');
+  const generalNavWrap = doc.createElement('div');
+  const generalNavBtn = doc.createElement('button');
+  generalNavBtn.setAttribute('data-testid', 'settings-nav-item-General');
+  const generalNavSpan = doc.createElement('span');
+  generalNavSpan.textContent = 'General';
+  generalNavBtn.appendChild(generalNavSpan);
+  generalNavWrap.appendChild(generalNavBtn);
+  builtinList.appendChild(generalNavWrap);
+
+  const projectsHeadingWrap = doc.createElement('div');
+  const projectsHeading = doc.createElement('h2');
+  projectsHeading.textContent = 'Projects';
+  projectsHeadingWrap.appendChild(projectsHeading);
+
+  const projectsList = doc.createElement('div');
+  const defaultProjWrap = doc.createElement('div');
+  const defaultProjBtn = doc.createElement('button');
+  defaultProjBtn.setAttribute('data-testid', 'settings-nav-item-Default');
+  const defaultProjSpan = doc.createElement('span');
+  defaultProjSpan.textContent = 'Default';
+  defaultProjBtn.appendChild(defaultProjSpan);
+  defaultProjWrap.appendChild(defaultProjBtn);
+
+  const showAllProjBtn = doc.createElement('button');
+  showAllProjBtn.textContent = 'Show All';
+  projectsList.appendChild(defaultProjWrap);
+  projectsList.appendChild(showAllProjBtn);
+
+  const notInProjHeadingWrap = doc.createElement('div');
+  const notInProjHeading = doc.createElement('h2');
+  notInProjHeading.textContent = 'Not in Project';
+  notInProjHeadingWrap.appendChild(notInProjHeading);
+
+  const notInProjList = doc.createElement('div');
+  const convNavWrap = doc.createElement('div');
+  const convNavBtn = doc.createElement('button');
+  convNavBtn.setAttribute('data-testid', 'settings-nav-item-Conversations');
+  const convNavSpan = doc.createElement('span');
+  convNavSpan.textContent = 'Conversations';
+  convNavBtn.appendChild(convNavSpan);
+  convNavWrap.appendChild(convNavBtn);
+  notInProjList.appendChild(convNavWrap);
+
+  for (const el of [
+    settingsHeadingWrap,
+    builtinList,
+    projectsHeadingWrap,
+    projectsList,
+    notInProjHeadingWrap,
+    notInProjList,
+  ]) {
+    settingsSidebar.appendChild(el);
+  }
+
+  // Project Settings header: <span>Default</span> + <button aria-label="Edit project name">
+  const projHeaderRow = doc.createElement('div');
+  const projHeaderTitle = doc.createElement('span');
+  projHeaderTitle.textContent = 'Default';
+  const projHeaderEditBtn = doc.createElement('button');
+  projHeaderEditBtn.setAttribute('aria-label', 'Edit project name');
+  projHeaderRow.appendChild(projHeaderTitle);
+  projHeaderRow.appendChild(projHeaderEditBtn);
+
+  // Danger zone description: Permanently delete <strong>Default</strong>.
+  const dangerDesc = doc.createElement('span');
+  const dangerPrefix = doc.createTextNode('Permanently delete ');
+  const dangerProjStrong = doc.createElement('strong');
+  dangerProjStrong.textContent = 'Default';
+  const dangerDot = doc.createTextNode('.');
+  dangerDesc.appendChild(dangerPrefix);
+  dangerDesc.appendChild(dangerProjStrong);
+  dangerDesc.appendChild(dangerDot);
+
+  const settingsWrap = doc.createElement('div');
+  settingsWrap.appendChild(settingsSidebar);
+  settingsWrap.appendChild(projHeaderRow);
+  settingsWrap.appendChild(dangerDesc);
+  doc.body.appendChild(settingsWrap);
+
+  translator.translateTree(settingsWrap);
+
+  assert.equal(settingsHeading.textContent, '设置');
+  assert.equal(generalNavSpan.textContent, '通用');
+  assert.equal(projectsHeading.textContent, '项目');
+  assert.equal(defaultProjSpan.textContent, 'Default');
+  assert.equal(showAllProjBtn.textContent, '显示全部');
+  assert.equal(notInProjHeading.textContent, '未归属项目');
+  assert.equal(convNavSpan.textContent, '对话列表');
+
+  assert.equal(projHeaderTitle.textContent, 'Default');
+  assert.equal(projHeaderEditBtn.getAttribute('aria-label'), '编辑项目名称');
+  assert.equal(dangerPrefix.nodeValue, '永久删除 ');
+  assert.equal(dangerProjStrong.textContent, 'Default');
 });

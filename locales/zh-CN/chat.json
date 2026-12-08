@@ -366,7 +366,150 @@
     "Renamed": "已重命名",
     "Workspace mismatch actions": "工作区不匹配操作",
     "Dismiss error": "关闭错误提示",
-    "Plugin Operation Error:": "插件操作错误："
+    "Plugin Operation Error:": "插件操作错误：",
+    "Extra": "极高",
+    "Max": "最高",
+    "You have a banked reset": "你有 1 次配额重置可用",
+    "— use it now to restore 100%.": "—— 立即使用可恢复至 100%。",
+    "Your banked reset was applied. You can continue your conversation immediately.": "已应用配额重置，你可以立即继续当前对话。",
+    "Gemini quota restored to 100%! Your banked reset was applied.": "Gemini 配额已恢复至 100%！已应用配额重置。",
+    "Checking app identity…": "正在验证应用身份…",
+    "Waiting for app identity verification": "等待验证应用身份",
+    "Could not verify app identity": "无法验证应用身份",
+    "Saving your choice": "正在保存你的选择",
+    "Available in a moment": "稍后可用",
+    "· verified": "· 已验证",
+    "· identity not verified": "· 身份未验证",
+    "Verified": "已验证",
+    "Purchase": "购买",
+    "Sign in": "登录",
+    "Sensitive action": "敏感操作",
+    "the app": "该应用",
+    "Text to type": "待输入文本",
+    "Text to send": "待发送文本",
+    "not available": "不可用",
+    "Failed to send user interaction": "发送用户交互失败",
+    "Take a moment to review, then try again.": "请稍作检查后再试。",
+    "Take a moment to read the request, then choose again.": "请稍作阅读请求后再重新选择。",
+    "Click again in the app.": "请返回应用内再次点击。",
+    "Click the button in this window to choose.": "请点击本窗口中的按钮进行选择。",
+    "Click in this window, then choose again.": "请先点击此窗口，再重新选择。",
+    "Choose again.": "请重新选择。",
+    "This action can't be approved here. Take over or deny.": "此操作无法在此批准，请选择自行接管或拒绝。",
+    "Already answered — nothing was performed.": "已处理过该请求 —— 未执行任何操作。",
+    "Confirm the command is safe to run outside of the sandbox with full network and disk access.": "请确认此命令在沙盒外以完整网络和磁盘权限运行是安全的。",
+    "Edit permission target": "编辑权限目标",
+    "Permission decision": "权限决定",
+    "This project is in Restricted Mode because it contains an untrusted folder. Customizations from this project (MCP servers, hooks, agents, plugins, environment variables) are blocked until all of its folders are trusted.": "此项目因包含未信任的文件夹而处于受限模式。在所有文件夹均获信任前，本项目的自定义配置（MCP 服务器、钩子、Agent、插件、环境变量）将被阻止。",
+    "Trusting a folder also allows customizations in its parent folders, up to the root of its repository.": "信任文件夹同时会允许其父级目录（直至所属代码仓库根目录）中的自定义配置。",
+    "Trusting applies from your next message.": "信任设置将从下一条消息起生效。",
+    "Couldn't trust these folders. Try again.": "无法信任这些文件夹，请重试。",
+    "Downloads, in progress": "下载进行中",
+    "No recent downloads": "暂无近期下载",
+    "Inspect element to comment": "审查元素以添加批注",
+    "Exit inspect element mode (Esc)": "退出审查元素模式 (Esc)",
+    "Add screenshot to conversation": "添加截图到对话",
+    "Open in external browser": "在外部浏览器中打开",
+    "Voice transcript": "语音转写",
+    "Live transcript": "实时转写",
+    "Summarizing call…": "正在总结通话…",
+    "Rate call": "评价通话",
+    "Good voice call": "语音通话体验良好",
+    "Bad voice call": "语音通话体验不佳",
+    "Accurate": "准确",
+    "Natural voice": "声音自然",
+    "Fast replies": "回复迅速",
+    "Thanks for the feedback": "感谢你的反馈",
+    "What did you like? Select any that apply (optional).": "你喜欢哪些方面？可多选（可选）。",
+    "What was off? Select any that apply (optional).": "有哪些不足之处？可多选（可选）。",
+    "Additional voice call feedback": "补充语音通话反馈",
+    "What did you like about this call? (optional)": "你喜欢这次通话的哪些方面？（可选）",
+    "Tell us anything else here (optional)": "欢迎在此补充其他意见（可选）",
+    "New automation": "新建自动化任务",
+    "Create automation": "创建自动化任务",
+    "Creating…": "正在创建…",
+    "Where it runs": "运行位置",
+    "Where should it run?": "应在何处运行？",
+    "When should it run?": "应在何时运行？",
+    "What should it do?": "应执行什么任务？",
+    "What should the agent do on each run?": "每次运行时 Agent 应执行什么操作？",
+    "For example: every morning, summarize new bugs assigned to me and anything that changed overnight.": "例如：每天早上汇总分配给我的新缺陷以及隔夜变更内容。",
+    "For example: Morning bug summary": "例如：每日早间缺陷汇总",
+    "Add schedule": "添加定时计划",
+    "Add trigger": "添加触发器",
+    "Remove trigger": "移除触发器",
+    "Search triggers…": "搜索触发器…",
+    "Create a project first.": "请先创建一个项目。",
+    "Refresh all credentials": "刷新全部凭据",
+    "Refreshed credentials for all automations.": "已刷新所有自动化任务的凭据。",
+    "Failed to refresh credentials": "刷新凭据失败",
+    "Creates a local automation that runs on this computer": "创建一个在本机运行的本地自动化任务",
+    "Set up remote automation in chat": "在对话中设置远程自动化任务",
+    "Sidecar feature is not available.": "Sidecar 功能暂不可用。",
+    "Schedule": "定时计划",
+    "Runs": "运行记录",
+    "All runs": "全部运行记录",
+    "No runs yet": "暂无运行记录",
+    "Loading runs…": "正在加载运行记录…",
+    "Always on": "始终运行",
+    "Paused": "已暂停",
+    "Next run": "下次运行",
+    "Last run": "上次运行",
+    "Change schedule": "更改定时计划",
+    "Open project settings": "打开项目设置",
+    "Change model": "更改模型",
+    "Change conversation": "更改对话",
+    "on this computer": "在此电脑上",
+    "in the same conversation": "在同一对话中",
+    "Pick a model to change it.": "选择一个模型进行更改。",
+    "No upcoming run.": "暂无后续运行计划。",
+    "Paused. Resume it to schedule the next run.": "已暂停。恢复后将自动排期下次运行。",
+    "Runs in": "运行于",
+    "Runs as": "运行身份",
+    "Each run continues this automation’s latest unarchived conversation, or starts one if there is none.": "每次运行将延续此自动化任务最新的未归档对话；如无则新建对话。",
+    "Each run continues this automation's latest unarchived conversation, or starts one if there is none.": "每次运行将延续此自动化任务最新的未归档对话；如无则新建对话。",
+    "No instructions.": "暂无指令。",
+    "No command.": "暂无命令。",
+    "Approximate; may start a few minutes later": "大约时间，可能会晚几分钟开始",
+    "Untrusted sidecar": "未信任的 Sidecar",
+    "Sidecar error": "Sidecar 错误",
+    "This sidecar failed to start.": "此 Sidecar 启动失败。",
+    "Standalone": "独立运行",
+    "No projects created": "尚未创建项目",
+    "Search by name or username": "按名称或用户名搜索",
+    "Search identities": "搜索身份",
+    "No matching identities": "未找到匹配的身份",
+    "Sunday": "星期日",
+    "Monday": "星期一",
+    "Tuesday": "星期二",
+    "Wednesday": "星期三",
+    "Thursday": "星期四",
+    "Friday": "星期五",
+    "Saturday": "星期六",
+    "Copy Message": "复制消息",
+    "Undo to Here": "撤销到此处",
+    "Commented on:": "批注于：",
+    "Expand message": "展开消息",
+    "Proceed with Plan": "按计划继续",
+    "Rewinds the conversation only. Files in this folder stay as they are now.": "仅回退对话记录，此文件夹中的文件将保持现状不变。",
+    "Confirm Undo": "确认撤销",
+    "Replace Skill": "替换技能",
+    "Delete Side Question": "删除支线提问",
+    "Import AI Studio Project": "导入 AI Studio 项目",
+    "Worked": "已完成工作",
+    "Nothing said yet": "暂无对话内容",
+    "Video attachment": "视频附件",
+    "Image attachment": "图片附件",
+    "Click to load": "点击加载",
+    "Remove audio": "移除音频",
+    "Play": "播放",
+    "In chat": "对话内",
+    "Trajectory Stats": "轨迹统计",
+    "Step Type": "步骤类型",
+    "Count": "数量",
+    "Bytes": "字节数",
+    "Cleared Count": "已清理数",
+    "Something went wrong.": "出了点问题。"
   },
   "patterns": [
     {
@@ -908,6 +1051,166 @@
       "regex": "^Trust folders in (.+)\\?$",
       "flags": "",
       "replace": "信任 $1 中的文件夹？"
+    },
+    {
+      "regex": "^Use banked reset \\((\\d+) left\\)$",
+      "flags": "",
+      "replace": "使用配额重置（剩余 $1 次）"
+    },
+    {
+      "regex": "^·\\s*verified by\\s+(.+)$",
+      "flags": "",
+      "replace": "· 已由 $1 验证"
+    },
+    {
+      "regex": "^Failed to send interaction:\\s*(.+)$",
+      "flags": "",
+      "replace": "发送交互失败：$1"
+    },
+    {
+      "regex": "^Screenshot of (.+?) in (.+)$",
+      "flags": "",
+      "replace": "$2 中 $1 的截图"
+    },
+    {
+      "regex": "^Click again in (.+)\\.$",
+      "flags": "",
+      "replace": "请在 $1 中再次点击。"
+    },
+    {
+      "regex": "^Downloads,\\s*(\\d+)% complete$",
+      "flags": "",
+      "replace": "下载进度 $1%"
+    },
+    {
+      "regex": "^Remove (.+?) from list$",
+      "flags": "",
+      "replace": "从列表中移除 $1"
+    },
+    {
+      "regex": "^Started voice chat\\s*·\\s*(.+)$",
+      "flags": "",
+      "replace": "已开始语音对话 · $1"
+    },
+    {
+      "regex": "^Stopped voice chat\\s*·\\s*(.+)$",
+      "flags": "",
+      "replace": "已结束语音对话 · $1"
+    },
+    {
+      "regex": "^Microphone blocked\\.\\s*Allow in (.+)\\.$",
+      "flags": "",
+      "replace": "麦克风权限被阻止，请在 $1 中允许访问。"
+    },
+    {
+      "regex": "^Microphone access for (.+?) was denied\\.\\s*Quit and reopen the app to be asked again\\.$",
+      "flags": "",
+      "replace": "$1 的麦克风访问被拒绝，请退出并重新打开应用以重新授权。"
+    },
+    {
+      "regex": "^Microphone access for (.+?) wasn't allowed\\.$",
+      "flags": "",
+      "replace": "未允许 $1 访问麦克风。"
+    },
+    {
+      "regex": "^Environment paused\\.\\s*Click to resume it and load the (.+)\\.$",
+      "flags": "",
+      "replace": "环境已暂停，点击恢复以加载$1。"
+    },
+    {
+      "regex": "^Failed to load (.+)$",
+      "flags": "",
+      "replace": "加载 $1 失败"
+    },
+    {
+      "regex": "^Waiting for (\\d+) timers?$",
+      "flags": "i",
+      "replace": "正在等待 $1 个计时器"
+    },
+    {
+      "regex": "^(\\d+)\\s+subagents/tasks running$",
+      "flags": "i",
+      "replace": "$1 个子代理/任务运行中"
+    },
+    {
+      "regex": "^(\\d+)\\s+subagents? running$",
+      "flags": "i",
+      "replace": "$1 个子代理运行中"
+    },
+    {
+      "regex": "^(\\d+)\\s+subagents? blocked$",
+      "flags": "i",
+      "replace": "$1 个子代理等待处理"
+    },
+    {
+      "regex": "^(\\d+)\\s+blocked$",
+      "flags": "i",
+      "replace": "$1 项等待处理"
+    },
+    {
+      "regex": "^Open Subagent:\\s*(.+)$",
+      "flags": "",
+      "replace": "打开子代理：$1"
+    },
+    {
+      "regex": "^Step (\\d+) of (\\d+)$",
+      "flags": "",
+      "replace": "第 $1 / $2 步"
+    },
+    {
+      "regex": "^Failed:\\s*(.+)$",
+      "flags": "",
+      "replace": "失败：$1"
+    },
+    {
+      "regex": "^Waiting for your input(.*)$",
+      "flags": "",
+      "replace": "等待你的输入$1"
+    },
+    {
+      "regex": "^Restarted \"(.+?)\"\\.$",
+      "flags": "",
+      "replace": "已重启“$1”。"
+    },
+    {
+      "regex": "^Deleted \"(.+?)\"\\.$",
+      "flags": "",
+      "replace": "已删除“$1”。"
+    },
+    {
+      "regex": "^Failed to delete \"(.+?)\"$",
+      "flags": "",
+      "replace": "删除“$1”失败"
+    },
+    {
+      "regex": "^Failed to update \"(.+?)\"$",
+      "flags": "",
+      "replace": "更新“$1”失败"
+    },
+    {
+      "regex": "^Run (.+?) now$",
+      "flags": "",
+      "replace": "立即运行 $1"
+    },
+    {
+      "regex": "^Pause (.+)$",
+      "flags": "",
+      "replace": "暂停 $1"
+    },
+    {
+      "regex": "^Resume (.+)$",
+      "flags": "",
+      "replace": "恢复 $1"
+    },
+    {
+      "regex": "^Restart (.+)$",
+      "flags": "",
+      "replace": "重启 $1"
+    },
+    {
+      "regex": "^File exceeds the (\\d+)MB display limit \\((\\d+)MB\\), so it can't be opened or downloaded here\\.$",
+      "flags": "",
+      "replace": "文件超出 $1MB 显示上限（当前 $2MB），无法在此打开或下载。"
     }
   ],
   "scoped": [
@@ -919,6 +1222,12 @@
         "Element": "元素",
         "To": "目标",
         "Site": "站点"
+      }
+    },
+    {
+      "selector": "[data-testid=\"banked-reset-offer-hint\"]",
+      "exact": {
+        "You have": "你拥有"
       }
     }
   ]

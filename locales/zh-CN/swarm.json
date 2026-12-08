@@ -93,7 +93,12 @@
     "Could not export GIF.": "导出 GIF 失败。",
     "That link isn't allowed here.": "此处不允许打开该链接。",
     "Opening files needs the app.": "打开文件需要在桌面客户端中进行。",
-    "Click a link in the view to open it.": "请点击视图中的链接以打开。"
+    "Click a link in the view to open it.": "请点击视图中的链接以打开。",
+    "From anyone": "所有发送者",
+    "To anyone": "所有接收者",
+    "All channels": "所有频道",
+    "Even pacing": "均匀节奏",
+    "Real-time gaps": "按真实时间间隔"
   },
   "patterns": [
     {

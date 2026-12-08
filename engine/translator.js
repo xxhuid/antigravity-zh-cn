@@ -109,6 +109,38 @@ const PROJECT_SELECTOR_TRIGGER_PLACEHOLDERS = new Set([
   'New Workspace',
 ]);
 
+// Section headings in `[data-testid="settings-sidebar"]` whose `settings-nav-item-*` buttons are user project/workspace names
+const SETTINGS_USER_ENTITY_SECTIONS = new Set([
+  'Projects',
+  '项目',
+  'Workspaces',
+  '工作区',
+]);
+
+// Edit-name button aria-labels immediately following a user project/workspace title span in Project Settings
+const PROJECT_NAME_EDIT_BUTTON_LABELS = new Set([
+  'Edit project name',
+  'Edit workspace name',
+  '编辑项目名称',
+  '编辑工作区名称',
+]);
+
+const PROJECT_NAME_STRONG_PREFIXES = [
+  'Permanently delete',
+  '永久删除',
+  'Are you sure you want to delete the project',
+  'Are you sure you want to delete the workspace',
+  '确定要删除项目',
+  '确定要删除工作区',
+];
+
+const PROJECT_NAME_STRONG_FALLBACKS = new Set([
+  'this project',
+  'this workspace',
+  '此项目',
+  '此工作区',
+]);
+
 const TRANSLATABLE_ATTRS = ['placeholder', 'title', 'aria-label'];
 
 const MODE_TRANSLATE = 0;
@@ -266,6 +298,71 @@ function isExplicitActionControl(el) {
   return true;
 }
 
+function getPreviousElementSibling(el) {
+  if (!el) return null;
+  if (el.previousElementSibling) return el.previousElementSibling;
+  const parent = el.parentElement || el.parentNode;
+  if (!parent || !parent.childNodes) return null;
+  let prev = null;
+  for (let i = 0; i < parent.childNodes.length; i++) {
+    const child = parent.childNodes[i];
+    if (child === el) return prev;
+    if (child && child.nodeType === 1) prev = child;
+  }
+  return null;
+}
+
+function getNextElementSibling(el) {
+  if (!el) return null;
+  if (el.nextElementSibling) return el.nextElementSibling;
+  const parent = el.parentElement || el.parentNode;
+  if (!parent || !parent.childNodes) return null;
+  let seen = false;
+  for (let i = 0; i < parent.childNodes.length; i++) {
+    const child = parent.childNodes[i];
+    if (seen && child && child.nodeType === 1) return child;
+    if (child === el) seen = true;
+  }
+  return null;
+}
+
+function isSettingsUserEntityNavItem(el) {
+  const testId = getElementAttr(el, 'data-testid');
+  if (!testId || !testId.startsWith('settings-nav-item-')) return false;
+  if (!hasAncestorMatching(el, '[data-testid="settings-sidebar"]')) return false;
+  const navWrapper = el.parentElement || el.parentNode;
+  const listContainer = navWrapper && (navWrapper.parentElement || navWrapper.parentNode);
+  const headingContainer = getPreviousElementSibling(listContainer);
+  if (!headingContainer) return false;
+  const headingText = normalizeWhitespace(headingContainer.textContent || '');
+  return SETTINGS_USER_ENTITY_SECTIONS.has(headingText);
+}
+
+function isProjectSettingsTitleSpan(el) {
+  const nextEl = getNextElementSibling(el);
+  if (!nextEl || (nextEl.tagName || '').toUpperCase() !== 'BUTTON') return false;
+  const ariaLabel = normalizeWhitespace(getElementAttr(nextEl, 'aria-label') || '');
+  return PROJECT_NAME_EDIT_BUTTON_LABELS.has(ariaLabel);
+}
+
+function isProjectNameInlineStrong(el) {
+  const ownText = normalizeWhitespace(el.textContent || '');
+  if (!ownText || PROJECT_NAME_STRONG_FALLBACKS.has(ownText)) return false;
+  const parent = el.parentElement || el.parentNode;
+  if (!parent || !parent.childNodes) return false;
+  let beforeText = '';
+  for (let i = 0; i < parent.childNodes.length; i++) {
+    const child = parent.childNodes[i];
+    if (child === el) break;
+    if (child && child.nodeType === 3) {
+      beforeText += child.nodeValue || '';
+    }
+  }
+  const normalizedBefore = normalizeWhitespace(beforeText);
+  if (!normalizedBefore) return false;
+  return PROJECT_NAME_STRONG_PREFIXES.some((prefix) => normalizedBefore.endsWith(prefix));
+}
+
 function hasAncestorMatching(el, selector) {
   if (!el || el.nodeType !== 1) return false;
   if (typeof el.closest === 'function') {
@@ -310,6 +407,17 @@ function classifyElementFromParent(el, parentMode) {
     if (!isToastMarkdownOnly) {
       return MODE_PROTECTED_STRICT;
     }
+  }
+
+  // User-defined project/workspace names in Settings sidebar, Project Settings header, and delete confirmations
+  if (tag === 'BUTTON' && isSettingsUserEntityNavItem(el)) {
+    return MODE_PROTECTED_STRICT;
+  }
+  if (tag === 'SPAN' && isProjectSettingsTitleSpan(el)) {
+    return MODE_PROTECTED_STRICT;
+  }
+  if (tag === 'STRONG' && isProjectNameInlineStrong(el)) {
+    return MODE_PROTECTED_STRICT;
   }
 
   // Links inside conversation-row-sidebar carry conversation titles -> strict protection

@@ -2,6 +2,22 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.8] - 2026-12-08
+
+> **已实测适配客户端**：`Google Antigravity 2.38.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.38.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **彻底修复设置窗口内用户项目名（如 `Default`）被误翻为「默认」的问题**：
+  - 在 `engine/translator.js` 中新增 3 处精准 DOM 保护边界：设置左侧边栏 `Projects` / `Workspaces` 分组下的用户项目导航项（`button[data-testid^="settings-nav-item-"]`，同时保留内置设置项与 `Show All` 正常翻译）、右侧「项目设置」页顶部紧邻编辑图标的大标题，以及底部危险区/删除确认弹窗中的加粗项目名 `<strong>`；
+  - 同步补全项目/工作区重命名图标的 `aria-label`（`Edit project name` / `Edit workspace name`）。
+- **深度补全 Antigravity `2.38.0` 遗漏汉化词条与动态正则**：
+  - 词库扩展至 **1793 条 UI 词条 + 31 条作用域词条 + 245 条动态正则 + 65 条原生菜单/托盘词条**；
+  - **环境设置页（网络密钥 & 环境变量）**：完整补全 `Network secrets`、`Environment variables`、`+ Add secret` / `+ Add variable` 以及添加/替换/删除/`.env` 解析弹窗与全部表单校验提示；
+  - **内置浏览器与 Chrome Cookie 导入**：补全 `Cookies by Site` / `Import from Chrome` / `Clear Browsing Data?` 完整交互文案、下载抽屉与工具栏（`Inspect element to comment`、`Add screenshot to conversation` 等）以及 `Approved Sites` / `Browser File Downloads` / `Organization Allowed Domains (Read-Only)`；
+  - **配额重置次数与模型推理强度**：补全对话内 `Banked Resets` 提示条与 `[data-testid="banked-resets-count"]` / `[data-testid="banked-reset-offer-hint"]` 作用域拆分节点，补全 `Extra` / `Max` 推理档位与 `Model selection` 说明；
+  - **API Keys、桌面操作、工作区信任、语音通话、自动化任务与 Swarm**：补全 `Gemini API Key` 内联链接拆分文案与重启生效提示、桌面操作应用身份验证与权限限制提示、工作区受限模式与云端文件说明、语音通话评价与实时转写、自动化任务创建向导与运行状态、Swarm 筛选/回放选项及弹窗右键菜单 `Connection info…`。
+
 ## [0.3.7] - 2026-12-03
 
 > **已实测适配客户端**：`Google Antigravity 2.38.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.38.x+` 及团队/企业版设置页）
