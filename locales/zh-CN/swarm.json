@@ -98,7 +98,29 @@
     "To anyone": "所有接收者",
     "All channels": "所有频道",
     "Even pacing": "均匀节奏",
-    "Real-time gaps": "按真实时间间隔"
+    "Real-time gaps": "按真实时间间隔",
+    "Search members": "搜索成员",
+    "All workers": "全部协作者",
+    "Zoom out": "缩小",
+    "Zoom in": "放大",
+    "Fit the whole swarm": "适应整个协作视图",
+    "The team": "团队成员",
+    "Planned next": "下一步计划",
+    "Compare with now": "与当前状态对比",
+    "Open full timeline": "打开完整时间线",
+    "Nothing blocked": "暂无受阻项",
+    "Needs you": "需要你处理",
+    "Waiting on @coordinator": "正在等待 @coordinator",
+    "Nothing waiting": "暂无等待项",
+    "Nothing stuck": "暂无卡住项",
+    "Nothing needs you": "暂无需要你处理的事项",
+    "Nothing running": "暂无运行中任务",
+    "Nothing planned": "暂无后续计划",
+    "Compare then and now": "对比历史与当前状态",
+    "Filter by worker": "按协作者筛选",
+    "Frames": "时间帧",
+    "Scrub through progress": "拖动查看进度",
+    "Where each worker is, by thread": "按任务线程展示每位协作者所在位置"
   },
   "patterns": [
     {
@@ -120,6 +142,11 @@
       "regex": "^Post\\s+#(\\d+)\\s+was not found$",
       "flags": "",
       "replace": "未找到第 #$1 条消息"
+    },
+    {
+      "regex": "^Go to #(\\d+) on the Board$",
+      "flags": "",
+      "replace": "跳转到看板中的 #$1"
     },
     {
       "regex": "^Go to #(\\d+)\\s+\\((.+)\\)$",
@@ -152,6 +179,16 @@
       "replace": "正在导出 $1%"
     },
     {
+      "regex": "^Exporting\\s+(.+?)…$",
+      "flags": "",
+      "replace": "正在导出 $1…"
+    },
+    {
+      "regex": "^Rendering\\s+(.+?)…$",
+      "flags": "",
+      "replace": "正在渲染 $1…"
+    },
+    {
       "regex": "^Working for @(.+)$",
       "flags": "",
       "replace": "正为 @$1 工作"
@@ -170,6 +207,30 @@
       "regex": "^Narrator read up to #(\\d+) of (\\d+)$",
       "flags": "",
       "replace": "播报员已读至第 #$1 条（共 $2 条）"
+    },
+    {
+      "regex": "^(\\d+)\\s+posts?\\s+since the view was updated$",
+      "flags": "",
+      "replace": "自视图更新以来新增 $1 条消息"
+    },
+    {
+      "regex": "^(\\d+)\\s+frames?\\s+·\\s+(.+)$",
+      "flags": "",
+      "replace": "$1 帧 · $2"
+    },
+    {
+      "regex": "^read #(\\d+)\\s+·\\s+updated\\s+(.+)$",
+      "flags": "",
+      "replace": "已读至 #$1 · 更新于 $2"
+    },
+    {
+      "regex": "^read #(\\d+)$",
+      "flags": "",
+      "replace": "已读至 #$1"
+    },
+    {
+      "regex": "^Couldn't start the coordinator: (.+)$",
+      "replace": "无法启动协调器：$1"
     }
   ],
   "scoped": [
@@ -192,13 +253,40 @@
         "Resting": "休眠中",
         "Retired": "已退出",
         "Zoom": "缩放",
+        "Threads": "线程",
+        "Progress": "进度",
+        "Now": "当前",
         "updating": "更新中",
         "watching": "监听中",
         "stopped": "已停止",
         "stale": "待更新",
         "paused: quota": "已暂停：配额不足",
-        "paused: error": "已暂停：出错"
-      }
+        "paused: error": "已暂停：出错",
+        "done": "已完成",
+        "queued": "排队中"
+      },
+      "patterns": [
+        {
+          "regex": "^Runs on\\s+(.+)$",
+          "flags": "",
+          "replace": "运行于 $1"
+        },
+        {
+          "regex": "^Download\\s+(.+)$",
+          "flags": "",
+          "replace": "下载 $1"
+        },
+        {
+          "regex": "^(\\d+)\\s+of\\s+(\\d+)\\s+tasks?\\s+done$",
+          "flags": "",
+          "replace": "已完成 $1 / $2 项任务"
+        },
+        {
+          "regex": "^(.+?)\\s+done$",
+          "flags": "",
+          "replace": "$1 已完成"
+        }
+      ]
     }
   ]
 }

@@ -2,6 +2,61 @@
 
 本项目版本号采用独立语义化版本（SemVer），不与 Antigravity 官方版本号强绑定；每个版本均标注已实测适配的 Antigravity 客户端版本。
 
+## [0.3.12] - 2026-12-17
+
+> **已实测适配客户端**：`Google Antigravity 2.41.3`（Windows 11 实机验证，兼容 `2.35.x ~ 2.41.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **全面适配 Antigravity `2.41.3`（基于全量前端 `i18n/en.json` 6,957 词条审计 + Electron 原生菜单/托盘 + Swarm Sidecar 扫描）**：
+  - 词库大幅扩展至 **5079 条 UI 词条 + 42 条作用域词条 + 1166 条动态正则 + 70 条原生菜单/托盘词条**（较 `v0.3.11` 净增 **+1273 条 UI 词条**与 **+744 条动态正则**，静态 UI 覆盖率达 **96.3%**，去除非文本/技术缩写后真实覆盖率超 **99%**）；
+  - **补全官方尚未翻译的 `2.41.3` 新功能与全部 107+6 条 ICU 复数模板**：完整汉化表格展开查看器（`Expand table` / `Expanded table`）、侧边面板最大化时的悬浮聊天输入框（`Floating chat input`）、上下文窗口占用指示器（`Context window indicator`）、从 Claude Code / OpenAI Codex / Cursor 导入配置的迁移向导（`Migrate your stuff?`）、Google Drive 大文件上传指引（`Use Google Drive for large uploads`）、组织策略/自定义 MCP 服务器 URL 校验、浏览器页面元素选取器（`Add a page element to chat`）、桌面 Agent 最终结果截图查看器、团队 Agent 邀请与分屏退出，并将官方 `i18n/zh-CN.json` 尚未译出的 113 条 ICU 复数模板转为精准锚定正则，同时全量统一术语风格（保持 `Agent` 等开发者惯用术语一致）；
+  - **兼容官方灰度多语言开关（`enable-i18n`）设置页锚点**：在 `engine/language-ui.js` 中同步兼容 `2.41.3` 官方内置中文的「常规」设置页副标题（`配置智能体执行、排队消息传递和权限。`），无论账号是否命中官方多语言灰度，客户端内「界面语言」卡片均可稳定挂载；
+  - **新增 19 处严格 DOM 防误翻保护边界**：在 `engine/translator.js` 中保护团队协调器悬浮卡片标题/描述、代码 LSP 悬浮文档（`lsp-hover-body`）、通用悬浮卡片标题/副标题/描述、动态详情计划正文（`feed-details-plan-content`）、jj Worktree 选择器、网址安全主机名与地址栏 URL、浏览器下载目录路径、用户消息文档附件芯片、凭据主机名标签、AI 提问标题与选项、思考过程折叠内容以及语音音色名称，防止误翻用户数据、域名与代码文档。
+
+## [0.3.11] - 2026-12-14
+
+> **已实测适配客户端**：`Google Antigravity 2.40.1`（Windows 11 实机验证，兼容 `2.35.x ~ 2.40.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **全面验证并适配 Antigravity `2.40.1`（全量前端静态包 + Electron 原生菜单/托盘 + Swarm Sidecar 扫描）**：
+  - 词库扩展至 **3806 条 UI 词条 + 42 条作用域词条 + 422 条动态正则 + 70 条原生菜单/托盘词条**；
+  - **PDF 查看器完整汉化**：补全 PDF 加载提示（`Loading page N...` / `Initializing...` / `Page N failed to load` / `Go to page N`）、右侧评论面板（`Comments (N)`、`+ Add`、`Post` / `Posting...`、`No comments yet` 及选中文本评论引导）、智能暂停文本选择提示条（`Text selection is paused...` / `Dismiss text selection notice`）与缩略图/明暗模式/绘制预览等 `aria-label`；
+  - **设置页、站点访问、录音清理、自动化任务与文件夹校验**：补全 `Site Access` 说明文案、`Banked resets vault`、通话录音删除与汇总动态正则（`Deleted N recordings (...)` / `N calls · ...`）、自动化任务运行/保存/启用 Toast 及凭据过期提示、受自动化托管的项目/工作区删除说明、OAuth/插件账号默认切换与文件夹路径校验报错提示；
+  - **对话、支线提问、实时语音、Git 冲突与项目邀请**：补全上下文 Token 用量拆分节点（`X / Y tokens (Z%)`）、文件读取折叠片段、Git 冲突计数（`N Conflicts`）与 Worktree 检出禁用原因、支线提问进度与停止按钮、排队消息展开/收起、实时语音对话（`Live chat` / `End Live chat`）、项目邀请接受/拒绝/角标提示，以及桌面操作确认卡片的 `Message` / `Text` 作用域词条；
+  - **新增 20 处严格 DOM 防误翻保护边界**：在 `engine/translator.js` 中保护 PDF 文档文本层（`[data-testid="pdf-text-layer"]`）、CSV 表格数据区（`[data-testid="csv-scroll-viewport"]`，同时保留顶部筛选工具栏正常汉化）、用户评论正文、支线提问追问、实时语音转写与摘要、内置浏览器网页弹窗消息/来源、子代理与 Agent 卡片标题、悬浮卡片、插件作者、上下文提供程序详情、远程主机名及文档行标题，避免误翻用户与文档原文。
+
+## [0.3.10] - 2026-12-11
+
+> **已实测适配客户端**：`Google Antigravity 2.40.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.40.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **全面适配 Antigravity `2.40.0` 新功能并补全全量 UI 词库与正则**：
+  - 词库扩展至 **3718 条 UI 词条 + 40 条作用域词条 + 372 条动态正则 + 70 条原生菜单/托盘词条**；
+  - **Git 提交 / 暂存 / 推送操作栏**：完整补全 `Uncommitted`、`Amend`、`Push`、`Discard`、`Stage/Unstage change`、`Commit staged changes`、`Stage and commit all changes`、`Resolve conflicts first`、`Pushed N commits to ...` / `Published ... to origin.` 及各类提交/推送反馈与 Diff 工具栏词条；
+  - **插件主题（Themes）、安装安全审查弹窗与插件市场**：补全 `Themes`、`Add & apply` / `Enable & apply`、`Review plugin/skill before installing`、`Install folder "..." is already in use`、插件配置与同步提示、插件套装说明及新增第三方插件 API Key 配置项；
+  - **侧边栏多标签页右键菜单、新建标签页与实时浏览器（Live Browser）**：补全 `Keep Open`、`Pin/Unpin Tab`、`Mute/Unmute Tab`、`Close Other Tabs / Tabs to the Left / Tabs to the Right`、`Search tabs, files and more`、`Search Google for "..."`、`Live browser`、`Browser is working` 与内置浏览器安全状态/右键菜单/拦截提示/Chrome Cookie 导入结果动态正则；
+  - **对话分支（Fork）、子代理、PDF 查看器、命令面板与配额/语音提示**：补全 `Fork in Current Folder / New Git Worktree / New Workspace`、`Continue in Current/Shared/New Workspace`、PDF 查看器工具栏与按页批注、25+ 命令面板动作与 Windows/macOS 快捷键预设说明、配额/额度/登录过期错误弹窗、引导卡片与服务条款、语音听写错误与通话评价标签，以及收件箱/产物导出/自动化任务动态文案；
+  - **Swarm Hive 蜂巢视图与原生桌面托盘状态后缀**：补全 `swarm_board/hive.js` 对比滑块/时间帧/进度提示与作用域词条（`done` / `queued`），并增强 `patcher/patch.mjs` 原生菜单 Hook，支持翻译桌面托盘动态状态后缀（`· Needs confirmation` / `· Needs permission` / `· You're in control` / `· Working`）同时保留 Agent 与应用原名；
+  - **扩展 DOM 防误翻保护边界**：在 `engine/translator.js` 中将 `[data-testid="file-title-name"]`、`[data-testid="media-modal-title"]`、`[data-testid="side-question-tab-header-name"]` 与 `[data-testid="branch-repo-label"]` 纳入严格保护边界，防止用户文件名、媒体标题、支线提问标题与仓库名被误翻译。
+
+## [0.3.9] - 2026-12-09
+
+> **已实测适配客户端**：`Google Antigravity 2.39.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.39.x+` 及团队/企业版设置页）
+
+### 新增与优化
+
+- **全面适配 Antigravity `2.39.0` 新功能与全量 UI 词库补全**：
+  - 词库扩展至 **3058 条 UI 词条 + 36 条作用域词条 + 299 条动态正则 + 66 条原生菜单/托盘词条**；
+  - **模型、外观与快捷键设置**：新增 `Guided model selection`（引导式模型选择）、`Agent emotes`（Agent 表情动效）、`Agent Access`（Agent 访问权限）、`VS Code keyboard shortcuts` 快捷键录制器（`Edit/Remove/Add Shortcut` / `Reset All to Defaults`）与 `Running (Dev only)` 后台进程管理；
+  - **侧边栏收件箱模式、对话推迟（Snooze）与团队 Agent**：补全 `Inbox Mode`、`Working Section`、`Auto-Resolve`、`Auto Pin`、对话推迟预设（`In 1 hour` / `In 3 hours` / `Tomorrow` / `Next week` / `Wake now` 及动态提示）、`New Personal/Team Agent`、侧边栏显示/隐藏 Agent、Worktree 选择器及 SSH 配置主机筛选；
+  - **支线提问（Side Question）、连接器（Connectors）、动态流与费用摘要**：补全支线提问完整交互栏、对话连接器弹窗、上下文窗口与 Token 费用明细、Best-of-N 退出反馈、媒体/PDF 查看器工具栏、行内/产物/图片评论、内置浏览器 SSL 证书/CAA 拦截/远程调试指引、终端企业密码保护与更新确认弹窗；
+  - **GitHub 细粒度策略、MCP 服务器/OAuth 账号、Hooks、自动化 CEL 触发器与远程控制**：补全 GitHub 仓库/组织/议题/PR/分支/工作流运行策略、MCP 插件账号与 OAuth 授权流、插件包（Bundles）与上下文提供程序、自动化事件触发器与 CEL 表达式参考、远程控制二维码与设备名设置，以及首次引导与企业 SSO/GCP 套餐选择流程；
+  - **桌面操作托盘菜单与 Swarm 蜂巢视图**：新增 `2.39.0` 桌面托盘项 `Stop all desktop agents`，补全 Swarm `Hive` 蜂巢视图、播报员进度与 GIF 导出动态文案；
+  - **新增内置浏览器下载文件名防误翻保护**：在 `engine/translator.js` 中将 `[data-testid="webview-download-filename"]` 纳入严格保护边界，防止下载文件名被误翻译。
+
 ## [0.3.8] - 2026-12-08
 
 > **已实测适配客户端**：`Google Antigravity 2.38.0`（Windows 11 实机验证，兼容 `2.35.x ~ 2.38.x+` 及团队/企业版设置页）

@@ -16,6 +16,7 @@ const FLOATING_EDGE_MARGIN = 8;
 const SETTINGS_SUBTITLE_ANCHORS = new Set([
   'Configure agent execution, queued message delivery, and permissions.',
   '配置 Agent 执行方式、排队消息发送策略与权限规则。',
+  '配置智能体执行、排队消息传递和权限。',
 ]);
 
 // Fallback section headings inside General if Antigravity updates its subtitle in a future release
@@ -384,10 +385,12 @@ const FALLBACK_HEADING_TAGS = new Set(['DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6'
 const SETTINGS_CONTEXT_MARKERS = new Set([
   'General',
   '通用',
+  '常规',
   'Software Engineering',
   '软件工程模式',
   'Configure agent execution, queued message delivery, and permissions.',
   '配置 Agent 执行方式、排队消息发送策略与权限规则。',
+  '配置智能体执行、排队消息传递和权限。',
 ]);
 
 function isForbiddenAnchorContainer(el) {

@@ -2260,3 +2260,580 @@ test('covers Antigravity 2.38.0 follow-up localization gaps (API keys, Chrome co
   assert.equal(dangerPrefix.nodeValue, '永久删除 ');
   assert.equal(dangerProjStrong.textContent, 'Default');
 });
+
+test('adapts Antigravity 2.39.0 UI (guided model selection, snooze, side questions, shortcuts, GitHub policies, swarm hive, download filename protection)', () => {
+  const { bundle, menuLocales } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  // 1. Settings & 2.39.0 new controls
+  assert.equal(translator.translateString('Guided model selection'), '引导式模型选择');
+  assert.equal(
+    translator.translateString(
+      "Use each model's recommended thinking level. Turn off to choose thinking levels manually.",
+    ),
+    '使用每个模型推荐的思考强度；关闭后可手动选择思考强度。',
+  );
+  assert.equal(translator.translateString('Agent emotes'), 'Agent 表情动效');
+  assert.equal(translator.translateString('Agent Access'), 'Agent 访问权限');
+  assert.equal(translator.translateString('VS Code keyboard shortcuts'), 'VS Code 键盘快捷键');
+  assert.equal(translator.translateString('Reset All to Defaults'), '全部恢复默认');
+  assert.equal(translator.translateString('Computer Use'), '桌面操作');
+  assert.equal(translator.translateString('App permissions were reset. Every app asks again.'), '应用权限已重置，之后使用每个应用时都会重新询问。');
+  assert.equal(translator.translateString('Open in Remote Control'), '在远程控制中打开');
+  assert.equal(translator.translateString('#1 Primary'), '#1 首选');
+  assert.equal(translator.translateString('Choose Antigravity\'s Voice'), '选择 Antigravity 语音');
+  assert.equal(translator.translateString('Tool Permissions'), '工具权限');
+  assert.equal(translator.translateString('+ Add workflow run policy'), '+ 添加工作流运行策略');
+  assert.equal(translator.translateString('Agent Hooks Configuration'), 'Agent 钩子配置');
+  assert.equal(translator.translateString('Your MCP servers'), '你的 MCP 服务器');
+  assert.equal(translator.translateString('Fix with Agent'), '使用 Agent 修复');
+  assert.equal(translator.translateString('Context Providers'), '上下文提供程序');
+
+  // 2. Sidebar, Inbox Mode, Snooze & Team Agents
+  assert.equal(translator.translateString('Inbox Mode'), '收件箱模式');
+  assert.equal(translator.translateString('Working Section'), '运行中分组');
+  assert.equal(translator.translateString('Auto-Resolve'), '自动归结');
+  assert.equal(translator.translateString('Auto Pin'), '自动置顶');
+  assert.equal(translator.translateString('In 1 hour'), '1 小时后');
+  assert.equal(translator.translateString('Waking in 3 hours.'), '将在 3 小时后唤醒。');
+  assert.equal(translator.translateString('Until Tomorrow, 9:00 AM.'), '推迟至明天 9:00 AM。');
+  assert.equal(translator.translateString('Until Mon 9:00 AM.'), '推迟至下周一 9:00 AM。');
+  assert.equal(translator.translateString('Wake now'), '立即唤醒');
+  assert.equal(translator.translateString('New Team Agent'), '新建团队 Agent');
+  assert.equal(translator.translateString('Show Release Bot in sidebar'), '在侧边栏中显示 Release Bot');
+  assert.equal(translator.translateString('Hide Release Bot from sidebar'), '从侧边栏隐藏 Release Bot');
+  assert.equal(translator.translateString('Work in a New Worktree'), '在新的 Worktree 中工作');
+
+  // 3. Chat, Side Question, Connectors, Cost Summary, Automations, Terminal & Dynamic Patterns
+  assert.equal(translator.translateString('Side Question'), '支线提问');
+  assert.equal(
+    translator.translateString('Ask a side question without interrupting the main conversation'),
+    '在不打断主对话的情况下提出支线问题',
+  );
+  assert.equal(translator.translateString('Connectors'), '连接器');
+  assert.equal(translator.translateString('Browse Connectors'), '浏览连接器');
+  assert.equal(translator.translateString('Context Window'), '上下文窗口');
+  assert.equal(translator.translateString('Cost summary: $0.12'), '费用摘要：$0.12');
+  assert.equal(translator.translateString('Plan, 3 of 5 steps done'), '计划：已完成 3 / 5 步');
+  assert.equal(translator.translateString('Voice Speed, 1.5x'), '语音倍速，1.5x');
+  assert.equal(translator.translateString('12 lines added, 4 lines removed'), '新增 12 行，删除 4 行');
+  assert.equal(translator.translateString('Show 3 more (7 remaining)'), '再显示 3 项（剩余 7 项）');
+  assert.equal(translator.translateString('Show 2 more subagents'), '再显示 2 个子代理');
+  assert.equal(translator.translateString('Password Prompt Blocked'), '已拦截密码输入提示');
+  assert.equal(translator.translateString('Match Condition (CEL)'), '匹配条件 (CEL)');
+  assert.equal(translator.translateString('Set up or change a remote automation in chat'), '在对话中配置或修改远程自动化任务');
+  assert.equal(
+    translator.translateString('Move this conversation to "My Project"?'),
+    '要将此对话移动到「My Project」吗？',
+  );
+  assert.equal(
+    translator.translateString('Remove this conversation from its project?'),
+    '要将此对话从当前项目中移除吗？',
+  );
+  assert.equal(
+    translator.translateString(
+      'You have 2 conversations in progress. Updating will interrupt them, and they will automatically resume once the update completes.',
+    ),
+    '当前有 2 个对话正在进行中。更新将会中断这些对话，并在更新完成后自动恢复。',
+  );
+
+  // 4. Native tray menu 2.39.0 update
+  assert.equal(menuLocales['zh-CN']['Stop all desktop agents'], '停止所有桌面 Agent');
+
+  // 5. Swarm Hive view scoped & global entries
+  const swarmBoard = doc.createElement('div');
+  swarmBoard.setAttribute('data-testid', 'swarm-board');
+  const hiveThreads = doc.createElement('span');
+  hiveThreads.textContent = 'Threads';
+  const hiveRunsOn = doc.createElement('span');
+  hiveRunsOn.textContent = 'Runs on Gemini 4';
+  const hiveGoTo = doc.createElement('span');
+  hiveGoTo.textContent = 'Go to #12 on the Board';
+  const hiveLag = doc.createElement('span');
+  hiveLag.textContent = '3 posts since the view was updated';
+  swarmBoard.appendChild(hiveThreads);
+  swarmBoard.appendChild(hiveRunsOn);
+  swarmBoard.appendChild(hiveGoTo);
+  swarmBoard.appendChild(hiveLag);
+
+  // 6. Strict protection of downloaded filenames in built-in browser drawer
+  const dlFilename = doc.createElement('span');
+  dlFilename.setAttribute('data-testid', 'webview-download-filename');
+  dlFilename.setAttribute('title', 'Default');
+  dlFilename.textContent = 'Default';
+  const dlRow = doc.createElement('div');
+  dlRow.appendChild(dlFilename);
+
+  doc.body.appendChild(swarmBoard);
+  doc.body.appendChild(dlRow);
+
+  translator.translateTree(doc.body);
+
+  assert.equal(hiveThreads.textContent, '线程');
+  assert.equal(hiveRunsOn.textContent, '运行于 Gemini 4');
+  assert.equal(hiveGoTo.textContent, '跳转到看板中的 #12');
+  assert.equal(hiveLag.textContent, '自视图更新以来新增 3 条消息');
+  assert.equal(dlFilename.textContent, 'Default');
+  assert.equal(dlFilename.getAttribute('title'), 'Default');
+});
+
+test('adapts Antigravity 2.40.0 UI (Git VCS, tabs, live browser, themes, caution modal, PDF viewer, tray status, new DOM protections)', () => {
+  const { bundle, menuLocales } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  // 1. Git VCS commit / amend / push / stage / diff controls
+  assert.equal(translator.translateString('Uncommitted'), '未提交更改');
+  assert.equal(translator.translateString('Commit staged changes'), '提交已暂存更改');
+  assert.equal(translator.translateString('Stage and commit all changes'), '暂存并提交全部更改');
+  assert.equal(translator.translateString('Amend'), '修订提交');
+  assert.equal(translator.translateString('Push'), '推送');
+  assert.equal(translator.translateString('Discard unstaged changes'), '放弃未暂存的更改');
+  assert.equal(translator.translateString('Pushed 3 commits to origin/main.'), '已将 3 个提交推送至 origin/main。');
+  assert.equal(translator.translateString('Pushed to origin/main.'), '已推送至 origin/main。');
+  assert.equal(translator.translateString('Published feat/i18n to origin.'), '已将 feat/i18n 发布至 origin。');
+
+  // 2. Side panel tabs, new tab view, live browser & fork controls
+  assert.equal(translator.translateString('Keep Open'), '保持打开');
+  assert.equal(translator.translateString('Pin Tab'), '固定标签页');
+  assert.equal(translator.translateString('Unpin Tab'), '取消固定标签页');
+  assert.equal(translator.translateString('Mute Tab'), '静音标签页');
+  assert.equal(translator.translateString('Close Tabs to the Right'), '关闭右侧标签页');
+  assert.equal(translator.translateString('Search tabs, files and more'), '搜索标签页、文件及更多内容');
+  assert.equal(translator.translateString('Search Google for "antigravity"'), '在 Google 中搜索“antigravity”');
+  assert.equal(translator.translateString('Live browser'), '实时浏览器');
+  assert.equal(translator.translateString('Browser is working'), '浏览器正在运行');
+  assert.equal(translator.translateString('Fork in Current Folder'), '在当前文件夹中分支对话');
+  assert.equal(translator.translateString('Fork in New Git Worktree'), '在新的 Git Worktree 中分支对话');
+
+  // 3. Plugin themes, caution modal & marketplace
+  assert.equal(translator.translateString('Themes'), '主题');
+  assert.equal(translator.translateString('Add & apply'), '添加并应用');
+  assert.equal(translator.translateString('Enable & apply'), '启用并应用');
+  assert.equal(translator.translateString('Add & apply Dracula'), '添加并应用 Dracula');
+  assert.equal(translator.translateString('Review plugin before installing'), '安装前审查插件');
+  assert.equal(translator.translateString('Review skill before installing'), '安装前审查技能');
+  assert.equal(
+    translator.translateString('Install folder "/tmp/foo" is already in use'),
+    '安装目录 “/tmp/foo” 已被占用',
+  );
+  assert.equal(
+    translator.translateString('Installed plugins sync across your desktop and remote sessions.'),
+    '已安装的插件会在你的桌面端和远程会话之间自动同步。',
+  );
+  assert.equal(translator.translateString('Search for "figma" in the Marketplace'), '在插件市场中搜索“figma”');
+
+  // 4. PDF viewer, quota/auth/voice errors, inbox & browser security/cookie import
+  assert.equal(translator.translateString('Fit to Width'), '适应宽度');
+  assert.equal(translator.translateString('Comment on page 4'), '第 4 页的评论');
+  assert.equal(translator.translateString('Out of quota · resets in 2h 15m'), '配额已用尽 · 将在 2h 15m 后重置');
+  assert.equal(translator.translateString('5-hour usage limit reached'), '已达到 5 小时用量上限');
+  assert.equal(translator.translateString('Authentication expired'), '登录认证已过期');
+  assert.equal(translator.translateString('Retrying transcription (attempt 2)…'), '正在重试语音转写（第 2 次尝试）…');
+  assert.equal(
+    translator.translateString(
+      '2 agents are working quietly in the background. Anything that needs your input will show up here.',
+    ),
+    '2 个 Agent 正在后台静默运行。需要你输入或确认的事项会显示在这里。',
+  );
+  assert.equal(
+    translator.translateString('Imported 5 cookies from Chrome Default and reloaded github.com.'),
+    '已从 Chrome Default 导入 5 条 Cookie 并重新加载 github.com。',
+  );
+  assert.equal(
+    translator.translateString('Imported 5 cookies for github.com from Chrome Default.'),
+    '已从 Chrome Default 为 github.com 导入 5 条 Cookie。',
+  );
+  assert.equal(
+    translator.translateString('The browser blocked the download of installer.exe'),
+    '浏览器已阻止下载 installer.exe',
+  );
+
+  // 5. Swarm Hive 2.40.0 scoped & global entries
+  const swarmBoard = doc.createElement('div');
+  swarmBoard.setAttribute('data-testid', 'swarm-board');
+  const hiveCompare = doc.createElement('span');
+  hiveCompare.textContent = 'Compare then and now';
+  const hiveProgress = doc.createElement('span');
+  hiveProgress.textContent = '4 of 6 tasks done';
+  const hiveDone = doc.createElement('span');
+  hiveDone.setAttribute('aria-label', 'done');
+  const hiveQueued = doc.createElement('span');
+  hiveQueued.setAttribute('aria-label', 'queued');
+  const hiveItemDone = doc.createElement('span');
+  hiveItemDone.textContent = 'Build done';
+  swarmBoard.appendChild(hiveCompare);
+  swarmBoard.appendChild(hiveProgress);
+  swarmBoard.appendChild(hiveDone);
+  swarmBoard.appendChild(hiveQueued);
+  swarmBoard.appendChild(hiveItemDone);
+
+  // 6. Strict DOM protection for user file names, media titles, side-question titles, and repo labels
+  const fileTitle = doc.createElement('span');
+  fileTitle.setAttribute('data-testid', 'file-title-name');
+  fileTitle.textContent = 'Default';
+  const mediaTitle = doc.createElement('div');
+  mediaTitle.setAttribute('data-testid', 'media-modal-title');
+  mediaTitle.textContent = 'Changes';
+  const sideQuestionTitle = doc.createElement('span');
+  sideQuestionTitle.setAttribute('data-testid', 'side-question-tab-header-name');
+  sideQuestionTitle.textContent = 'Themes';
+  const repoLabel = doc.createElement('div');
+  repoLabel.setAttribute('data-testid', 'branch-repo-label');
+  repoLabel.textContent = 'Default';
+
+  doc.body.appendChild(swarmBoard);
+  doc.body.appendChild(fileTitle);
+  doc.body.appendChild(mediaTitle);
+  doc.body.appendChild(sideQuestionTitle);
+  doc.body.appendChild(repoLabel);
+
+  translator.translateTree(doc.body);
+
+  assert.equal(hiveCompare.textContent, '对比历史与当前状态');
+  assert.equal(hiveProgress.textContent, '已完成 4 / 6 项任务');
+  assert.equal(hiveDone.getAttribute('aria-label'), '已完成');
+  assert.equal(hiveQueued.getAttribute('aria-label'), '排队中');
+  assert.equal(hiveItemDone.textContent, 'Build 已完成');
+  assert.equal(fileTitle.textContent, 'Default');
+  assert.equal(mediaTitle.textContent, 'Changes');
+  assert.equal(sideQuestionTitle.textContent, 'Themes');
+  assert.equal(repoLabel.textContent, 'Default');
+
+  // 7. Native desktop tray menu hook translates dynamic "Agent (App) · <status>" suffixes
+  assert.equal(menuLocales['zh-CN']['Needs confirmation'], '需要确认');
+  assert.equal(menuLocales['zh-CN']["You're in control"], '由你控制中');
+  const hookCode = buildMainMenuHookSnippet(menuLocales, 'zh-CN');
+  let capturedTemplate = null;
+  const mockElectron = {
+    Menu: {
+      buildFromTemplate(tpl) {
+        capturedTemplate = tpl;
+        return tpl;
+      },
+    },
+  };
+  const runHook = new Function('require', 'process', hookCode);
+  runHook((mod) => (mod === 'electron' ? mockElectron : {}), { env: {} });
+  mockElectron.Menu.buildFromTemplate([
+    { label: 'Stop all desktop agents' },
+    {
+      label: 'Browser Agent (Chrome) · Needs confirmation',
+      submenu: [{ label: 'Review in Hub' }, { label: 'Deny && Stop' }],
+    },
+    { label: "Helper · You're in control" },
+  ]);
+  assert.equal(capturedTemplate[0].label, '停止所有桌面 Agent');
+  assert.equal(capturedTemplate[1].label, 'Browser Agent (Chrome) · 需要确认');
+  assert.equal(capturedTemplate[1].submenu[0].label, '在 Hub 中查看');
+  assert.equal(capturedTemplate[1].submenu[1].label, '拒绝并停止');
+  assert.equal(capturedTemplate[2].label, 'Helper · 由你控制中');
+});
+
+test('adapts Antigravity 2.40.1 UI (PDF comments/smart notice, site access, recordings, automations, Git conflicts, invitations, new DOM protections)', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage });
+
+  // 1. Settings, Site Access, Recordings, Automations & Folder validation
+  assert.equal(
+    translator.translateString(
+      'Websites allowed, asked, or blocked for the agent. Clicking "Always allow" on a prompt adds the site here.',
+    ),
+    '配置允许、询问或阻止 Agent 访问的网站。在提示中点击“始终允许”会将站点添加到此处。',
+  );
+  assert.equal(translator.translateString('Banked resets vault'), '已存重置次数保险库');
+  assert.equal(translator.translateString('Deleted 3 recordings (12.4 MB)'), '已删除 3 条录音（12.4 MB）');
+  assert.equal(translator.translateString('3 calls · 12.4 MB'), '3 次通话 · 12.4 MB');
+  assert.equal(translator.translateString('Build with Google Plugins'), 'Build With Google 插件');
+  assert.equal(translator.translateString('Build with Firebase Plugins'), '使用 Firebase 插件构建');
+  assert.equal(
+    translator.translateString('Make alice@example.com the default github account'),
+    '将 alice@example.com 设为默认的 github 账号',
+  );
+  assert.equal(
+    translator.translateString('Cannot add folder: "/bad/path" is not a valid folder location.'),
+    '无法添加文件夹：“/bad/path”不是有效的文件夹位置。',
+  );
+  assert.equal(
+    translator.translateString('The folder “foo” does not exist. Would you like to create it?'),
+    '文件夹“foo”不存在，是否要创建？',
+  );
+  assert.equal(translator.translateString('“foo” isn’t a valid folder name.'), '“foo”不是有效的文件夹名称。');
+  assert.equal(translator.translateString('Started "Daily Sync".'), '已启动“Daily Sync”。');
+  assert.equal(translator.translateString('Failed to start "Daily Sync".'), '启动“Daily Sync”失败。');
+  assert.equal(translator.translateString('Enabled "Daily Sync".'), '已启用“Daily Sync”。');
+  assert.equal(translator.translateString('Failed to save "Daily Sync"'), '保存“Daily Sync”失败');
+  assert.equal(translator.translateString('Automation credentials expired'), '自动化凭据已过期');
+  assert.equal(translator.translateString('Automation credentials expiring soon'), '自动化凭据即将过期');
+  assert.equal(translator.translateString('Keep: 0 9 * * 1'), '保持原计划：0 9 * * 1');
+  assert.equal(translator.translateString('Back to modes, choose model for Fast'), '返回模式列表，为 Fast 选择模型');
+
+  // 2. Chat, Side Question, Queued Messages, Live Chat, Git Conflicts, Invitations & PDF Viewer
+  assert.equal(translator.translateString('Live chat'), '实时语音对话');
+  assert.equal(translator.translateString('End Live chat'), '结束实时语音对话');
+  assert.equal(translator.translateString('Stop side question'), '停止支线提问');
+  assert.equal(translator.translateString('Question 2 of 5'), '第 2 / 5 个问题');
+  assert.equal(translator.translateString('Collapse queued messages'), '收起排队消息');
+  assert.equal(translator.translateString('Expand queued messages'), '展开排队消息');
+  assert.equal(translator.translateString('Send command input?'), '是否发送命令输入？');
+  assert.equal(translator.translateString('View Diff for app.ts'), '查看 app.ts 的差异');
+  assert.equal(translator.translateString('Checked out in feature-branch'), '已在 feature-branch 中检出');
+  assert.equal(translator.translateString('Unpin conversation'), '取消置顶对话');
+  assert.equal(translator.translateString('Pin conversation'), '置顶对话');
+  assert.equal(translator.translateString('Resolve conversation'), '归结对话');
+  assert.equal(translator.translateString('Decline invitation to Team Alpha'), '拒绝加入 Team Alpha 的邀请');
+  assert.equal(translator.translateString('Accept invitation to Team Alpha'), '接受加入 Team Alpha 的邀请');
+  assert.equal(translator.translateString('2 invites, review project invitations'), '2 invites，查看项目邀请');
+  assert.equal(translator.translateString('Show all (3 hidden)'), '显示全部（已隐藏 3 项）');
+  assert.equal(translator.translateString('Hide Thumbnail Sidebar'), '隐藏缩略图侧边栏');
+  assert.equal(translator.translateString('Show Thumbnail Sidebar'), '显示缩略图侧边栏');
+  assert.equal(translator.translateString('Switch to Light Mode'), '切换为浅色模式');
+  assert.equal(translator.translateString('Switch to Dark Mode'), '切换为深色模式');
+  assert.equal(translator.translateString('No comments yet'), '暂无评论');
+  assert.equal(
+    translator.translateString('Select text in the PDF and click + Add to start commenting.'),
+    '在 PDF 中选中文本，然后点击“+ 添加”即可开始评论。',
+  );
+  assert.equal(translator.translateString('Scroll to: Section 1 on page 2'), '滚动至第 2 页：Section 1');
+  assert.equal(translator.translateString('Page 3 failed to load'), '第 3 页加载失败');
+  assert.equal(translator.translateString('Go to page 4'), '跳转到第 4 页');
+
+  // 3. React-split adjacent text nodes & scoped computer confirmation labels
+  const conflictSpan = doc.createElement('span');
+  conflictSpan.appendChild(doc.createTextNode('3'));
+  conflictSpan.appendChild(doc.createTextNode(' Conflict'));
+  conflictSpan.appendChild(doc.createTextNode('s'));
+
+  const tokensSpan = doc.createElement('span');
+  tokensSpan.appendChild(doc.createTextNode('1,234'));
+  tokensSpan.appendChild(doc.createTextNode(' / '));
+  tokensSpan.appendChild(doc.createTextNode('200,000'));
+  tokensSpan.appendChild(doc.createTextNode(' tokens ('));
+  tokensSpan.appendChild(doc.createTextNode('0.6'));
+  tokensSpan.appendChild(doc.createTextNode('%)'));
+
+  const pdfLoadDiv = doc.createElement('div');
+  pdfLoadDiv.appendChild(doc.createTextNode('Loading page '));
+  pdfLoadDiv.appendChild(doc.createTextNode('2'));
+  pdfLoadDiv.appendChild(doc.createTextNode('...'));
+
+  const pdfCommentsDiv = doc.createElement('div');
+  pdfCommentsDiv.appendChild(doc.createTextNode('Comments ('));
+  pdfCommentsDiv.appendChild(doc.createTextNode('4'));
+  pdfCommentsDiv.appendChild(doc.createTextNode(')'));
+
+  const collapsedReadP = doc.createElement('p');
+  collapsedReadP.appendChild(doc.createTextNode('In this case, '));
+  collapsedReadP.appendChild(doc.createTextNode('3'));
+  collapsedReadP.appendChild(doc.createTextNode(' chunks were collapsed into one. Chunks included in this read:'));
+
+  const compCard = doc.createElement('div');
+  compCard.setAttribute('data-testid', 'computer-confirmation-card');
+  const compMsg = doc.createElement('span');
+  compMsg.textContent = 'Message';
+  const compText = doc.createElement('span');
+  compText.textContent = 'Text';
+  compCard.appendChild(compMsg);
+  compCard.appendChild(compText);
+
+  // 4. New strict DOM anti-mis-translation protections (PDF text, CSV data grid vs toolbar, comments, webview prompts, titles)
+  const pdfTextLayer = doc.createElement('div');
+  pdfTextLayer.setAttribute('data-testid', 'pdf-text-layer');
+  const pdfSpan = doc.createElement('span');
+  pdfSpan.textContent = 'Settings';
+  pdfTextLayer.appendChild(pdfSpan);
+
+  const csvViewer = doc.createElement('div');
+  csvViewer.setAttribute('data-testid', 'csv-file-viewer');
+  const csvRowCount = doc.createElement('span');
+  csvRowCount.setAttribute('data-testid', 'csv-row-count');
+  csvRowCount.textContent = '10 rows';
+  const csvViewport = doc.createElement('div');
+  csvViewport.setAttribute('data-testid', 'csv-scroll-viewport');
+  const csvCell = doc.createElement('div');
+  csvCell.textContent = 'Settings';
+  csvViewport.appendChild(csvCell);
+  csvViewer.appendChild(csvRowCount);
+  csvViewer.appendChild(csvViewport);
+
+  const commentBody = doc.createElement('div');
+  commentBody.setAttribute('data-testid', 'comment-card-text');
+  commentBody.textContent = 'Cancel';
+
+  const sideFollowup = doc.createElement('div');
+  sideFollowup.setAttribute('data-testid', 'side-question-followup-user');
+  sideFollowup.textContent = 'Settings';
+
+  const transcriptLine = doc.createElement('p');
+  transcriptLine.setAttribute('data-testid', 'transcript-line-text');
+  transcriptLine.textContent = 'Overview';
+
+  const webPromptMsg = doc.createElement('div');
+  webPromptMsg.setAttribute('data-testid', 'webview-prompt-message');
+  webPromptMsg.textContent = 'Confirm';
+
+  const subagentTitle = doc.createElement('span');
+  subagentTitle.setAttribute('data-testid', 'subagent-tab-header-title');
+  subagentTitle.textContent = 'Default';
+
+  const coordCardTitle = doc.createElement('span');
+  coordCardTitle.setAttribute('data-testid', 'coordinator-card-title');
+  coordCardTitle.textContent = 'Default';
+
+  for (const el of [
+    conflictSpan,
+    tokensSpan,
+    pdfLoadDiv,
+    pdfCommentsDiv,
+    collapsedReadP,
+    compCard,
+    pdfTextLayer,
+    csvViewer,
+    commentBody,
+    sideFollowup,
+    transcriptLine,
+    webPromptMsg,
+    subagentTitle,
+    coordCardTitle,
+  ]) {
+    doc.body.appendChild(el);
+  }
+
+  translator.translateTree(doc.body);
+
+  assert.equal(conflictSpan.textContent, '3 个冲突');
+  assert.equal(tokensSpan.textContent, '1,234 / 200,000 tokens（0.6%）');
+  assert.equal(pdfLoadDiv.textContent, '正在加载第 2 页...');
+  assert.equal(pdfCommentsDiv.textContent, '评论 (4)');
+  assert.equal(collapsedReadP.textContent, '本次读取中已将 3 个片段合并为一个，包含的片段如下：');
+  assert.equal(compMsg.textContent, '消息');
+  assert.equal(compText.textContent, '文本');
+
+  assert.equal(pdfSpan.textContent, 'Settings');
+  assert.equal(csvRowCount.textContent, '10 行');
+  assert.equal(csvCell.textContent, 'Settings');
+  assert.equal(commentBody.textContent, 'Cancel');
+  assert.equal(sideFollowup.textContent, 'Settings');
+  assert.equal(transcriptLine.textContent, 'Overview');
+  assert.equal(webPromptMsg.textContent, 'Confirm');
+  assert.equal(subagentTitle.textContent, 'Default');
+  assert.equal(coordCardTitle.textContent, 'Default');
+});
+
+test('adapts Antigravity 2.41.3 UI (full i18n coverage, ICU plurals, official-untranslated strings, new DOM protections, official zh anchor)', () => {
+  const { bundle } = loadAndValidateLocales(ROOT_DIR);
+  const { win, doc, storage } = createMockEnv();
+  const translator = createTranslator(bundle, { window: win, document: doc, storage, initialLocale: 'zh-CN' });
+
+  // 1. Official-untranslated 2.41.3 static strings (table expand, floating input, context indicator, migration, Google Drive, MCP policy, element picker)
+  assert.equal(translator.translateString('Expand table'), '展开表格');
+  assert.equal(translator.translateString('Floating chat input'), '悬浮聊天输入框');
+  assert.equal(
+    translator.translateString('Show a floating input bar at the bottom when the side panel is maximized.'),
+    '当侧边面板最大化时，在底部显示悬浮输入栏。',
+  );
+  assert.equal(translator.translateString('Context window indicator'), '上下文窗口指示器');
+  assert.equal(translator.translateString('Migrate your stuff?'), '迁移你的配置？');
+  assert.equal(
+    translator.translateString('No local Claude Code, OpenAI Codex, or Cursor configurations were found on this machine.'),
+    '未在此计算机上找到本地 Claude Code、OpenAI Codex 或 Cursor 配置。',
+  );
+  assert.equal(translator.translateString('Use Google Drive for large uploads'), '使用 Google Drive 上传大文件');
+  assert.equal(translator.translateString('Blocked by Organization Policy'), '已被组织策略阻止');
+  assert.equal(
+    translator.translateString('Click an element to add it to the chat. Press Esc to cancel.'),
+    '点击页面元素将其添加到对话，按 Esc 取消。',
+  );
+  assert.equal(translator.translateString('Final result screenshot'), '最终结果截图');
+  assert.equal(translator.translateString('Exit split'), '退出分屏');
+
+  // 2. ICU plural & 2.41.3 dynamic regex patterns
+  assert.equal(translator.translateString('Show 5 more'), '展开其余 5 项');
+  assert.equal(translator.translateString('Show 5 more (12 remaining)'), '再显示 5 项（剩余 12 项）');
+  assert.equal(translator.translateString('3 items selected'), '已选择 3 项');
+  assert.equal(translator.translateString('Commit 4 file changes to main'), '提交 4 个文件更改到 main');
+  assert.equal(translator.translateString('2 archived conversations'), '2 个已归档对话');
+  assert.equal(translator.translateString('Plan, 3 of 5 steps done'), '计划：已完成 3 / 5 步');
+  assert.equal(translator.translateString('Question 2 of 4'), '第 2 / 4 个问题');
+  assert.equal(translator.translateString('Unfold lines 12-48'), '展开第 12-48 行');
+  assert.equal(translator.translateString('Fold lines 12-48'), '折叠第 12-48 行');
+  assert.equal(
+    translator.translateString('Moved queued message to position 2 of 5'),
+    '已将排队消息移至第 2 / 5 位',
+  );
+  assert.equal(
+    translator.translateString('Plugins environment: Local (Offline)'),
+    '插件环境：Local（离线）',
+  );
+  assert.equal(
+    translator.translateString(
+      "When toggled on, Antigravity Insiders will use your AI credits to fulfill model requests once you're out of model quota. Antigravity Insiders will always use your model quota first before using AI credits.",
+    ),
+    '开启后，当你的模型配额用尽时，Antigravity Insiders 将使用你的 AI 积分来处理模型请求。Antigravity Insiders 始终优先使用模型配额，再使用 AI 积分。',
+  );
+
+  // 3. New strict DOM anti-mis-translation protections in 2.41.3
+  const protectedSamples = [
+    ['coordinator-hover-card-title', 'Default'],
+    ['coordinator-hover-card-description', 'Settings'],
+    ['lsp-hover-body', 'Cancel'],
+    ['hover-card-title', 'Default'],
+    ['hover-card-subtitle', 'General'],
+    ['hover-card-description', 'Overview'],
+    ['feed-details-plan-content', 'Confirm'],
+    ['jj-worktree-selector-label', 'Default'],
+    ['url-security-host', 'example.com'],
+    ['builtin-browser-download-dir-value', 'Downloads'],
+    ['browser-url-display', 'https://example.com/settings'],
+    ['user-message-document-chip', 'Default'],
+    ['chat-credential-card-hosts', 'api.example.com'],
+    ['credential-host-chips', 'api.example.com'],
+    ['ask-question-header-text', 'Confirm'],
+    ['ask-question-option-text', 'Cancel'],
+    ['thinking-collapsible-content', 'Settings'],
+    ['voice-picker-name', 'Default'],
+    ['voice-settings-name', 'Default'],
+  ];
+
+  const nodes = protectedSamples.map(([testId, text]) => {
+    const el = doc.createElement('div');
+    el.setAttribute('data-testid', testId);
+    el.textContent = text;
+    doc.body.appendChild(el);
+    return { el, text };
+  });
+
+  translator.translateTree(doc.body);
+  for (const { el, text } of nodes) {
+    assert.equal(el.textContent, text);
+  }
+
+  // 4. Official enable-i18n zh-CN General settings subtitle anchor compatibility
+  const env2 = createMockEnv();
+  const settingsDoc = env2.doc;
+  const settingsWin = env2.win;
+  const settingsTranslator = createTranslator(bundle, {
+    window: settingsWin,
+    document: settingsDoc,
+    storage: env2.storage,
+    initialLocale: 'zh-CN',
+  });
+  const modal = settingsDoc.createElement('div');
+  modal.setAttribute('data-testid', 'settings-modal');
+  const h2 = settingsDoc.createElement('h2');
+  h2.textContent = '常规';
+  const subtitle = settingsDoc.createElement('p');
+  subtitle.textContent = '配置智能体执行、排队消息传递和权限。';
+  modal.appendChild(h2);
+  modal.appendChild(subtitle);
+  settingsDoc.body.appendChild(modal);
+
+  const ui = mountLanguageUI(settingsTranslator, { window: settingsWin, document: settingsDoc, storage: env2.storage });
+  const injected = modal.childNodes.find(
+    (c) => c.getAttribute && c.getAttribute('data-ag-i18n-ui') === 'settings-section',
+  );
+  assert.ok(injected, 'Language settings card should mount below official zh-CN General subtitle');
+  ui.destroy();
+});

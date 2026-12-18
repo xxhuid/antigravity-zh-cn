@@ -69,7 +69,33 @@
     "Built-in": "内置",
     "Built In": "内置",
     "Loading...": "加载中...",
+    "Loading…": "加载中…",
     "Saving...": "保存中...",
+    "Saving…": "保存中…",
+    "Saved": "已保存",
+    "Checking...": "检查中...",
+    "Checking…": "检查中…",
+    "Connecting…": "正在连接…",
+    "Starting…": "正在启动…",
+    "Stopping…": "正在停止…",
+    "Processing...": "处理中...",
+    "Searching…": "搜索中…",
+    "Creating...": "创建中...",
+    "Uploading...": "上传中...",
+    "Installing": "安装中",
+    "Downloading...": "下载中...",
+    "Download": "下载",
+    "Updating…": "更新中…",
+    "Accept": "接受",
+    "Decline": "拒绝",
+    "Restart": "重启",
+    "Validate": "验证",
+    "Reconnect": "重新连接",
+    "Offline": "离线",
+    "Granted": "已授权",
+    "Blocked": "已阻止",
+    "Unverified": "未验证",
+    "No results": "无结果",
     "No results found": "未找到匹配结果",
     "Light": "浅色",
     "Dark": "深色",
@@ -84,6 +110,2131 @@
     "Required": "必填",
     "Just now": "刚刚",
     "Today": "今天",
-    "Yesterday": "昨天"
-  }
+    "Yesterday": "昨天",
+    "Custom…": "自定义…",
+    "Select...": "请选择...",
+    "Waiting…": "等待中…",
+    "Searching...": "搜索中...",
+    "Continue": "继续",
+    "Verify": "验证",
+    "Unknown": "未知",
+    "Unknown error": "未知错误",
+    "Unauthenticated": "未登录认证",
+    "Online": "在线",
+    "Ready": "就绪",
+    "Starting": "启动中",
+    "Pending": "待处理",
+    "Provisioning": "配置中",
+    "Updating": "更新中",
+    "Paused.": "已暂停。",
+    "Error": "错误",
+    "Error:": "错误：",
+    "Error: ": "错误：",
+    "Errors": "错误",
+    "Logs": "日志",
+    "Output": "输出",
+    "All": "全部",
+    "None": "无",
+    "Show": "显示",
+    "Hide": "隐藏",
+    "Show All": "显示全部",
+    "Move": "移动",
+    "Move Up": "上移",
+    "Move Down": "下移",
+    "Upload": "上传",
+    "Uploading": "上传中",
+    "Upload Files": "上传文件",
+    "Saved!": "已保存！",
+    "Applied": "已应用",
+    "Status": "状态",
+    "Options": "选项",
+    "Links": "链接",
+    "Source": "来源",
+    "Source:": "来源：",
+    "Sources": "来源",
+    "Title:": "标题：",
+    "License:": "许可证：",
+    "Website": "网站",
+    "Repository": "仓库",
+    "Command": "命令",
+    "Commands": "命令",
+    "Comments": "评论",
+    "Comment": "评论",
+    "Quote": "引用",
+    "Reply": "回复",
+    "Local": "本地",
+    "Enterprise": "企业版",
+    "Subscription": "订阅方案",
+    "Pay As You Go": "按量付费",
+    "Before": "之前",
+    "After": "之后",
+    "Show Details": "显示详情",
+    "Previous (←)": "上一个 (←)",
+    "Next (→)": "下一个 (→)",
+    "Collapse All": "全部折叠",
+    "Expand All": "全部展开",
+    "Dismissed": "已忽略",
+    "Chosen": "已选择",
+    "Member": "成员",
+    "Owner": "所有者",
+    "Author": "作者",
+    "Branch": "分支",
+    "Target": "目标",
+    "Resources": "资源",
+    "Steps": "步骤",
+    "Events": "事件",
+    "Mode": "模式",
+    "Goal": "目标",
+    "Prompt": "提示词",
+    "Reads": "读取",
+    "Where": "位置",
+    "When": "时间",
+    "Started": "已开始",
+    "Searched": "已搜索",
+    "Mentioned": "已提及",
+    "Backoff": "退避重试",
+    "Get started": "开始使用",
+    "Log in": "登录",
+    "Log back in": "重新登录",
+    "Sign in again": "重新登录",
+    "System default app": "系统默认应用",
+    "Open with": "打开方式",
+    "Open Folder (Interactive)": "打开文件夹（交互式）",
+    "Save & Continue": "保存并继续",
+    "Copy debug info": "复制调试信息",
+    "Last 7 days": "最近 7 天",
+    "United States": "美国",
+    "Europe": "欧洲",
+    "by Google": "由 Google 提供",
+    "Tip:": "提示：",
+    "learn more": "了解更多",
+    "(not set)": "（未设置）",
+    "Task": "任务",
+    "Post": "发布",
+    "Posting...": "发布中...",
+    "Initializing...": "正在初始化...",
+    "Creating environment...": "正在创建环境...",
+    "Collapse panel": "收起面板",
+    "Expand panel": "展开面板",
+    "Switch to Light Mode": "切换为浅色模式",
+    "Switch to Dark Mode": "切换为深色模式",
+    "Not configured": "未配置",
+    "+ Add": "+ 添加",
+    "Try attaching fewer files at once or splitting large folders into smaller uploads.": "请尝试单次减少附加文件数量，或将大文件夹拆分后分批上传。",
+    "Service temporarily unavailable. Please try again.": "服务暂时不可用，请重试。",
+    "Declining…": "正在拒绝…",
+    "Importing…": "正在导入…",
+    "Joining…": "正在加入…",
+    "Shared control": "共享控制",
+    "Server URL must use the default HTTPS port (443).": "服务器 URL 必须使用默认 HTTPS 端口（443）。",
+    "Server URL is too long. Enter a shorter https:// URL.": "服务器 URL 过长，请输入更短的 https:// URL。",
+    "Server URL must not include query parameters or fragments.": "服务器 URL 不能包含查询参数或片段标识符。",
+    "Enter a valid public domain name without wildcards (for example, company.example.com).": "请输入不含通配符的有效公开域名（例如 company.example.com）。",
+    "Enter a public domain name. IP addresses, localhost, and internal hostnames are not supported.": "请输入公开域名，不支持 IP 地址、localhost 和内网主机名。",
+    "Enter only the domain name without https://, a port, a path, or query parameters (for example, company.example.com).": "请仅输入域名，不要包含 https://、端口、路径或查询参数（例如 company.example.com）。",
+    "This environment is unavailable.": "此环境当前不可用。",
+    "Session ended": "会话已结束",
+    "Back to Home": "返回主页",
+    "Back to Customizations": "返回自定义配置",
+    "Checking availability…": "正在检查可用性…",
+    "Runs before every agent turn": "在每次 Agent 回合前运行",
+    "Runs after every agent turn": "在每次 Agent 回合后运行",
+    "Runs when a session starts": "在会话开始时运行",
+    "Runs when a session ends": "在会话结束时运行",
+    "Runs a command, always on.": "运行命令（始终启用）。",
+    "Final result": "最终结果",
+    "Zoom final result": "缩放最终结果",
+    "Previous completed app": "上一个已完成的应用",
+    "Next completed app": "下一个已完成的应用",
+    "Completed applications": "已完成的应用",
+    "Use @drive": "使用 @drive",
+    "Reorder": "重新排序",
+    "Select environment": "选择环境",
+    "No open threads": "暂无未解决的会话线程",
+    "Local Chrome": "本地 Chrome",
+    "Your Chrome tabs": "你的 Chrome 标签页",
+    "Show a floating input bar at the bottom when the side panel is maximized.": "当侧边面板最大化时，在底部显示悬浮输入栏。",
+    "Scanning for other coding apps…": "正在扫描其他编程应用…",
+    "Scan again": "重新扫描",
+    "Could not scan local configurations. Try again.": "无法扫描本地配置，请重试。",
+    "Local chats": "本地对话",
+    "Connection lost. Showing the last loaded version while reconnecting…": "连接已断开，正在重连（当前显示上次加载的版本）…",
+    "Failed to resolve conversation": "解决对话失败",
+    "Couldn't resolve conversation": "无法解决对话",
+    "Approved": "已批准",
+    "Refresh models": "刷新模型",
+    "We couldn't load your available plans. Please try again.": "无法加载可用套餐，请重试。",
+    "Arguments": "参数",
+    "No arguments.": "无参数。",
+    "Fewer than 1,000 users": "少于 1,000 位用户",
+    "Try Knowledge Work": "体验知识工作流",
+    "A bash script run in your cloud environment after cloning repositories.": "在云端环境克隆仓库后运行的 Bash 脚本。",
+    "Exit side-by-side mode and restore layout": "退出并排模式并恢复原布局",
+    "Open to review and confirm": "打开以审查并确认",
+    "Code search is only available for local workspaces.": "代码搜索仅适用于本地工作区。",
+    "Close invitations popover": "关闭邀请弹窗",
+    "Task completed": "任务已完成",
+    "Admin": "管理员",
+    "Workforce Identity Federation": "员工身份联合",
+    "Typing": "正在输入",
+    "Edited": "已编辑",
+    "Staged": "已暂存",
+    "Merged": "已合并",
+    "Muted": "已静音",
+    "Hidden": "已隐藏",
+    "Closed": "已关闭",
+    "RECOMMENDED": "推荐",
+    "Goals": "目标",
+    "People": "人员",
+    "Finder": "访达",
+    "Checks": "检查",
+    "0 B": "0 字节",
+    "Drag": "拖动",
+    "Scroll": "滚动",
+    "Pan": "平移",
+    "Your connection to this site is not secure": "您与此网站之间建立的连接不安全",
+    "Post Tool Use": "工具使用后",
+    "Not found": "未找到",
+    "The agent is waiting for your input.": "Agent 正在等待您的输入。",
+    "Get notified when the agent needs your attention or completes a task.": "在 Agent 需要您注意或完成任务时接收通知。",
+    "Switch to default text direction": "切换为默认文本方向",
+    "Fires before a tool step executes.": "在工具步骤执行前触发。",
+    "Couldn't move conversation": "无法移动对话",
+    "You don't have access to this link, so its title couldn't be added.": "您无权访问此链接，因此无法添加其标题。",
+    "Sort Projects": "排序项目",
+    "Pick this back up…": "接着上次继续…",
+    "Choose setup flow": "选择设置流程",
+    "No conversations found": "未找到任何对话",
+    "Pull request numbers": "Pull Request 编号",
+    "Hey there!": "您好！",
+    "Please fill out all required argument values before continuing.": "请填写所有必填参数值，然后再继续。",
+    "Copied to clipboard": "已复制到剪贴板",
+    "Audio clip": "音频片段",
+    "Analyzed Task Log": "已分析任务日志",
+    "Created": "已创建",
+    "Display Options": "显示选项",
+    "No custom agents yet.": "暂无自定义 Agent。",
+    "Play (k)": "播放 (k)",
+    "Scrolling": "正在滚动",
+    "Moved conversation up": "已将对话上移",
+    "Unknown Environment": "未知环境",
+    "No apps available.": "暂无可用应用。",
+    "Validation timed out.": "验证超时。",
+    "Bundled With the App": "随应用附带",
+    "Pushing...": "正在推送…",
+    "Uninstalling...": "正在卸载…",
+    "An error occurred while checking the port. Please try again.": "检查端口时出错。请重试。",
+    "Unknown edit": "未知编辑",
+    "example: npm ci && npm run build": "示例： npm ci && npm run build",
+    "Suggested sending termination request to command": "已建议向命令发送终止请求",
+    "Mouse button released": "已释放鼠标按钮",
+    "Exploring": "正在探索",
+    "This conversation isn't available here right now.": "此对话目前在此处不可用。",
+    "Its projects appear when it reconnects.": "其项目会在重新连接后显示。",
+    "Canceled creation of": "已取消创建",
+    "Welcome back. Where should we pick up?": "欢迎回来。您想从哪里继续？",
+    "Creating": "正在创建",
+    "Filter projects": "筛选项目",
+    "No pinned conversations": "暂无固定的对话",
+    "Interrupted": "已中断",
+    "Inspecting documentation, config, or issues...": "正在检查文档、配置或问题…",
+    "Issue numbers": "Issue 编号",
+    "Reading": "正在读取",
+    "No mic audio detected. Switch mic": "未检测到麦克风音频。切换麦克风",
+    "Browsing…": "正在浏览…",
+    "Started during the main conversation. Show in main conversation": "在主对话期间发起。在主对话中查看",
+    "Submit Appeal": "提交申诉",
+    "Rewind to before": "回溯到以下消息之前：",
+    "Error editing notebook": "编辑 Notebook 时出错",
+    "Loading": "正在加载",
+    "Insert emoji": "插入表情符号",
+    "Out of range": "超出范围",
+    "Back to all agents": "返回所有 Agent",
+    "Deep and velvety": "低沉柔和",
+    "QR code": "二维码",
+    "Requested changes": "已请求更改",
+    "Ask a quick question without interrupting the main conversation.": "提出快速问题，而不打扰主对话。",
+    "Deleting": "正在删除",
+    "The agent has questions for you:": "Agent 有多个问题需要您回答：",
+    "In progress": "进行中",
+    "Moved conversation down": "已将对话下移",
+    "Controlled elsewhere": "已在别处控制",
+    "Analyzed": "已分析",
+    "Control went back to the agent: no input for two minutes.": "控制权已交还给 Agent：2 分钟内无输入。",
+    "Executing notebook cells": "正在执行 Notebook 单元格",
+    "Clear category": "清除类别",
+    "Undo to this point": "撤销到此处",
+    "Started from the main conversation. Show in main conversation": "从主对话发起。在主对话中查看",
+    "Are you sure you want to delete this handler?": "确定要删除此处理程序吗？",
+    "from CLI": "来自 CLI",
+    "Scrolling down": "正在向下滚动",
+    "Unimplemented": "未实现",
+    "Google Doc · Design Doc": "Google 文档 · 设计文档",
+    "Server did not return a valid authorization URL.": "服务器未返回有效的授权 URL。",
+    "Already exists": "已存在",
+    "(skipped)": "（已跳过）",
+    "1 item": "1 项",
+    "Select Resource(s)": "选择资源",
+    "Untitled Conversation": "无标题对话",
+    "Yes, allow for this task": "是，在此任务中允许",
+    "No agent is working right now.": "当前没有正在工作的 Agent。",
+    "Continue with SSO": "通过 SSO 继续",
+    "Failed to mark as unread conversation": "未能将对话标记为未读",
+    "Remove bundle": "移除组合包",
+    "Proceeded with": "已继续处理",
+    "Command Shift A": "Command 键加 Shift 键加 A",
+    "Steer while it works…": "在处理时随时引导…",
+    "Approved — continuing": "已批准，正在继续",
+    "No matching conversations": "没有匹配的对话",
+    "from IDE": "来自 IDE",
+    "Deliverable ready to review.": "产物已准备就绪，可供审查。",
+    "Failed to archive conversation": "未能归档对话",
+    "Failed to send command input": "未能发送命令输入",
+    "Always allowed": "始终允许",
+    "Going forward": "正在前进",
+    "Access app": "访问应用",
+    "Couldn't load link title": "无法加载链接标题",
+    "Executed notebook": "已执行 Notebook：",
+    "Videos must be at least 1 second long": "视频时长必须至少为 1 秒",
+    "Selecting option": "正在选择选项",
+    "This notebook has no renderable cells.": "此 Notebook 没有可渲染的单元格。",
+    "Click to respond to the question.": "点击即可回答此问题。",
+    "Unmute mic": "取消麦克风静音",
+    "Ask for a follow-up…": "继续追问…",
+    "Network error. Check your connection and try again.": "网络错误。请检查网络连接并重试。",
+    "Removed bookmark": "已移除书签：",
+    "Third-party": "第三方",
+    "Higher usage limits": "更高用量限额",
+    "Command is required": "命令为必填项",
+    "Describe the feature you would like to see...": "请描述您希望看到的功能…",
+    "Sample GDoc": "示例 Google 文档",
+    "available run location": "可用的运行位置",
+    "Requires manual confirmation.": "需要手动确认。",
+    "Couldn't revert conversation": "无法还原对话",
+    "Action requires your attention": "操作需要您处理",
+    "Generic Tool": "通用工具",
+    "Control went back to the agent: the time limit was reached.": "控制权已交还给 Agent：已达到时间上限。",
+    "Matcher:": "匹配器：",
+    "Must be positive": "必须为正数",
+    "Canceled edit to": "已取消编辑",
+    "Legacy Light": "旧版浅色",
+    "Accumulated State": "累积状态",
+    "Scrolling left": "正在向左滚动",
+    "Dismiss conversation open elsewhere warning": "关闭对话已在其他应用中打开的警告",
+    "Mute Antigravity": "将 Antigravity 静音",
+    "Featured": "精选",
+    "Extensions": "扩展程序",
+    "Sort and filter conversations": "排序和筛选对话",
+    "Clear and friendly": "清晰亲切",
+    "Breadcrumb": "面包屑导航",
+    "No mic audio detected": "未检测到麦克风音频",
+    "unique name": "唯一名称",
+    "Failed to execute notebook": "未能执行 Notebook：",
+    "Search Projects…": "搜索项目…",
+    "Write files": "写入文件",
+    "example: source ~/.jetski_shell_setup": "示例： source ~/.jetski_shell_setup",
+    "Analyzing": "正在分析",
+    "VS Code Default": "VS Code 默认方案",
+    "Canceled": "已取消",
+    "Filter workspaces": "筛选工作区",
+    "No trajectory found in response": "响应中未找到轨迹",
+    "PR details unavailable": "PR 详情不可用",
+    "Ready to review": "准备好进行审查",
+    "Only the conversation will be rewound; your files will be left as-is.": "仅会还原对话；您的文件将保持不变。",
+    "Mute mic": "将麦克风静音",
+    "Higher usage limits, billed through Google One": "更高用量限额，通过 Google One 结算",
+    "No matching hosts": "无匹配的主机",
+    "Open a pull request": "打开 Pull Request",
+    "Save to": "保存到",
+    "No conversation": "未关联对话",
+    "System UI": "系统 UI",
+    "Sending termination request to command": "正在向命令发送终止请求",
+    "Scroll to Top": "滚动到顶部",
+    "The agent will never request for review.": "Agent 绝不会请求审查。",
+    "Canceled deletion of": "已取消删除",
+    "Clicking": "正在点击",
+    "Waiting for your approval": "正在等待您批准",
+    "Failed to unpin conversation": "未能取消固定对话",
+    "This action can't be allowed.": "无法允许此操作。",
+    "Conversation resolved": "对话已解决",
+    "E.g. locations/global/workforcePools...": "例如：locations/global/workforcePools...",
+    "Requesting a one-time administrator (UAC) elevation": "正在请求一次性管理员 (UAC) 提权",
+    "Click to disable tool": "点击即可停用工具",
+    "managed by application menu": "由应用菜单管理",
+    "Working copy": "工作副本",
+    "Double-clicking": "正在双击",
+    "Google Doc · PRD": "Google 文档 · PRD",
+    "Manual Order": "手动排序",
+    "Redirected from": "重定向自",
+    "Reveal in Finder": "在“访达”中显示",
+    "Disable Word Wrap": "停用自动换行",
+    "Couldn't load branches": "无法加载分支",
+    "Failed to read": "未能读取",
+    "Skipped command": "已跳过命令",
+    "Basic auth": "基本身份验证",
+    "Executed notebook cells": "已执行 Notebook 单元格",
+    "Edits the conversation title": "编辑对话标题",
+    "Other conversation": "其他对话",
+    "Analyzing Task Log": "正在分析任务日志",
+    "Failed to start sign-in": "未能启动登录",
+    "Fold code block": "折叠代码块",
+    "Search Workspaces…": "搜索工作区…",
+    "Question waiting": "有问题待回复",
+    "List Network Requests": "网络请求列表",
+    "Checkpoint": "检查点",
+    "Only this conversation uses this preset.": "仅此对话使用此预设。",
+    "Back to home": "返回首页",
+    "Confirm sensitive action": "确认敏感操作",
+    "Conversation snoozed": "对话已延后",
+    "Push succeeded": "推送成功",
+    "Confirm action": "确认操作",
+    "Executing notebook": "正在执行 Notebook：",
+    "VCS state is not available": "版本控制状态不可用",
+    "Choose whether to be notified when the agent needs your attention or completes a task.": "选择是否在 Agent 需要您注意或完成任务时接收通知。",
+    "background work": "后台任务",
+    "Checkpoint (Intent Only)": "检查点（仅意图）",
+    "Document created and ready to review.": "已创建文档，随时可供审查。",
+    "Right-click": "右键点击",
+    "Unknown Server": "未知服务器",
+    "Generated media": "生成的媒体",
+    "Couldn't stop conversation": "无法停止对话",
+    "Runs in a cloud environment": "在云端环境中运行",
+    "Authorization code was rejected. Paste a fresh code and try again.": "授权码已被拒绝。请粘贴新的授权码并重试。",
+    "Press key": "按下按键",
+    "Move pointer": "移动指针",
+    "Published site ready to view.": "发布的网站已准备就绪，可供查看。",
+    "Manually Captured": "手动捕获",
+    "Env var": "环境变量",
+    "Signed in": "已登录",
+    "Document": "文档",
+    "Confirmation required": "需要确认",
+    "Custom configuration": "自定义配置",
+    "Focus app": "切换到应用",
+    "Couldn't fetch the link's title.": "无法获取链接标题。",
+    "Directory Viewer": "目录查看器",
+    "Enter a prompt for the agent to run...": "请输入供 Agent 运行的提示词…",
+    "No branches found": "未找到分支",
+    "Side Questions": "分支问题",
+    "Enter your server URL to continue to OAuth sign-in.": "请输入服务器 URL 以继续进行 OAuth 登录。",
+    "Save rule to always allow access to this resource?": "保存规则以始终允许访问此资源？",
+    "Sending is currently disabled": "发送功能目前已停用",
+    "Notebook viewer": "Notebook 查看器",
+    "Save rule to always allow reading this URL?": "保存规则以始终允许读取此 URL？",
+    "username:password": "用户名:密码",
+    "Click to enable tool": "点击即可启用工具",
+    "Sidecar disabled": "Sidecar 已停用",
+    "Fires when the execution loop terminates.": "在执行循环终止时触发。",
+    "Sign-in didn't finish. Try again.": "登录未完成。请重试。",
+    "Configuration parameters are required before this server can be started": "必须先填写配置参数，才能启动此服务器",
+    "Canceled removal of bookmark": "已取消移除书签：",
+    "Cannot continue as a new conversation during Battle Mode — end the battle first": "对战模式期间无法作为新对话继续，请先结束对战",
+    "Cloud trigger": "云触发器",
+    "Committing...": "正在提交…",
+    "Reply, or approve with changes…": "回复，或提出修改并批准…",
+    "Loading bundle...": "正在加载组合包…",
+    "Secondary action": "次要操作",
+    "Auto-proceeded with": "已自动继续处理",
+    "Hovering": "正在悬停",
+    "Collapse Diffs": "收起差异",
+    "All caught up": "已全部处理完毕",
+    "Save rule to always allow running this command outside the sandbox?": "保存规则以始终允许在沙盒外运行此命令？",
+    "forced off": "强制关闭",
+    "This site’s server IP address could not be found.": "找不到此网站的服务器 IP 地址。",
+    "Invalid argument": "参数无效",
+    "Why did you choose this response?": "您为什么选择此回答？",
+    "No projects": "暂无项目",
+    "Grant administrator access for": "授予管理员访问权限",
+    "The agent has encountered an internal error.": "Agent 遇到内部错误。",
+    "Text viewer": "文本查看器",
+    "Included in:": "包含于：",
+    "Move Conversation": "移动对话",
+    "This field is required": "此字段为必填项",
+    "Any resource": "任何资源",
+    "Scrolled": "已滚动",
+    "Allow Gemini to notify you when the agent needs your attention or completes a task.": "允许 Gemini 在 Agent 需要您注意或完成任务时通知您。",
+    "Create Group": "创建分组",
+    "Turbo mode": "极速模式",
+    "This site cannot provide a secure connection.": "此网站无法提供安全连接。",
+    "Original conversation": "原始对话",
+    "Fig share": "Fig 共享",
+    "Cloning locally…": "正在本地克隆…",
+    "Removing...": "正在移除…",
+    "Setup script": "设置脚本",
+    "Doc reviewed": "已审阅文档",
+    "Task Log": "任务日志",
+    "Your changes were not saved. Please try again.": "更改未保存。请重试。",
+    "Collapse command": "收起命令",
+    "No matching workspaces": "未找到匹配的工作区",
+    "Notebook cell output": "笔记本单元格输出",
+    "Untitled conversation": "无标题对话",
+    "Disables all safety barriers for maximal iteration velocity.": "停用所有安全屏障，以实现最快的迭代速度。",
+    "Failed to execute notebook cells": "未能执行 Notebook 单元格",
+    "For any feedback that does not fit into the above categories.": "适用于不属于上述类别的任何反馈。",
+    "Save rule to always allow read access to this path?": "保存规则以始终允许读取此路径？",
+    "Directory not shown": "目录未显示",
+    "Not secure": "不安全",
+    "Failed to edit": "未能编辑",
+    "Pre Tool Use": "工具使用前",
+    "Validation failed. Please verify requirements and try again.": "验证失败。请核实要求并重试。",
+    "Error occurred": "出现错误",
+    "Error reading notebook": "读取 Notebook 时出错",
+    "Pull request actions": "Pull Request 操作",
+    "No shared path provided": "未提供共享路径",
+    "No matching projects": "未找到匹配的项目",
+    "Save rule to always allow running this command?": "保存规则以始终允许运行此命令？",
+    "Limited usage, billed through Google One": "用量有限，通过 Google One 结算",
+    "Not started": "未开始",
+    "Your 5-hour usage limit has been reached.": "您已达到 5 小时用量限额。",
+    "Double-click": "双击",
+    "Add Handler": "添加处理程序",
+    "Proceed to this site (unsafe)": "继续前往此网站（不安全）",
+    "Suggested sending input to command": "已建议向命令发送输入",
+    "Scrolling up": "正在向上滚动",
+    "Open to review and confirm before the agent continues.": "请打开查看并确认，以便 Agent 继续。",
+    "Capture screen": "截取屏幕",
+    "Still connecting…": "仍在连接…",
+    "Thought Process": "思考过程",
+    "Code snippet": "代码段",
+    "Canceled bookmark of": "已取消添加书签：",
+    "View Branches": "查看分支",
+    "Started during the main conversation": "在主对话期间发起",
+    "Inspect window": "检查窗口",
+    "Unmute Antigravity": "取消 Antigravity 静音",
+    "No workspaces": "暂无工作区",
+    "Show full command": "显示完整命令",
+    "Editing": "正在编辑",
+    "Switch to RTL text direction": "切换为 RTL 文本方向",
+    "Failed to save changes.": "未能保存更改。",
+    "Yes, save rule in this conversation": "是，在此对话中保存规则",
+    "Good to see you. What's next?": "很高兴见到您。接下来做什么？",
+    "Couldn't mark as unread conversation": "无法将对话标记为未读",
+    "Admin escalation": "管理员提权",
+    "Google Doc": "Google 文档",
+    "Google Slides": "Google 幻灯片",
+    "Couldn't rename conversation": "无法重命名对话",
+    "Scroll left": "向左滚动",
+    "Unfold code block": "展开代码块",
+    "Couldn’t send. Try again.": "未能发送。请重试。",
+    "Ready for your review and sign-off.": "已准备好供您审查并签收。",
+    "Unavailable": "不可用",
+    "Restore Conversation": "还原对话",
+    "Sending input to command": "正在向命令发送输入",
+    "Created outline": "已创建大纲",
+    "Enter your server hostname to continue to OAuth sign-in.": "请输入服务器主机名以继续进行 OAuth 登录。",
+    "Dragging": "正在拖动",
+    "Switching tabs": "正在切换标签页",
+    "Deadline exceeded": "已超时",
+    "(no title)": "（无标题）",
+    "Click to respond to the questions.": "点击即可回答这些问题。",
+    "Couldn't delete conversation": "无法删除对话",
+    "Group Actions": "分组操作",
+    "Code block": "代码块",
+    "Sent input to command": "已向命令发送输入",
+    "Warm and approachable": "温暖亲和",
+    "Custom Header": "自定义标头",
+    "Most popular first": "最热门优先",
+    "You have a banked reset — use it now to restore 100%.": "您有储备重置，立即使用即可恢复至 100%。",
+    "Sort Workspaces": "排序工作区",
+    "The agent has a question for you:": "Agent 有一个问题需要您回答：",
+    "Couldn't restore conversation": "无法恢复对话",
+    "Selected region": "所选区域",
+    "Edit Conversation Title": "编辑对话标题",
+    "Open a merge request": "打开合并请求",
+    "Configuration saved successfully!": "已成功保存配置！",
+    "The agent will frequently ask for review.": "Agent 会频繁请求审查。",
+    "Timed out fetching the link's title.": "获取链接标题超时。",
+    "Failed to acquire a 2D canvas context": "未能获取 2D 画布上下文",
+    "(empty)": "（空）",
+    "Any time": "不限时间",
+    "Needs your approval": "需要您的批准",
+    "Click to learn more about sources": "点击即可详细了解来源",
+    "Most relevant first": "最相关优先",
+    "Appears larger on mobile": "在移动设备上显示更大",
+    "No Results": "无结果",
+    "HTML viewer": "HTML 查看器",
+    "Sidecar View": "Sidecar 视图",
+    "Error sending input to command": "向命令发送输入时出错",
+    "Manually Rejected": "手动拒绝",
+    "Parent Conversation": "父对话",
+    "No commits yet": "尚无提交",
+    "Error during tool execution": "执行工具时出错",
+    "Scroll up": "向上滚动",
+    "Hey there, what should we build today?": "您好！今天想构建什么？",
+    "Folders cannot be attached": "无法附加文件夹",
+    "Idle Guard Warning": "空闲保护警告",
+    "Post Invocation": "调用后",
+    "Open Workspaces": "打开工作区",
+    "Confident and clear": "自信清晰",
+    "Copied version details": "已复制版本详情",
+    "Expand Diffs": "展开差异",
+    "Middle Click": "中键点击",
+    "Listed in Your Config": "已列入您的配置",
+    "Pre Invocation": "调用前",
+    "Not now": "暂不",
+    "Prototype": "原型",
+    "From workflow": "来自工作流",
+    "Choice already saved": "选择已保存",
+    "Yes, allow": "是，允许",
+    "Delete Group": "删除分组",
+    "Scrolling right": "正在向右滚动",
+    "Antigravity (AGY) Style": "Antigravity (AGY) 风格",
+    "Open app": "打开应用",
+    "Legacy Dark": "旧版深色",
+    "Loading app...": "正在加载应用…",
+    "Continue as a New Conversation": "作为新对话继续",
+    "Delete server": "删除服务器",
+    "Cancel Questionnaire and Stop the Agent": "取消问卷并停止 Agent",
+    "Rejected sending termination request to command": "已拒绝向命令发送终止请求",
+    "Modified Files": "已修改的文件",
+    "How to reconnect.": "如何重新连接",
+    "Ready for your review.": "已就绪，请您审阅。",
+    "Capture window": "截取窗口",
+    "Experimental": "实验性",
+    "Select option": "选择选项",
+    "Customization": "自定义项",
+    "Save rule to always allow executing actions on this URL?": "保存规则以始终允许对此 URL 执行操作？",
+    "This undo action will not make any code changes.": "此撤销操作不会进行任何代码更改。",
+    "Custom Order": "自定义排序",
+    "All Files": "所有文件",
+    "Show Less": "收起",
+    "App view for tool": "工具的应用视图",
+    "Fires after a tool step completes.": "在工具步骤完成后触发。",
+    "Invalid notebook JSON.": "Notebook JSON 无效。",
+    "No apps connected yet. Connect one from Marketplace.": "尚未连接任何应用。请从插件市场连接应用。",
+    "Google Search": "Google 搜索",
+    "Waiting to confirm a sensitive action": "等待确认敏感操作",
+    "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；执行敏感操作前先询问。",
+    "Finalizing...": "正在完成…",
+    "This site took too long to respond.": "此网站的响应时间过长。",
+    "Locked while grouped by Status": "按“状态”分组时已锁定",
+    "Paste key": "粘贴密钥",
+    "Conversation link": "对话链接",
+    "Agent-driven development": "Agent 驱动开发",
+    "Copy output": "复制输出",
+    "Issue actions": "Issue 操作",
+    "Pressing Space": "正在按下空格键",
+    "Unsandboxed commands": "沙箱外命令",
+    "Configure Your Editor": "配置编辑器",
+    "This site refused to connect.": "此网站拒绝了我们的连接请求。",
+    "Couldn't archive conversation": "无法归档对话",
+    "Select one of the options below.": "请从下方选择一个选项。",
+    "Directories": "目录",
+    "Authorization code sign-in is unavailable in this version.": "授权码登录在此版本中不可用。",
+    "Audio player": "音频播放器",
+    "Error sending termination request to command": "向命令发送终止请求时出错",
+    "Earlier": "更早",
+    "Review-driven development": "审查驱动开发",
+    "Aborted": "已中止",
+    "Mouse button pressed": "已按下鼠标按钮",
+    "Pick an emoji": "选择表情符号",
+    "Edit title": "编辑标题",
+    "Running command": "正在运行命令",
+    "Something else (optional)": "其他（可选）",
+    "Rejected sending input to command": "已拒绝向命令发送输入",
+    "Google Sheet": "Google 表格",
+    "Copied sign-in link to clipboard": "已将登录链接复制到剪贴板",
+    "Bookmarking": "正在添加书签：",
+    "Workflow": "工作流",
+    "Agent: unnamed": "Agent：未命名",
+    "Cancel (Ctrl+D)": "取消 (Ctrl+D)",
+    "Work in Google3. Create conversations in new and existing workspaces.": "在 Google3 中工作。在新建和现有工作区中创建对话。",
+    "No commits to push": "没有可推送的提交",
+    "This action can’t be allowed.": "无法允许此操作。",
+    "Focus this tile": "聚焦此磁贴",
+    "Run cleared": "已清除运行记录",
+    "Stopping...": "正在停止…",
+    "Failed to move conversation": "未能移动对话",
+    "Couldn't connect": "无法连接",
+    "Open the change": "打开更改",
+    "Failed to restore conversation": "未能恢复对话",
+    "Paste new key": "粘贴新密钥",
+    "Design Doc": "设计文档",
+    "Copy version details": "复制版本详情",
+    "Started from the main conversation": "从主对话发起",
+    "Repo default": "代码库默认分支",
+    "No access": "无访问权限",
+    "Recently opened": "最近打开的文件",
+    "Bookmarked": "已添加书签：",
+    "Quick switch": "快速切换",
+    "Agent execution failed.": "Agent 执行失败。",
+    "Couldn't unpin conversation": "无法取消固定对话",
+    "Confirming this undo action will make the following changes:": "确认此撤销操作将执行以下更改：",
+    "This Conversation": "此对话",
+    "The Orchestrator's own planner": "Orchestrator 自带规划器",
+    "Open Projects": "打开项目",
+    "Going back": "正在后退",
+    "Pressing key": "正在按下按键",
+    "Save rule to always allow write access to this path?": "保存规则以始终允许写入此路径？",
+    "Auto-Captured": "自动捕获",
+    "Its conversations appear when it reconnects.": "其对话会在重新连接后显示。",
+    "You’re in control": "您正在控制",
+    "Sent termination request to command": "已向命令发送终止请求",
+    "Minimize Width": "最小化宽度",
+    "The environment is not running": "环境未运行",
+    "Enter your feedback here...": "请在此处输入您的反馈…",
+    "Delete agent": "删除 Agent",
+    "Failed precondition": "未满足前提条件",
+    "Removing bookmark": "正在移除书签：",
+    "Directory": "目录",
+    "Rejected": "已拒绝",
+    "Analyzed content": "已分析内容",
+    "Type text": "输入文本",
+    "Cancel (⌃C)": "取消 (⌃C)",
+    "Read files": "读取文件",
+    "A password or secure field is on screen": "屏幕上包含密码或安全字段",
+    "Parent conversation": "父对话",
+    "Its workspaces appear when it reconnects.": "其工作区会在重新连接后显示。",
+    "Finalizing…": "正在完成…",
+    "Recent Conversations": "近期对话",
+    "Commits": "提交",
+    "Analyzing content": "正在分析内容",
+    "Run (unsandboxed)": "运行（无沙盒）",
+    "Scroll down": "向下滚动",
+    "Loading instances...": "正在加载实例…",
+    "Switched to authorization code sign-in": "已切换到授权码登录",
+    "Use Antigravity through your Gemini subscription.": "通过 Gemini 订阅使用 Antigravity。",
+    "Yes, save rule globally": "是，全局保存规则",
+    "Too many environments created recently": "最近创建的环境过多",
+    "Allowed in this conversation": "在此对话中允许",
+    "Data loss": "数据丢失",
+    "Semantic searching": "正在语义搜索",
+    "Background Task": "后台任务",
+    "This site uses an unsupported TLS protocol or cipher suite.": "此网站使用不受支持的 TLS 协议或加密套件。",
+    "Maximize Width": "最大化宽度",
+    "Save rule to always allow a one-time administrator (UAC) elevation?": "保存规则以始终允许一次性管理员 (UAC) 提权？",
+    "No notebook cells were found.": "未找到任何 Notebook 单元格。",
+    "Managed by application menu": "由应用菜单管理",
+    "Scroll right": "向右滚动",
+    "Couldn't respond to conversation": "无法回复对话",
+    "Resource exhausted": "资源已耗尽",
+    "Light and precise": "轻盈精准",
+    "Ask anything, @ to mention": "随时提问，@ 可提及",
+    "No agent client available to start conversation": "没有可用于启动对话的 Agent 客户端",
+    "Other (write your answer)": "其他（填写您的回答）",
+    "No matching items": "未找到匹配项",
+    "forced on": "强制开启",
+    "The server is currently unable to handle this request.": "服务器目前无法处理此请求。",
+    "No answer provided": "未提供回答",
+    "Warm and engaging": "温暖生动",
+    "Sections": "分段",
+    "Waiting on you": "等待您操作",
+    "Internal": "内部错误",
+    "Goal Verification": "目标验证",
+    "Not running": "未运行",
+    "Select an option": "选择选项",
+    "Limited usage at no cost": "用量有限，免费使用",
+    "Enable Word Wrap": "启用自动换行",
+    "Amending...": "正在修正…",
+    "Scroll to Bottom": "滚动到底部",
+    "Semantic searched": "已语义搜索",
+    "Unnamed resource": "未命名资源",
+    "unique title": "唯一标题",
+    "Selecting": "正在选择"
+  },
+  "patterns": [
+    {
+      "regex": "^Show (\\d+) more$",
+      "replace": "再显示 $1 项"
+    },
+    {
+      "regex": "^Show (\\d+) more\\.\\.\\.$",
+      "replace": "再显示 $1 项..."
+    },
+    {
+      "regex": "^Show (\\d+) more \\((\\d+) remaining\\)$",
+      "replace": "再显示 $1 项（剩余 $2 项）"
+    },
+    {
+      "regex": "^See (\\d+) more$",
+      "replace": "查看更多（$1 项）"
+    },
+    {
+      "regex": "^and (\\d+) more$",
+      "replace": "以及另外 $1 项"
+    },
+    {
+      "regex": "^\\+(\\d+) more \\(Show all\\)$",
+      "replace": "+$1 项更多（显示全部）"
+    },
+    {
+      "regex": "^\\+(\\d+) more lines?$",
+      "replace": "+$1 行更多"
+    },
+    {
+      "regex": "^(\\d+) items? selected$",
+      "replace": "已选择 $1 项"
+    },
+    {
+      "regex": "^(\\d+) selected$",
+      "replace": "已选 $1 项"
+    },
+    {
+      "regex": "^(\\d+) hidden hosts?$",
+      "replace": "$1 个已隐藏的主机"
+    },
+    {
+      "regex": "^(\\d+) lines? removed$",
+      "replace": "已删除 $1 行"
+    },
+    {
+      "regex": "^(\\d+) lines? added$",
+      "replace": "已新增 $1 行"
+    },
+    {
+      "regex": "^(\\d+) deletions? \\(-\\)$",
+      "replace": "$1 处删除 (-)"
+    },
+    {
+      "regex": "^(\\d+) insertions? \\(\\+\\)$",
+      "replace": "$1 处新增 (+)"
+    },
+    {
+      "regex": "^(\\d+) tools? enabled$",
+      "replace": "已启用 $1 个工具"
+    },
+    {
+      "regex": "^(\\d+) tools? disabled$",
+      "replace": "已禁用 $1 个工具"
+    },
+    {
+      "regex": "^(\\d+) tools? excluded$",
+      "replace": "已排除 $1 个工具"
+    },
+    {
+      "regex": "^(\\d+) tools$",
+      "replace": "$1 个工具"
+    },
+    {
+      "regex": "^… \\((\\d+) lines? above hidden\\)$",
+      "replace": "…（上方已隐藏 $1 行）"
+    },
+    {
+      "regex": "^(\\d+) lines? above hidden$",
+      "replace": "上方已隐藏 $1 行"
+    },
+    {
+      "regex": "^\\.\\.\\. (\\d+) lines$",
+      "replace": "... 共 $1 行"
+    },
+    {
+      "regex": "^Stop (\\d+) selected$",
+      "replace": "停止所选的 $1 项"
+    },
+    {
+      "regex": "^Stop (\\d+) items?\\?$",
+      "replace": "停止这 $1 项？"
+    },
+    {
+      "regex": "^Stopping (\\d+) tasks?$",
+      "replace": "正在停止 $1 个任务"
+    },
+    {
+      "regex": "^(\\d+) tasks? running$",
+      "replace": "$1 个任务运行中"
+    },
+    {
+      "regex": "^(\\d+) items? could not be stopped: (.+)$",
+      "replace": "有 $1 项无法停止：$2"
+    },
+    {
+      "regex": "^You have a conversation in progress\\. Updating will interrupt it, and it will automatically resume once the update completes\\.$",
+      "replace": "你有一个正在进行中的对话。更新将中断该对话，并在更新完成后自动恢复。"
+    },
+    {
+      "regex": "^You have a conversation in progress\\. Updating will cancel it and you'll need to manually restart it\\.$",
+      "replace": "你有一个正在进行中的对话。更新将取消该对话，之后你需要手动重新启动。"
+    },
+    {
+      "regex": "^(\\d+) images?$",
+      "replace": "$1 张图片"
+    },
+    {
+      "regex": "^Imported (\\d+) items? into Antigravity\\.$",
+      "replace": "已向 Antigravity 导入 $1 项。"
+    },
+    {
+      "regex": "^(\\d+) banked resets? available$",
+      "replace": "有 $1 次备用配额重置可用"
+    },
+    {
+      "regex": "^(\\d+) agent invitations?$",
+      "replace": "$1 个 Agent 邀请"
+    },
+    {
+      "regex": "^(\\d+) invites?$",
+      "replace": "$1 个邀请"
+    },
+    {
+      "regex": "^(\\d+) active conversations?$",
+      "replace": "$1 个活跃对话"
+    },
+    {
+      "regex": "^Marked (\\d+) conversations? as read$",
+      "replace": "已将 $1 个对话标为已读"
+    },
+    {
+      "regex": "^(\\d+) new team agents?$",
+      "replace": "$1 个新团队 Agent"
+    },
+    {
+      "regex": "^(\\d+) left$",
+      "replace": "剩余 $1 次"
+    },
+    {
+      "regex": "^(\\d+) results?$",
+      "replace": "$1 条结果"
+    },
+    {
+      "regex": "^([\\d,]+(?:\\.[\\d]+)?[KMB]?) users?$",
+      "replace": "$1 位用户"
+    },
+    {
+      "regex": "^(\\d+) text resources?$",
+      "replace": "$1 个文本资源"
+    },
+    {
+      "regex": "^(\\d+) rows$",
+      "replace": "$1 行"
+    },
+    {
+      "regex": "^([\\d,]+) / ([\\d,]+) rows$",
+      "replace": "第 $1 / $2 行"
+    },
+    {
+      "regex": "^(\\d+) rule items? from selected apps$",
+      "replace": "来自所选应用的 $1 条规则"
+    },
+    {
+      "regex": "^(\\d+) recent local sessions? from the last 30 days$",
+      "replace": "过去 30 天内的 $1 个近期本地会话"
+    },
+    {
+      "regex": "^Closed (\\d+) terminals?$",
+      "replace": "已关闭 $1 个终端"
+    },
+    {
+      "regex": "^(\\d+) references?$",
+      "replace": "$1 个引用"
+    },
+    {
+      "regex": "^Showing first (\\d+) references$",
+      "replace": "仅显示前 $1 个引用"
+    },
+    {
+      "regex": "^(\\d+) on for this conversation$",
+      "replace": "此对话已开启 $1 项"
+    },
+    {
+      "regex": "^(\\d+) files? changed$",
+      "replace": "$1 个文件已更改"
+    },
+    {
+      "regex": "^(\\d+) chats? (?:was|were) already imported and (?:was|were) skipped\\.$",
+      "replace": "有 $1 个对话已导入过，已自动跳过。"
+    },
+    {
+      "regex": "^Show (\\d+) earlier steps?$",
+      "replace": "显示更早的 $1 个步骤"
+    },
+    {
+      "regex": "^(\\d+) questions?$",
+      "replace": "$1 个问题"
+    },
+    {
+      "regex": "^\\((\\d+) steps?\\)$",
+      "replace": "（$1 步）"
+    },
+    {
+      "regex": "^Show (\\d+) breakdowns?$",
+      "replace": "显示 $1 项明细"
+    },
+    {
+      "regex": "^(\\d+) seconds?$",
+      "replace": "$1 秒"
+    },
+    {
+      "regex": "^Zoom final result of (.+)$",
+      "replace": "放大查看 $1 的最终结果"
+    },
+    {
+      "regex": "^Authenticated as (.+)$",
+      "replace": "已通过 $1 身份验证"
+    },
+    {
+      "regex": "^Mode: (.+)$",
+      "replace": "模式：$1"
+    },
+    {
+      "regex": "^Unable to read \"(.+)\"$",
+      "replace": "无法读取「$1」"
+    },
+    {
+      "regex": "^Couldn't open (.+)$",
+      "replace": "无法打开 $1"
+    },
+    {
+      "regex": "^(.+) is no longer open$",
+      "replace": "$1 已关闭"
+    },
+    {
+      "regex": "^Opened from (.+) — edits here update the single shared list\\.$",
+      "replace": "打开自 $1 — 此处的修改会同步更新共享列表。"
+    },
+    {
+      "regex": "^Modified in (.+)$",
+      "replace": "已在 $1 中修改"
+    },
+    {
+      "regex": "^Reorder: (.+)$",
+      "replace": "重新排序：$1"
+    },
+    {
+      "regex": "^(.+) is unavailable\\.$",
+      "replace": "$1 当前不可用。"
+    },
+    {
+      "regex": "^(.+) is offline\\.$",
+      "replace": "$1 已离线。"
+    },
+    {
+      "regex": "^Models for (.+)$",
+      "replace": "$1 模式可用模型"
+    },
+    {
+      "regex": "^No app found for (.+)\\.$",
+      "replace": "未找到应用：$1。"
+    },
+    {
+      "regex": "^No bundle found for (.+)\\.$",
+      "replace": "未找到插件包：$1。"
+    },
+    {
+      "regex": "^Topic: (.+)$",
+      "replace": "主题：$1"
+    },
+    {
+      "regex": "^Open in ([^.!?]{1,40})$",
+      "replace": "在 $1 中打开"
+    },
+    {
+      "regex": "^Moved (.+) down$",
+      "replace": "已将 $1 下移"
+    },
+    {
+      "regex": "^Moved (.+) up$",
+      "replace": "已将 $1 上移"
+    },
+    {
+      "regex": "^Expand threads for (.+)$",
+      "replace": "展开 $1 的对话线程"
+    },
+    {
+      "regex": "^Collapse threads for (.+)$",
+      "replace": "收起 $1 的对话线程"
+    },
+    {
+      "regex": "^Switch to ([^.!?]{1,40})$",
+      "replace": "切换到 $1"
+    },
+    {
+      "regex": "^Uploading (.+)\\.\\.\\.$",
+      "replace": "正在上传 $1..."
+    },
+    {
+      "regex": "^Command: (.+)$",
+      "replace": "命令：$1"
+    },
+    {
+      "regex": "^Hold (.+) to add to Agent$",
+      "replace": "按住 $1 添加到 Agent"
+    },
+    {
+      "regex": "^Are you sure you want to delete (.+)\\? This action cannot be undone\\.$",
+      "replace": "确定要删除「$1」吗？此操作无法撤销。"
+    },
+    {
+      "regex": "^Are you sure you want to delete (.+)\\?$",
+      "replace": "确定要删除「$1」吗？"
+    },
+    {
+      "regex": "^This will permanently delete (.+) within it\\.$",
+      "replace": "这将永久删除其中的 $1。"
+    },
+    {
+      "regex": "^(.+), review agent invitations$",
+      "replace": "$1，查看 Agent 邀请"
+    },
+    {
+      "regex": "^Blocked or slow to embed\\. Open it in (.+) instead\\.$",
+      "replace": "页面被阻止或嵌入加载缓慢，请改为在 $1 中打开。"
+    },
+    {
+      "regex": "^Task completed in (.+)$",
+      "replace": "已在 $1 中完成任务"
+    },
+    {
+      "regex": "^Forward (\\d+)s$",
+      "replace": "快进 $1 秒"
+    },
+    {
+      "regex": "^Back (\\d+)s$",
+      "replace": "后退 $1 秒"
+    },
+    {
+      "regex": "^You are now on (.+)$",
+      "replace": "你当前已切换至 $1"
+    },
+    {
+      "regex": "^You have (.+) — use it now to restore 100%\\.$",
+      "replace": "你拥有 $1 — 立即使用可将配额恢复至 100%。"
+    },
+    {
+      "regex": "^Learn more about (.+)$",
+      "replace": "了解更多关于 $1 的信息"
+    },
+    {
+      "regex": "^Joined (.+)$",
+      "replace": "已加入 $1"
+    },
+    {
+      "regex": "^Invited by (.+)$",
+      "replace": "邀请人：$1"
+    },
+    {
+      "regex": "^Tools: (.+)$",
+      "replace": "工具：$1"
+    },
+    {
+      "regex": "^Inspect live bindings or record custom key chords filtered to (.+) commands\\.$",
+      "replace": "查看实时快捷键绑定或录制自定义组合键（已筛选 $1 命令）。"
+    },
+    {
+      "regex": "^Runs a command in (.+), always on\\.$",
+      "replace": "在「$1」中运行命令（始终启用）。"
+    },
+    {
+      "regex": "^Captured DOM tree for (.+)\\.$",
+      "replace": "已捕获 $1 的 DOM 树。"
+    },
+    {
+      "regex": "^Navigate to (.+)$",
+      "replace": "导航到 $1"
+    },
+    {
+      "regex": "^Take control of (.+)$",
+      "replace": "接管 $1 的控制权"
+    },
+    {
+      "regex": "^Added \"(.+)\"\\. Please continue\\.$",
+      "replace": "已添加「$1」，请继续。"
+    },
+    {
+      "regex": "^Connected \"(.+)\"\\. Please continue\\.$",
+      "replace": "已连接「$1」，请继续。"
+    },
+    {
+      "regex": "^(.+) to exit$",
+      "replace": "按 $1 退出"
+    },
+    {
+      "regex": "^Unfold lines (\\d+)-(\\d+)$",
+      "replace": "展开第 $1-$2 行"
+    },
+    {
+      "regex": "^Fold lines (\\d+)-(\\d+)$",
+      "replace": "折叠第 $1-$2 行"
+    },
+    {
+      "regex": "^Web search prioritized results from (.+?)\\. The LLM decided that this would yield the best results\\. If this is not desired, you can simply tell the agent to search without a domain filter\\.$",
+      "replace": "网页搜索优先显示了来自 $1 的结果。LLM 判定这样能获得最佳结果。如果您不希望这样，只需让 Agent 不使用域名筛选条件进行搜索即可。"
+    },
+    {
+      "regex": "^(.+?)’s agents are powerful and will help you get a lot done better and faster than before, but still make sure to verify the actions taken by the agent\\.$",
+      "replace": "$1 的 Agent 功能强大，能够帮助您比以往更好、更快地完成大量工作，但仍请务必核实 Agent 执行的操作。"
+    },
+    {
+      "regex": "^Enter a valid public https:// URL for (.+?) with only a hostname \\(no path, port, query, or IP address\\)\\.$",
+      "replace": "请为 $1 输入仅包含主机名的有效公开 https:// URL（不含路径、端口、查询参数或 IP 地址）。"
+    },
+    {
+      "regex": "^When toggled on, (.+?) collects usage data to help Google enhance performance and features\\.$",
+      "replace": "开启后，$1 会收集使用情况数据，帮助 Google 改进性能和功能。"
+    },
+    {
+      "regex": "^Key can only use letters, numbers, and underscores, and cannot start with a number or (.+?)\\.$",
+      "replace": "键只能包含字母、数字和下划线，且不能以数字或 $1 开头。"
+    },
+    {
+      "regex": "^There was an error determining the code changes that this undo action will make: (.+)$",
+      "replace": "确定此撤销操作将产生的代码更改时出错：$1"
+    },
+    {
+      "regex": "^Allow stays disabled until (.+?) verifies this app\\. You can wait, retry, or deny\\.$",
+      "replace": "在 $1 验证此应用前，“允许”选项将保持停用状态。您可以等待、重试或拒绝。"
+    },
+    {
+      "regex": "^Couldn’t verify this app with (.+?)\\. Allow stays disabled — deny this request\\.$",
+      "replace": "无法通过 $1 验证此应用。“允许”选项将保持停用状态，请拒绝此请求。"
+    },
+    {
+      "regex": "^Sign up for newsletters, tips and tricks, and other notifications about (.+?)\\.$",
+      "replace": "订阅有关 $1 的新闻简报、实用技巧及其他通知。"
+    },
+    {
+      "regex": "^Couldn’t verify this app with (.+?)\\. Allow stays disabled — retry or deny\\.$",
+      "replace": "无法通过 $1 验证此应用。“允许”选项将保持停用状态，请重试或拒绝。"
+    },
+    {
+      "regex": "^Receive product updates, tips, and promotions from Google (.+?) via email\\.$",
+      "replace": "通过电子邮件接收 Google $1 的产品更新、实用技巧和促销信息。"
+    },
+    {
+      "regex": "^You don't have access to this (.+?) link, so its title couldn't be added\\.$",
+      "replace": "您无权访问此 $1 链接，因此无法添加其标题。"
+    },
+    {
+      "regex": "^Intended primarily for previewing local development servers \\(e\\.g\\., (.+?)\\)\\.$",
+      "replace": "主要用于预览本地开发服务器（例如 $1）。"
+    },
+    {
+      "regex": "^(.+?) is no longer available\\. Runs use (.+?) instead\\.$",
+      "replace": "$1 已不再可用。系统将改用 $2 运行。"
+    },
+    {
+      "regex": "^Your 5-hour usage limit has been reached\\. It will refresh on (.+?)\\.$",
+      "replace": "您已达到 5 小时用量限额。限额将于 $1 刷新。"
+    },
+    {
+      "regex": "^Low contrast ratio \\((.+?):1\\)\\. Text may be hard to read\\.$",
+      "replace": "对比度较低 ($1:1)。文本可能难以阅读。"
+    },
+    {
+      "regex": "^Stream and control (.+?) directly in the side pane\\.$",
+      "replace": "直接在侧边栏中流式传输并控制 $1。"
+    },
+    {
+      "regex": "^Failed to relaunch (.+?)\\. Please relaunch manually\\.$",
+      "replace": "未能重新启动 $1。请手动重新启动。"
+    },
+    {
+      "regex": "^Failed to start sign-in to (.+?): (.+)$",
+      "replace": "未能开始登录“$1”：$2"
+    },
+    {
+      "regex": "^Checkpoint #(\\d+(?:[.,]\\d+)?) \\(Steps (.+?)–(.+?)\\) \\(Intent Only\\)$",
+      "replace": "检查点 #$1（步骤 $2-$3）（仅意图）"
+    },
+    {
+      "regex": "^Update Antigravity on (.+?) to continue here\\.$",
+      "replace": "请更新 $1 上的 Antigravity，以便在此处继续。"
+    },
+    {
+      "regex": "^(.+?) is currently unable to handle this request\\.$",
+      "replace": "$1 目前无法处理此请求。"
+    },
+    {
+      "regex": "^Skip \\((.+?)\\), Skip All \\((.+?)\\)$",
+      "replace": "跳过 ($1)，全部跳过 ($2)"
+    },
+    {
+      "regex": "^Where the agent runs, current: (.+?) \\((.+?)\\)$",
+      "replace": "Agent 运行位置，当前：$1（$2）"
+    },
+    {
+      "regex": "^Changes take effect after relaunching (.+?)\\.$",
+      "replace": "更改将在重新启动 $1 后生效。"
+    },
+    {
+      "regex": "^Open (.+?) to review and allow this action\\.$",
+      "replace": "打开 $1 以审阅并允许此操作。"
+    },
+    {
+      "regex": "^Sort and filter conversations \\((\\d+(?:[.,]\\d+)?) active\\)$",
+      "replace": "排序和筛选对话（已启用 $1 个筛选条件）"
+    },
+    {
+      "regex": "^(.+?) runs an older version of Antigravity\\.$",
+      "replace": "$1 上运行的是旧版 Antigravity。"
+    },
+    {
+      "regex": "^Timed out fetching the (.+?) link's title\\.$",
+      "replace": "获取 $1 链接标题超时。"
+    },
+    {
+      "regex": "^Conflicts with \"(.+?)\" \\(press Enter to replace\\)$",
+      "replace": "与“$1”冲突（按 Enter 键替换）"
+    },
+    {
+      "regex": "^Yes, save rule for '(.+?)' in this conversation$",
+      "replace": "是，在此对话中保存针对“$1”的规则"
+    },
+    {
+      "regex": "^(.+?)’s server IP address could not be found\\.$",
+      "replace": "找不到 $1 的服务器 IP 地址。"
+    },
+    {
+      "regex": "^Couldn't disconnect (.+?): (.+)$",
+      "replace": "无法断开与“$1”的连接：$2"
+    },
+    {
+      "regex": "^Use (.+?) on its own to open the feedback form$",
+      "replace": "请单独使用 $1 打开反馈表单"
+    },
+    {
+      "regex": "^(.+?)… Text truncated, use headings to navigate\\.$",
+      "replace": "$1…文本已截断，请使用标题进行导航。"
+    },
+    {
+      "regex": "^Failed to turn off (.+?): (.+)$",
+      "replace": "未能关闭“$1”：$2"
+    },
+    {
+      "regex": "^Failed to turn on (.+?): (.+)$",
+      "replace": "未能开启“$1”：$2"
+    },
+    {
+      "regex": "^How do you want to use the (.+?) Agent\\?$",
+      "replace": "您想如何使用 $1 Agent？"
+    },
+    {
+      "regex": "^Further action is required to use (.+)$",
+      "replace": "需要完成进一步操作才能使用 $1"
+    },
+    {
+      "regex": "^Total media size exceeds (\\d+(?:[.,]\\d+)?)MB limit$",
+      "replace": "媒体总大小超过 $1 MB 上限"
+    },
+    {
+      "regex": "^Couldn't fetch the (.+?) link's title\\.$",
+      "replace": "无法获取 $1 链接标题。"
+    },
+    {
+      "regex": "^Failed to remove (.+?): (.+)$",
+      "replace": "未能移除“$1”：$2"
+    },
+    {
+      "regex": "^No hosts in (.+?) yet\\. Type one above\\.$",
+      "replace": "$1 中尚无主机。请在上方输入。"
+    },
+    {
+      "regex": "^Workflow confirmation \\((.+?)\\)$",
+      "replace": "工作流确认（$1）"
+    },
+    {
+      "regex": "^Checkpoint \\(Steps (.+?)–(.+?)\\) \\(Intent Only\\)$",
+      "replace": "检查点（步骤 $1-$2）（仅意图）"
+    },
+    {
+      "regex": "^Hey (.+?), what should we build today\\?$",
+      "replace": "$1，您好！今天想构建什么？"
+    },
+    {
+      "regex": "^Workflow app access \\((.+?)\\)$",
+      "replace": "工作流应用访问权限（$1）"
+    },
+    {
+      "regex": "^Error submitting auth code: (.+)$",
+      "replace": "提交授权码时出错：$1"
+    },
+    {
+      "regex": "^Working Directory: (.+)$",
+      "replace": "工作目录：$1"
+    },
+    {
+      "regex": "^Server \"(.+?)\" not found in config$",
+      "replace": "在配置中未找到服务器“$1”"
+    },
+    {
+      "regex": "^Disable (.+?) tool for (.+)$",
+      "replace": "停用 $2 的 $1 工具"
+    },
+    {
+      "regex": "^No matching languages for \"(.+?)\"$",
+      "replace": "未找到与“$1”匹配的语言"
+    },
+    {
+      "regex": "^(.+?) wants to connect to a serial port$",
+      "replace": "$1 请求连接到串口"
+    },
+    {
+      "regex": "^(.+?) wants to connect to a HID device$",
+      "replace": "$1 请求连接到 HID 设备"
+    },
+    {
+      "regex": "^Always open (.+?) links without asking$",
+      "replace": "始终打开 $1 链接，不再询问"
+    },
+    {
+      "regex": "^Enable (.+?) tool for (.+)$",
+      "replace": "启用 $2 的 $1 工具"
+    },
+    {
+      "regex": "^(.+?) wants to connect to a USB device$",
+      "replace": "$1 请求连接到 USB 设备"
+    },
+    {
+      "regex": "^(.+?)\\. View site information$",
+      "replace": "$1。查看网站信息"
+    },
+    {
+      "regex": "^Checkpoint #(\\d+(?:[.,]\\d+)?) \\(Steps (.+?)–(.+?)\\)$",
+      "replace": "检查点 #$1（步骤 $2-$3）"
+    },
+    {
+      "regex": "^Save rule to always allow (.+?)\\?$",
+      "replace": "保存规则以始终允许 $1？"
+    },
+    {
+      "regex": "^Nothing is running on port (\\d+(?:[.,]\\d+)?)$",
+      "replace": "端口 $1 上未运行任何服务"
+    },
+    {
+      "regex": "^Yes, allow (.+?) in this conversation$",
+      "replace": "是，在此对话中允许 $1"
+    },
+    {
+      "regex": "^Couldn't load (.+?) link title$",
+      "replace": "无法加载 $1 链接标题"
+    },
+    {
+      "regex": "^No handlers configured for (.+?)\\.$",
+      "replace": "尚未为“$1”配置处理程序。"
+    },
+    {
+      "regex": "^Failed to send response: (.+)$",
+      "replace": "未能发送回复：$1"
+    },
+    {
+      "regex": "^Error restarting (.+?): (.+)$",
+      "replace": "重启 $1 时出错：$2"
+    },
+    {
+      "regex": "^Configure (.+?), values missing$",
+      "replace": "配置 $1，部分值缺失"
+    },
+    {
+      "regex": "^Not referenced by any feature \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "未被任何功能引用（$1）"
+    },
+    {
+      "regex": "^Error starting sign-in: (.+)$",
+      "replace": "发起登录时出错：$1"
+    },
+    {
+      "regex": "^Yes, save rule for '(.+?)' globally$",
+      "replace": "是，全局保存针对“$1”的规则"
+    },
+    {
+      "regex": "^Conflicts with \"(.+?)\" \\((.+?)\\)$",
+      "replace": "与“$1”冲突（$2）"
+    },
+    {
+      "regex": "^Requires manual confirmation: (.+)$",
+      "replace": "需要手动确认：$1"
+    },
+    {
+      "regex": "^Showing (.+?) of (\\d+(?:[.,]\\d+)?) instances$",
+      "replace": "已显示 $1 个实例，共 $2 个"
+    },
+    {
+      "regex": "^Where the agent runs, current: (.+)$",
+      "replace": "Agent 运行位置，当前：$1"
+    },
+    {
+      "regex": "^Confirmation required: (.+)$",
+      "replace": "需要确认：$1"
+    },
+    {
+      "regex": "^From workflow: (.+?) \\((.+?)\\)$",
+      "replace": "来自工作流：$1 ($2)"
+    },
+    {
+      "regex": "^Failed to add server: (.+)$",
+      "replace": "未能添加服务器：$1"
+    },
+    {
+      "regex": "^Get Anything Done with (.+)$",
+      "replace": "借助 $1 轻松完成一切"
+    },
+    {
+      "regex": "^Step at index (\\d+(?:[.,]\\d+)?) not found$",
+      "replace": "未找到索引为 $1 的步骤"
+    },
+    {
+      "regex": "^Delete all (.+?) data$",
+      "replace": "删除所有 $1 数据"
+    },
+    {
+      "regex": "^(.+?) took too long to respond\\.$",
+      "replace": "$1 的响应时间过长。"
+    },
+    {
+      "regex": "^Error toggling tool: (.+)$",
+      "replace": "启用或停用工具时出错：$1"
+    },
+    {
+      "regex": "^Invalid embed: (.+?) \\((.+?)\\)$",
+      "replace": "无效的嵌入内容：$1（$2）"
+    },
+    {
+      "regex": "^No audio from (.+?)\\. Switch mic$",
+      "replace": "$1 无音频。切换麦克风"
+    },
+    {
+      "regex": "^@(.+?) is currently unavailable$",
+      "replace": "@$1 目前不可用"
+    },
+    {
+      "regex": "^Open conversation (.+)$",
+      "replace": "打开对话 $1"
+    },
+    {
+      "regex": "^Couldn't load apps: (.+)$",
+      "replace": "无法加载应用：$1"
+    },
+    {
+      "regex": "^Failed to save (.+?): (.+)$",
+      "replace": "未能保存 $1：$2"
+    },
+    {
+      "regex": "^(.+?) \\(disabled by admin\\)$",
+      "replace": "$1（已被管理员停用）"
+    },
+    {
+      "regex": "^⚠️ Failed to render LaTeX: (.+)$",
+      "replace": "⚠️ 未能渲染 LaTeX：$1"
+    },
+    {
+      "regex": "^Open Google Chrome on (.+?)\\.$",
+      "replace": "在 $1 上打开 Google Chrome。"
+    },
+    {
+      "regex": "^(.+?) is not responding\\.$",
+      "replace": "$1 无响应。"
+    },
+    {
+      "regex": "^Checkpoint #(\\d+(?:[.,]\\d+)?) \\(Intent Only\\)$",
+      "replace": "检查点 #$1（仅意图）"
+    },
+    {
+      "regex": "^Sent response: (.+)$",
+      "replace": "已发送回复：$1"
+    },
+    {
+      "regex": "^Generating with (.+?) 🍌$",
+      "replace": "正在使用 $1 生成 🍌"
+    },
+    {
+      "regex": "^Go to turn (\\d+(?:[.,]\\d+)?) of (\\d+(?:[.,]\\d+)?)$",
+      "replace": "转到第 $1 轮，共 $2 轮"
+    },
+    {
+      "regex": "^Enter a URL \\(e\\.g\\. (.+?)\\)$",
+      "replace": "输入 URL（例如 $1）"
+    },
+    {
+      "regex": "^(.+?)\\. Click to retry\\.$",
+      "replace": "$1。点击即可重试。"
+    },
+    {
+      "regex": "^Checkpoint \\(Steps (.+?)–(.+?)\\)$",
+      "replace": "检查点（步骤 $1-$2）"
+    },
+    {
+      "regex": "^Already saved in (.+)$",
+      "replace": "已在 $1 中保存"
+    },
+    {
+      "regex": "^Generated with (.+?) 🍌$",
+      "replace": "已使用 $1 生成 🍌"
+    },
+    {
+      "regex": "^Delete All (.+?) Data\\?$",
+      "replace": "确定要删除所有 $1 数据吗？"
+    },
+    {
+      "regex": "^Generate with (.+?) 🍌$",
+      "replace": "使用 $1 生成 🍌"
+    },
+    {
+      "regex": "^Resolved \"(.+?)\"$",
+      "replace": "已解决“$1”"
+    },
+    {
+      "regex": "^Error updating agent: (.+)$",
+      "replace": "更新 Agent 时出错：$1"
+    },
+    {
+      "regex": "^Enter a value for (.+?)\\.$",
+      "replace": "请输入“$1”的值。"
+    },
+    {
+      "regex": "^Invalid notebook JSON: (.+)$",
+      "replace": "Notebook JSON 无效：$1"
+    },
+    {
+      "regex": "^\\[(.+?)\\] User: (.+)$",
+      "replace": "[$1] 用户：$2"
+    },
+    {
+      "regex": "^Help us improve (.+?)\\.$",
+      "replace": "帮助我们改进 $1。"
+    },
+    {
+      "regex": "^Sign-in failed: (.+)$",
+      "replace": "登录失败：$1"
+    },
+    {
+      "regex": "^Add New Handler to (.+)$",
+      "replace": "向“$1”添加新处理程序"
+    },
+    {
+      "regex": "^See (.+?): (.+)$",
+      "replace": "请参阅 $1：$2"
+    },
+    {
+      "regex": "^Managed by (.+)$",
+      "replace": "由 $1 管理"
+    },
+    {
+      "regex": "^System default \\((.+?)\\)$",
+      "replace": "系统默认（$1）"
+    },
+    {
+      "regex": "^(.+?) refused to connect\\.$",
+      "replace": "$1 拒绝了我们的连接请求。"
+    },
+    {
+      "regex": "^Auth code for (.+)$",
+      "replace": "“$1”的授权码"
+    },
+    {
+      "regex": "^Required to continue: (.+)$",
+      "replace": "继续所需：$1"
+    },
+    {
+      "regex": "^Snoozed \"(.+?)\"$",
+      "replace": "已延后“$1”"
+    },
+    {
+      "regex": "^Minimum length is (\\d+(?:[.,]\\d+)?)$",
+      "replace": "最小长度为 $1"
+    },
+    {
+      "regex": "^Turns (.+?)–(.+)$",
+      "replace": "第 $1-$2 轮"
+    },
+    {
+      "regex": "^Conversation (.+)$",
+      "replace": "对话 $1"
+    },
+    {
+      "regex": "^All changes since (.+)$",
+      "replace": "自 $1 以来的所有更改"
+    },
+    {
+      "regex": "^Searching images for \"(.+?)\"$",
+      "replace": "正在搜索“$1”的图片"
+    },
+    {
+      "regex": "^Maximum length is (\\d+(?:[.,]\\d+)?)$",
+      "replace": "最大长度为 $1"
+    },
+    {
+      "regex": "^Exited with code (.+?)\\.$",
+      "replace": "已退出，退出代码为 $1。"
+    },
+    {
+      "regex": "^Fix with Agent: (.+)$",
+      "replace": "使用 Agent 修复：$1"
+    },
+    {
+      "regex": "^Showing all (\\d+(?:[.,]\\d+)?) instances$",
+      "replace": "已显示全部 $1 个实例"
+    },
+    {
+      "regex": "^Add (.+?) resources$",
+      "replace": "添加 $1 资源"
+    },
+    {
+      "regex": "^Connecting to (.+?)…$",
+      "replace": "正在连接到 $1…"
+    },
+    {
+      "regex": "^No connectors match “(.+?)”$",
+      "replace": "未找到与“$1”匹配的连接器"
+    },
+    {
+      "regex": "^Searched images for \"(.+?)\"$",
+      "replace": "已搜索“$1”的图片"
+    },
+    {
+      "regex": "^Enlarged media: (.+)$",
+      "replace": "放大的媒体：$1"
+    },
+    {
+      "regex": "^Zoom (\\d+(?:[.,]\\d+)?)%, reset to fit$",
+      "replace": "缩放 $1%，重置为适合窗口大小"
+    },
+    {
+      "regex": "^From workflow: (.+)$",
+      "replace": "来自工作流：$1"
+    },
+    {
+      "regex": "^Error ID: (.+)$",
+      "replace": "错误 ID：$1"
+    },
+    {
+      "regex": "^No apps found for \"(.+?)\"\\.$",
+      "replace": "未找到与“$1”匹配的应用。"
+    },
+    {
+      "regex": "^Move (.+?) earlier$",
+      "replace": "将 $1 向前移动"
+    },
+    {
+      "regex": "^Minimum value is (\\d+(?:[.,]\\d+)?)$",
+      "replace": "最小值为 $1"
+    },
+    {
+      "regex": "^Maximum value is (\\d+(?:[.,]\\d+)?)$",
+      "replace": "最大值为 $1"
+    },
+    {
+      "regex": "^(.+?) is read-only\\.$",
+      "replace": "$1 处于只读状态。"
+    },
+    {
+      "regex": "^(.+?) · Not signed in$",
+      "replace": "$1 · 未登录"
+    },
+    {
+      "regex": "^Required to create: (.+)$",
+      "replace": "创建所需：$1"
+    },
+    {
+      "regex": "^Unable to search @(.+)$",
+      "replace": "无法搜索 @$1"
+    },
+    {
+      "regex": "^Move to Group: (.+)$",
+      "replace": "移动到群组：$1"
+    },
+    {
+      "regex": "^Retry uploading (.+)$",
+      "replace": "重试上传 $1"
+    },
+    {
+      "regex": "^(.+?), setup required$",
+      "replace": "$1，需要设置"
+    },
+    {
+      "regex": "^Copy (.+?) command$",
+      "replace": "复制 $1 命令"
+    },
+    {
+      "regex": "^Select all in (.+)$",
+      "replace": "全选“$1”中的所有项"
+    },
+    {
+      "regex": "^(.+?) is minimized$",
+      "replace": "“$1”已最小化"
+    },
+    {
+      "regex": "^View (.+?) full screen$",
+      "replace": "全屏查看$1"
+    },
+    {
+      "regex": "^Work locally on (.+)$",
+      "replace": "在本地 $1 中工作"
+    },
+    {
+      "regex": "^(.+?) is offline$",
+      "replace": "$1 已离线"
+    },
+    {
+      "regex": "^Searching web for \"(.+?)\"$",
+      "replace": "正在网上搜索“$1”"
+    },
+    {
+      "regex": "^Conflicts with \"(.+?)\"$",
+      "replace": "与“$1”冲突"
+    },
+    {
+      "regex": "^Could not read (.+?)\\.$",
+      "replace": "无法读取 $1。"
+    },
+    {
+      "regex": "^(.+?) color picker$",
+      "replace": "$1颜色选择器"
+    },
+    {
+      "regex": "^Reads (.+?), read-only$",
+      "replace": "读取 $1（只读）"
+    },
+    {
+      "regex": "^Generation Steps \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "生成步骤（$1 步）"
+    },
+    {
+      "regex": "^Yes, always allow (.+)$",
+      "replace": "是，始终允许 $1"
+    },
+    {
+      "regex": "^Required to save: (.+)$",
+      "replace": "保存所需：$1"
+    },
+    {
+      "regex": "^Move (.+?) later$",
+      "replace": "将 $1 向后移动"
+    },
+    {
+      "regex": "^Reset (.+?) to default$",
+      "replace": "将“$1”重置为默认设置"
+    },
+    {
+      "regex": "^Input must match (.+)$",
+      "replace": "输入内容必须匹配 $1"
+    },
+    {
+      "regex": "^Welcome to (.+?)!$",
+      "replace": "欢迎使用 $1！"
+    },
+    {
+      "regex": "^(.+?) \\(unavailable\\)$",
+      "replace": "$1（不可用）"
+    },
+    {
+      "regex": "^Keyboard input for (.+)$",
+      "replace": "“$1”的键盘输入"
+    },
+    {
+      "regex": "^Triggered (.+)$",
+      "replace": "触发时间：$1"
+    },
+    {
+      "regex": "^Back to (.+)$",
+      "replace": "返回“$1”"
+    },
+    {
+      "regex": "^Searched web for \"(.+?)\"$",
+      "replace": "已在网上搜索“$1”"
+    },
+    {
+      "regex": "^Clone from (.+)$",
+      "replace": "从 $1 克隆"
+    },
+    {
+      "regex": "^Open (.+?) panel$",
+      "replace": "打开 $1 面板"
+    },
+    {
+      "regex": "^Welcome to (.+)$",
+      "replace": "欢迎使用 $1"
+    },
+    {
+      "regex": "^Used for: (.+)$",
+      "replace": "用于：$1"
+    },
+    {
+      "regex": "^(.+?) agents are busy$",
+      "replace": "$1 Agent 正忙"
+    },
+    {
+      "regex": "^App view for (.+)$",
+      "replace": "“$1”的应用视图"
+    },
+    {
+      "regex": "^Hide non-admin \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "隐藏非管理员（$1）"
+    },
+    {
+      "regex": "^Show submitted \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "显示已提交内容（$1 项）"
+    },
+    {
+      "regex": "^Rewind to before (.+)$",
+      "replace": "回溯到“$1”之前"
+    },
+    {
+      "regex": "^No audio from (.+)$",
+      "replace": "$1 无音频"
+    },
+    {
+      "regex": "^Add bundle (.+)$",
+      "replace": "添加组合包“$1”"
+    },
+    {
+      "regex": "^Working directory: (.+)$",
+      "replace": "工作目录：$1"
+    },
+    {
+      "regex": "^See less in (.+)$",
+      "replace": "在“$1”中显示更少"
+    },
+    {
+      "regex": "^(.+?) \\(Disabled\\)$",
+      "replace": "$1（已停用）"
+    },
+    {
+      "regex": "^See more in (.+)$",
+      "replace": "在“$1”中查看更多"
+    },
+    {
+      "regex": "^(.+?) · Connected$",
+      "replace": "$1 · 已连接"
+    },
+    {
+      "regex": "^Always allow (.+)$",
+      "replace": "始终允许 $1"
+    },
+    {
+      "regex": "^No (.+?) workspaces$",
+      "replace": "暂无 $1 工作区"
+    },
+    {
+      "regex": "^(.+?) \\(default\\)$",
+      "replace": "$1（默认）"
+    },
+    {
+      "regex": "^Installed in (.+)$",
+      "replace": "已安装在 $1"
+    },
+    {
+      "regex": "^Section header: (.+)$",
+      "replace": "章节标题：$1"
+    },
+    {
+      "regex": "^Error: (.+)$",
+      "replace": "错误：$1"
+    },
+    {
+      "regex": "^Forward (\\d+(?:[.,]\\d+)?)s \\(→\\)$",
+      "replace": "前进 $1 秒 (→)"
+    },
+    {
+      "regex": "^Playback speed (.+?)x$",
+      "replace": "播放速度：$1 倍"
+    },
+    {
+      "regex": "^Source (\\d+(?:[.,]\\d+)?)$",
+      "replace": "来源 $1"
+    },
+    {
+      "regex": "^(.+?) · Expired$",
+      "replace": "$1 · 已过期"
+    },
+    {
+      "regex": "^Column (\\d+(?:[.,]\\d+)?)$",
+      "replace": "第 $1 列"
+    },
+    {
+      "regex": "^Running for (.+)$",
+      "replace": "已运行 $1"
+    },
+    {
+      "regex": "^Zipping (.+?)…$",
+      "replace": "正在压缩 $1…"
+    },
+    {
+      "regex": "^From workflow \\((.+?)\\)$",
+      "replace": "来自工作流 ($1)"
+    },
+    {
+      "regex": "^Assistant: (.+)$",
+      "replace": "助手：$1"
+    },
+    {
+      "regex": "^Wants to run: (.+)$",
+      "replace": "请求运行：$1"
+    },
+    {
+      "regex": "^Domains: (.+)$",
+      "replace": "域名：$1"
+    },
+    {
+      "regex": "^Work in (.+)$",
+      "replace": "在 $1 中工作"
+    },
+    {
+      "regex": "^Agent note: (.+)$",
+      "replace": "Agent 备注：$1"
+    },
+    {
+      "regex": "^Disconnect (.+)$",
+      "replace": "断开 $1 的连接"
+    },
+    {
+      "regex": "^(.+?) \\(write-in\\)$",
+      "replace": "$1（手填）"
+    },
+    {
+      "regex": "^Worked for (.+)$",
+      "replace": "已工作 $1"
+    },
+    {
+      "regex": "^(.+?) \\(latest\\)$",
+      "replace": "$1（最新）"
+    },
+    {
+      "regex": "^Dismiss: (.+)$",
+      "replace": "关闭：$1"
+    },
+    {
+      "regex": "^No (.+?) projects$",
+      "replace": "暂无 $1 项目"
+    },
+    {
+      "regex": "^Waiting on (.+)$",
+      "replace": "正在等待 $1"
+    },
+    {
+      "regex": "^Start Best-of-(\\d+(?:[.,]\\d+)?)$",
+      "replace": "启动 Best-of-$1"
+    },
+    {
+      "regex": "^Revoke all: (.+)$",
+      "replace": "全部撤销：$1"
+    },
+    {
+      "regex": "^(.+?), read-only$",
+      "replace": "$1（只读）"
+    },
+    {
+      "regex": "^Invalid embed: (.+)$",
+      "replace": "无效的嵌入内容：$1"
+    },
+    {
+      "regex": "^Interrupted (.+)$",
+      "replace": "已中断 $1"
+    },
+    {
+      "regex": "^Answered: “(.+?)”$",
+      "replace": "已回答：“$1”"
+    },
+    {
+      "regex": "^Working · (\\d+(?:[.,]\\d+)?)s$",
+      "replace": "正在处理 · $1 秒"
+    },
+    {
+      "regex": "^Included by (.+)$",
+      "replace": "由 $1 引入"
+    },
+    {
+      "regex": "^Open (.+?) link\\?$",
+      "replace": "要打开 $1 链接吗？"
+    },
+    {
+      "regex": "^Forked from (.+)$",
+      "replace": "Fork 自“$1”"
+    },
+    {
+      "regex": "^Back (\\d+(?:[.,]\\d+)?)s \\(←\\)$",
+      "replace": "后退 $1 秒 (←)"
+    },
+    {
+      "regex": "^Checkpoint #(\\d+(?:[.,]\\d+)?)$",
+      "replace": "检查点 #$1"
+    },
+    {
+      "regex": "^Show more \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "显示更多（$1 项）"
+    },
+    {
+      "regex": "^Run failed: (.+)$",
+      "replace": "运行失败：$1"
+    },
+    {
+      "regex": "^Send all \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "全部发送（$1 条）"
+    },
+    {
+      "regex": "^(.+?) \\(Default\\)$",
+      "replace": "$1（默认）"
+    },
+    {
+      "regex": "^Payload: (.+)$",
+      "replace": "载荷：$1"
+    },
+    {
+      "regex": "^example: (.+)$",
+      "replace": "示例： $1"
+    },
+    {
+      "regex": "^User: (.+)$",
+      "replace": "用户：$1"
+    },
+    {
+      "regex": "^Tool: (.+)$",
+      "replace": "工具：$1"
+    },
+    {
+      "regex": "^Blocked: (.+)$",
+      "replace": "已阻止：$1"
+    },
+    {
+      "regex": "^Search (.+?)…$",
+      "replace": "搜索 $1…"
+    },
+    {
+      "regex": "^Help: (.+)$",
+      "replace": "帮助：$1"
+    },
+    {
+      "regex": "^Running: (.+)$",
+      "replace": "运行中：$1"
+    },
+    {
+      "regex": "^user: (.+)$",
+      "replace": "用户名：$1"
+    },
+    {
+      "regex": "^Adding\\.\\.\\. (.+)$",
+      "replace": "正在添加“$1”…"
+    },
+    {
+      "regex": "^Revoke: (.+)$",
+      "replace": "撤销：$1"
+    },
+    {
+      "regex": "^Chunk (\\d+(?:[.,]\\d+)?)$",
+      "replace": "分块 $1"
+    },
+    {
+      "regex": "^(\\d+(?:[.,]\\d+)?)% used$",
+      "replace": "已用 $1%"
+    },
+    {
+      "regex": "^Pressing (.+)$",
+      "replace": "正在按下 $1"
+    },
+    {
+      "regex": "^Replace (.+)$",
+      "replace": "替换 $1"
+    },
+    {
+      "regex": "^(\\d+(?:[.,]\\d+)?) items$",
+      "replace": "$1 项"
+    },
+    {
+      "regex": "^Capture (.+)$",
+      "replace": "截取 $1"
+    },
+    {
+      "regex": "^Add \\((\\d+(?:[.,]\\d+)?)\\)$",
+      "replace": "添加（$1）"
+    },
+    {
+      "regex": "^Until (.+?)\\.$",
+      "replace": "延后至 $1。"
+    },
+    {
+      "regex": "^Rule (\\d+(?:[.,]\\d+)?)$",
+      "replace": "规则 $1"
+    },
+    {
+      "regex": "^You: (.+)$",
+      "replace": "您：$1"
+    }
+  ]
 }

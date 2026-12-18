@@ -62,8 +62,13 @@
     "Stop": "停止",
     "Deny & Stop": "拒绝并停止",
     "Stop all agents": "停止所有 Agent",
+    "Stop all desktop agents": "停止所有桌面 Agent",
     "Connection info…": "连接信息…",
     "Connection info...": "连接信息...",
-    "Connection info": "连接信息"
+    "Connection info": "连接信息",
+    "Needs confirmation": "需要确认",
+    "Needs permission": "需要权限",
+    "You're in control": "由你控制中",
+    "Working": "运行中"
   }
 }
